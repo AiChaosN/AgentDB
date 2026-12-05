@@ -1,6 +1,6 @@
 """The numbers behind the boundary panel ("Move the line"), read from the measured results in ProbeExp/results.
 Round 5 (2026-11-23/26), DuckDB 2.0.1, 32 threads, the numbers the paper reports:
-  - unseen workload (pump telemetry, 60M readings): per template the first programs of three independent generation
+  - unpublished workload (pump telemetry, 60M readings): per template the first programs of three independent generation
     runs and the optimized program, with the generation time and dollars the sessions recorded (summary_r5.json);
   - TPC-H SF10: the parameterized programs (generation time from their sessions' timeline.log; their cost was not
     recorded, so the UI prices it at the agent price) and Q12, compiled live through the runtime with recorded cost;
@@ -63,7 +63,7 @@ def boundary(agent_rate=None):
         tpch.append({"id": "q12", "label": "Q12 (compiled live)", "t_reference": d,
                      "quick": _tier(d, q12["quick_ms"] / 1000, q12["quick_s"], q12["quick_usd"]),
                      "optimized": _tier(d, q12["opt_ms"] / 1000, q12["quick_s"] + q12["opt_s"], q12["quick_usd"] + q12["opt_usd"])})
-    groups = [{"id": "pumps", "name": "Unseen workload", "dataset": "pump telemetry, 60M readings", "threads": 32, "updates": False, "queries": pumps},
+    groups = [{"id": "pumps", "name": "Unpublished workload", "dataset": "pump telemetry, 60M readings", "threads": 32, "updates": False, "queries": pumps},
               {"id": "tpch", "name": "TPC-H, known to the model", "dataset": "TPC-H SF10", "threads": 32, "updates": True, "queries": tpch}]
     b2, m10, e3 = _load("b2_freshness.json"), _load("maint_sf10.json"), _load("e3.json")
     apply_s = (m10.get("sf10 0.1% tmpfs") or {}).get("median_s")

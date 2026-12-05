@@ -367,7 +367,7 @@ td.was{color:var(--muted);text-decoration:line-through;text-decoration-color:var
       <h3>Measured costs <span id="b-tab-pv"></span></h3>
       <div class="tw"><table id="b-table"></table></div>
       <div id="b-extra" class="col" style="gap:6px;font-size:13.5px"></div>
-      <p class="fine">Query rows: engine = N·t<sub>reference</sub> + updates·t<sub>update</sub>; agents = scale·t<sub>generation</sub> + N·t<sub>program</sub> + updates·t<sub>apply</sub>, with N runs and updates = N × (updates between runs); t<sub>apply</sub> is the agent-written incremental program. An update is shared by the templates of a group, so each row carries its share; the unseen workload has no update program, so updates apply to the TPC-H rows only. In the transaction rows N counts transactions. In dollars, machine time is priced at the machine price and generation time at the agent price. <span id="b-src"></span></p>
+      <p class="fine">Query rows: engine = N·t<sub>reference</sub> + updates·t<sub>update</sub>; agents = scale·t<sub>generation</sub> + N·t<sub>program</sub> + updates·t<sub>apply</sub>, with N runs and updates = N × (updates between runs); t<sub>apply</sub> is the agent-written incremental program. An update is shared by the templates of a group, so each row carries its share; the pump workload has no update program, so updates apply to the TPC-H rows only. In the transaction rows N counts transactions. In dollars, machine time is priced at the machine price and generation time at the agent price. <span id="b-src"></span></p>
     </div>
   </div>
   <div class="col rule">
@@ -677,7 +677,7 @@ const TOUR = [
           h('tr', {}, h('td', {text: 'answers'}), h('td', {text: a.equal ? 'equal' : 'DIFFERENT'}), h('td', {text: b.equal ? 'equal, not recompiled' : 'DIFFERENT'}))))),
         h('p', {class: 'fine'}, pv('now'), ' the fact, the times and the answers. The scanned range follows from the fact.'),
         h('p', {}, `The batch reached DuckDB's copy in ${fT(ref)} and the agent's store in ${fT(store)}. AgentDB keeps both, so it pays both; DuckDB alone pays the first. The store's part costs what ${k < 1000 ? +k.toFixed(1) : big(k)} runs of this program save. `, pv('now')),
-        h('div', {class: 'tw'}, h('table', {id: 'u-be'}, h('thead', {}, h('tr', {}, h('th', {text: 'if such a batch arrives'}), h('th', {}, 'generation repaid in dollars ', pv('proj')))),
+        h('div', {class: 'tw'}, h('table', {id: 'u-be'}, h('thead', {}, h('tr', {}, h('th', {text: 'if such a batch arrives'}), h('th', {}, 'repaid in dollars, after this batch ', pv('proj')))),
           h('tbody', {}, [['never again', be(null)], ['every 10,000 runs', be(10000)], ['every 1,000 runs', be(1000)], [`every ${big(Math.max(1, Math.floor(k)))} runs or more often`, null]].map(([w, v]) =>
             h('tr', {}, h('td', {text: w}), h('td', {}, v ? bt(v) : h('b', {text: 'never'}))))))),
         h('p', {class: 'fine', text: 'The program was not recompiled. It reads the bound from the store it opens, so on the new version it scans a wider range of orders and its answer contains the late order. Had it kept the old bound, it would have skipped that order.'})]; },
@@ -1152,7 +1152,7 @@ function drawLine() {
   const D = RS.sets[S.mset], c = 10 ** +$('#m-c').value, s = 10 ** +$('#m-s').value, p = S.price.m, hp = c / (p * (1 - 1 / s));
   put($('#m-set'), names.map(n => h('button', {'aria-pressed': String(n === S.mset), 'data-set': n, text: `${n} instances`, onclick: () => { S.mset = n; drawLine(); }})));
   $('#m-c-o').textContent = fU(c); $('#m-s-o').textContent = s.toFixed(s < 3 ? 2 : 1) + '×';
-  put($('#m-presets'), Object.entries(RS.settings).map(([k, g]) => h('button', {class: 'b', 'data-preset': k, text: g.label, title: `$${g.c.toFixed(2)}, ${g.s.toFixed(2)}×, as measured on the unseen workload`,
+  put($('#m-presets'), Object.entries(RS.settings).map(([k, g]) => h('button', {class: 'b', 'data-preset': k, text: g.label, title: `$${g.c.toFixed(2)}, ${g.s.toFixed(2)}×, as measured on the pump workload`,
     onclick: () => { $('#m-c').value = Math.log10(g.c); $('#m-s').value = Math.log10(g.s); drawLine(); }})));
   $('#m-cs').textContent = `Each cell holds select templates of ${fN(D.scope.instances)} ${S.mset} Amazon Redshift instances over three months (Redset): ${big(D.totals.templates)} templates, ${fN(D.totals.hours)} engine hours. A template above the line would repay a generated program.`;
   const W = Math.max(280, box.clientWidth), H = Math.round(Math.min(420, W * 0.66)), L = 46, Rm = 12, Tm = 10, Bm = 34, x0 = -3, x1 = 4, y0 = 0, y1 = 7;
@@ -1257,11 +1257,11 @@ function renderBoundaryTable() {
     h('tbody', {}, B.groups.flatMap(G => [h('tr', {}, h('td', {colspan: 8, style: 'font-weight:650', text: `${G.name} (${G.dataset})`})),
       ...G.queries.map(x => h('tr', {}, c(x.id.toUpperCase().replace('Q0', 'Q'), ''), c(fT(x.t_reference)), ...tier(x.quick), ...tier(x.optimized)))])));
   const tx = B.txn, f = k => tx[k] ? `${fN(tx[k].agent_tps)} against ${fN(tx[k].engine_tps)}` : '–';
-  put($('#b-extra'), h('span', {text: `Data update of 0.1% (TPC-H SF10): DuckDB ${fT(U.engine_update_s)} in place, the agent-written incremental program ${fT(U.agent_update_s)}; durably on a hard disk ${fT(U.engine_update_durable_s)} against ${fT(U.agent_update_durable_s)}. The unseen workload has no update program, so the update slider does not apply to it.`}),
+  put($('#b-extra'), h('span', {text: `Data update of 0.1% (TPC-H SF10): DuckDB ${fT(U.engine_update_s)} in place, the agent-written incremental program ${fT(U.agent_update_s)}; durably on a hard disk ${fT(U.engine_update_durable_s)} against ${fT(U.agent_update_durable_s)}. The pump workload has no update program, so the update slider does not apply to it.`}),
     tx.crash_safe && h('span', {text: `Transactions per second, generated engine against SQLite: ${f('crash_safe')} without sync; with an fsync at every commit ${f('fsync_nvme')} on NVMe and ${f('fsync_hdd')} on the hard disk; engine generated in ${fT(tx.generation_seconds)}.`}));
   put($('#b-tab-pv'), pv('rec', 0, `recorded ${when}`)); put($('#b-pv'), pv('proj', 0, `projected from measurements recorded ${when}`)); put($('#b-pay-pv'), pv('proj'));
   $('#b-price').textContent = (rate ? `Default agent price: $${rate.usd_per_hour} per hour of agent work, the rate of the recorded ${rate.sessions.join(', ')} session${rate.sessions.length > 1 ? 's' : ''} (${fD(rate.recorded)}: $${rate.usd} for ${fT(rate.seconds)}).`
-    : 'No recorded session kept its cost: the agent price is an assumption.') + ' The unseen-workload sessions and the live Q12 session recorded their cost, which is used as it is; the sessions that wrote the other TPC-H programs did not, so their dollars are a projection at this price.';
+    : 'No recorded session kept its cost: the agent price is an assumption.') + ' The pump-workload sessions and the live Q12 session recorded their cost, which is used as it is; the sessions that wrote the other TPC-H programs did not, so their dollars are a projection at this price.';
   $('#b-src').textContent = `"Pays after" is the break-even run count in time, ${B.formula.split(' = ')[1]}. Reference: DuckDB ${B.duckdb}, ${B.threads} threads; quick: median of the first programs of independent runs. Read from ${B.sources.join(', ')}.`;
 }
 
