@@ -112,9 +112,10 @@ def generation_estimate():
         g, p = s["harness"]["cc"]["gen"], sorted(s["pumps"].values(), key=lambda v: v["opt_usd"])
         geo = s["harness"]["cc"]["geo"]; first, opt = geo["first@32"]["median"], geo["opt@32"]["median"]
         # speedup: what the stage is expected to gain over whatever answers before it (the engine; the first program)
-        out["quick"] = {"usd": round(g["quick_usd"][1], 2), "seconds": round(g["quick_s"][1]), "speedup": round(first, 2)}
-        out["optimize"] = {"usd": round(p[len(p) // 2]["opt_usd"], 2), "seconds": round(sorted(v["opt_s"] for v in p)[len(p) // 2]),
-                           "speedup": round(opt / first, 2)}
+        # kept to four places: the threshold usd / (1 - 1/speedup) is then the paper's (rounding to cents first moved it by a cent)
+        out["quick"] = {"usd": round(g["quick_usd"][1], 4), "seconds": round(g["quick_s"][1]), "speedup": round(first, 4)}
+        out["optimize"] = {"usd": round(p[len(p) // 2]["opt_usd"], 4), "seconds": round(sorted(v["opt_s"] for v in p)[len(p) // 2]),
+                           "speedup": round(opt / first, 4)}
         out["source"] = f"median of {g['quick_runs']} first and {g['opt_runs']} optimizing stages on the pump workload"
         out["recorded"] = os.path.getmtime(os.path.join(RESULTS_DIR, "summary_r6.json"))
     except (OSError, ValueError, KeyError, IndexError, TypeError): pass

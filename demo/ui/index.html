@@ -41,7 +41,7 @@ code,.mono,pre{font-family:var(--f-mono);font-size:.9em}
 .st-open i{background:transparent;border:1.5px solid var(--idle)} .st-wait i{background:transparent;border:1.5px dashed var(--idle)}
 /* tab rail */
 .rail{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));background:var(--surface);border:1px solid var(--line);border-radius:6px;overflow:hidden}
-.rail button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:baseline;gap:0 8px;padding:7px 13px 8px;border-left:1px solid var(--line);border-top:3px solid transparent;min-width:0}
+.rail button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr);align-items:baseline;gap:0 8px;padding:7px 13px 8px;border-left:1px solid var(--line);border-top:3px solid transparent;min-width:0}
 .rail button:first-child{border-left:0}
 .rail button[aria-selected="true"]{border-top-color:var(--accent);background:var(--accent-soft)}
 .rail button:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
@@ -171,7 +171,7 @@ svg g.row:hover path.bar{filter:brightness(1.12)}
 .tour ol .n{font-family:var(--f-mono);font-size:12px;color:var(--muted);flex:none}
 .tour .card{display:flex;flex-direction:column;gap:12px}
 .tour .card h3{font-size:19px} .tour .card p{font-size:14.5px;max-width:62em}
-.tour pre.box{max-height:210px}
+.tour pre.box{max-height:calc(12px + 11 * 18.75px)}
 .tour .kpi{padding:8px 12px} .tour .kpi .v{font-size:18px;margin-bottom:5px}
 @media (max-width: 760px){.tour{grid-template-columns:minmax(0,1fr)}}
 .admit details{border:0;padding:0;flex:1 1 240px} .admit summary{font-size:12.5px;font-weight:600;color:var(--ink-2)} .admit details > *:not(summary){margin-top:6px;display:block}
@@ -294,7 +294,7 @@ td.was{color:var(--muted);text-decoration:line-through;text-decoration-color:var
       <p class="fine">The engine runs with fsync at every commit under a shim that stops it the moment the log sync of commit N returns. The disk state after the cut is then built: the state after loading, some of the 4 KB data pages the engine had modified, and some of the 512-byte sectors of the last log record. Small inputs (a slice of TPC-H SF1 in memory), so one cut takes about a second.</p>
       <div class="tools">
         <label class="wide">What reaches the disk<select id="pc-survive">
-          <option value="random">a random part (pages and sectors)</option><option value="synced_only">only what was synced</option>
+          <option value="random">a random part</option><option value="synced_only">only what was synced</option>
           <option value="torn">half the pages, last log sector only</option><option value="all">everything written</option></select></label>
         <label>Cut at commit (empty = random)<input id="pc-commit" type="number" min="1" placeholder="random"></label>
         <button class="b danger" id="pc-go">⚡ Cut the power</button>
@@ -412,6 +412,11 @@ const FAIL = {timeout: 'The agent ran into its time limit', budget: 'The agent u
   no_program: 'The agent session ended without leaving a program (network, credentials or an early stop: see the log)',
   validation: 'The program failed validation against the reference', no_recording: 'No recorded session for this SQL', error: 'The compile job failed'};
 const fN = v => v == null ? '–' : Math.round(v).toLocaleString('en-US');
+// a result cell: long decimal fractions are cut to four places for display (the comparison with DuckDB uses the full values)
+const fCell = v => typeof v === 'number' && !Number.isInteger(v) && String(v).replace(/^.*\./, '').length > 4 ? String(+v.toFixed(4))
+  : typeof v === 'string' && /^-?\d+\.\d{5,}$/.test(v) ? String(+(+v).toFixed(4)) : v;
+// a line of an agent's log: paths below the project and the session's scratch directory, without this machine's prefix
+const fLog = s => String(s).replace(/\/tmp\/claude-\d+\/[^\/\s]+\/[0-9a-f-]{36}\/scratchpad/g, '/tmp/scratch').replace(/(^|[\s"'`=(:,])\/[\w.+\/-]*?\/(ProbeExp|demo|pilot)\//gm, '$1$2/');
 const fC = v => v >= 1e9 ? +(v / 1e9).toFixed(1) + 'B' : v >= 1e6 ? +(v / 1e6).toFixed(1) + 'M' : v >= 1e4 ? +(v / 1e3).toFixed(0) + 'k' : fN(v);
 const fT = v => v == null ? '–' : v === 0 ? '0' : v < 0 ? '−' + fT(-v) : v < 1e-3 ? +(v * 1e6).toPrecision(3) + ' µs' : v < 1 ? +(v * 1e3).toPrecision(3) + ' ms' : v < 120 ? +v.toPrecision(3) + ' s'
   : v < 7200 ? +(v / 60).toPrecision(3) + ' min' : v < 172800 ? +(v / 3600).toPrecision(3) + ' h' : fC(v / 86400) + ' d';
@@ -469,16 +474,16 @@ function render() {
   put($('#meta'),
     mark(st.ready ? 'done' : 'prog', st.ready ? 'runtime ready' : 'validating existing programs'),
     h('span', {}, h('b', {text: 'agent mode '}), replay ? 'replay of recorded sessions' : `live agents (${st.config.model}, $${st.config.budget_usd} per stage)`),
-    h('span', {}, h('b', {text: 'queries '}), `${fN(c.queries)} · ${fN(c.optimized + c.quick)} by programs · ${fN(c.reference)} by DuckDB · ${fN(c.guard_fallback)} guard fallbacks`));
+    h('span', {}, h('b', {text: 'queries '}), `${fN(c.queries)} · ${fN(c.optimized + c.quick)} by programs · ${fN(c.reference)} by DuckDB · ${fN(c.guard_fallback)} guard fallback${c.guard_fallback === 1 ? '' : 's'}` + (c.program_error ? ` · ${fN(c.program_error)} program error${c.program_error === 1 ? '' : 's'}` : '')));
   const mkey = st.backend + st.config.replay_speed;
   if (mkey !== render.mkey) { render.mkey = mkey;
     put($('#mode'), h('span', {}, h('b', {text: replay ? 'Replay mode. ' : 'Live agents. '}),
         replay ? `No agent is running and no network is needed: compilations are recorded sessions, replayed ${replaySpeed(st)}. Query times, validation, crash tests and data changes are measured now.`
                : `Compilations are live agent sessions (${st.config.model}): up to $${st.config.budget_usd} and ${fT(st.config.timeout_s)} per stage. They take minutes; DuckDB answers meanwhile.`),
       h('span', {class: 'keys'}, h('span', {class: 'fine', text: 'Every number is labelled:'}), pv('now'), pv('rec', 0, 'recorded + date'), pv('proj'))); }
-  const notes = {tour: 'first run, handover, update, missing fact', store: `${Object.keys(st.datasets).length} datasets in ${Object.keys(st.families).length} families`, race: `${st.templates.length} templates · ${c.programs} programs`,
-    agents: active ? `${active} job(s) active` : `${jobs.length} jobs · ${c.jobs_failed} failed`,
-    crash: S.txn ? (S.txn.busy || (S.txn.phase === 'idle' ? 'kill −9 or power cut' : S.txn.phase)) : 'kill −9 or power cut', boundary: 'who wins, in time and dollars'};
+  const notes = {tour: 'one query, step by step', store: `${Object.keys(st.datasets).length} datasets in ${Object.keys(st.families).length} families`, race: `${st.templates.length} templates, ${c.programs} compiled`,
+    agents: active ? `${active} ${active === 1 ? 'job' : 'jobs'} active` : `${jobs.length} jobs · ${c.jobs_failed} failed`,
+    crash: S.txn ? (S.txn.busy || (S.txn.phase === 'idle' ? 'kill −9 or power cut' : S.txn.phase)) : 'kill −9 or power cut', boundary: 'when a program pays'};
   for (const [id] of TABS) $('#t-' + id + ' .note').textContent = notes[id];
   const vkey = Object.entries(st.datasets).map(([n, d]) => n + d.version + d.available).join();
   if (S.vkey && vkey !== S.vkey) refreshFull();      // a version switch or a dataset that came or went: read the store facts again
@@ -612,7 +617,7 @@ const TOUR = [
       const est = pol.estimate[a.stage], pct = a.need_usd ? Math.min(1, a.spent_usd / a.need_usd) : 0;
       return [h('p', {text: `Generating a program costs dollars before it saves any. The runtime adds up what DuckDB's answers to this template cost at $${+pol.usd_per_hour} per machine-hour, and requests a program when the time a program would have saved so far is worth its generation.`}),
         h('div', {class: 'admit'}, h('div', {class: 'row'}, h('b', {text: a.admitted ? 'Admission: requested' : 'Admission: not yet worth a program'}), pv('now')),
-          h('span', {text: `DuckDB has spent ${fU(a.spent_usd)} on ${fN(a.executions)} run${a.executions === 1 ? '' : 's'}. A program is requested at ${fU(a.need_usd)} of engine time: $${est.usd} ÷ (1 − 1/${est.speedup}), the median cost and speed-up of earlier generations.` + (a.executions_to_go ? ` At ${fT(a.median_run_s)} per run that is about ${big(a.executions_to_go)} runs away.` : '')}),
+          h('span', {text: `DuckDB has spent ${fU(a.spent_usd)} on ${fN(a.executions)} run${a.executions === 1 ? '' : 's'}. A program is requested at ${fU(a.need_usd)} of engine time: $${est.usd.toFixed(2)} ÷ (1 − 1/${est.speedup.toFixed(2)}), the median cost and speed-up of earlier generations.` + (a.executions_to_go ? ` At ${fT(a.median_run_s)} per run that is about ${big(a.executions_to_go)} runs away.` : '')}),
           h('div', {class: 'meter'}, h('i', {style: `width:${(pct * 100).toFixed(3)}%`}))),
         h('p', {class: 'fine', text: 'No template earns its program within a visit. The next step requests it against the rule.'})]; },
     act: ['Run it 10 more times', async () => { await api('/api/query', {template_id: S.tour.tid, dataset: TOUR_DS, count: 10}); S.tour.r.more = true; }],
@@ -625,7 +630,7 @@ const TOUR = [
       return [h('p', {}, what, ' ', live ? pv('now') : q.session ? pv('rec', q.session.recorded, `recorded ${fD(q.session.recorded)}`) : pv('rec', 0, 'recorded program, scripted log')),
         h('p', {class: 'fine', text: 'The agent gets the template, the catalog of recorded facts, a reader for the store, a development store and reference answers. It sees no other agent\'s code.'}),
         tp && tp.status.startsWith('compiling') && h('div', {class: 'info'}, mark('prog', `${TSTAT[tp.status][1]}${rp ? `, replayed at ${rp.speed || '?'}×` : ''}`), h('span', {text: 'DuckDB keeps answering every run of this template meanwhile.'})),
-        L && h('div', {class: 'col', id: 'u-log'}, h('pre', {class: 'box', text: L.slice(from, S.tour.pos).map(x => x.text).join('\n')}),
+        L && h('div', {class: 'col', id: 'u-log'}, h('pre', {class: 'box', text: L.slice(from, S.tour.pos).map(x => fLog(x.text)).join('\n')}),
           h('div', {class: 'btns'}, h('button', {class: 'b', text: '← Earlier', disabled: S.tour.pos <= 6, onclick: () => { S.tour.pos = Math.max(6, S.tour.pos - 6); renderTour(true); }}),
             h('button', {class: 'b', id: 'u-log-next', text: 'Later →', disabled: S.tour.pos >= L.length, onclick: () => { S.tour.pos = Math.min(L.length, S.tour.pos + 6); renderTour(true); }}),
             h('span', {class: 'fine', text: `lines ${from + 1}–${S.tour.pos} of ${L.length} of the session's log: the agent's text and its tool calls`})))]; },
@@ -671,7 +676,7 @@ const TOUR = [
           h('tr', {}, h('td', {text: 'DuckDB, per run'}), h('td', {text: fT(a.ref)}), h('td', {text: fT(b.ref)})),
           h('tr', {}, h('td', {text: 'answers'}), h('td', {text: a.equal ? 'equal' : 'DIFFERENT'}), h('td', {text: b.equal ? 'equal, not recompiled' : 'DIFFERENT'}))))),
         h('p', {class: 'fine'}, pv('now'), ' the fact, the times and the answers. The scanned range follows from the fact.'),
-        h('p', {}, `The batch reached DuckDB's copy in ${fT(ref)} and the agent's store in ${fT(store)}. AgentDB keeps both, so it pays both; DuckDB alone pays the first. The store's part costs what ${big(k)} runs of this program save. `, pv('now')),
+        h('p', {}, `The batch reached DuckDB's copy in ${fT(ref)} and the agent's store in ${fT(store)}. AgentDB keeps both, so it pays both; DuckDB alone pays the first. The store's part costs what ${k < 1000 ? +k.toFixed(1) : big(k)} runs of this program save. `, pv('now')),
         h('div', {class: 'tw'}, h('table', {id: 'u-be'}, h('thead', {}, h('tr', {}, h('th', {text: 'if such a batch arrives'}), h('th', {}, 'generation repaid in dollars ', pv('proj')))),
           h('tbody', {}, [['never again', be(null)], ['every 10,000 runs', be(10000)], ['every 1,000 runs', be(1000)], [`every ${big(Math.max(1, Math.floor(k)))} runs or more often`, null]].map(([w, v]) =>
             h('tr', {}, h('td', {text: w}), h('td', {}, v ? bt(v) : h('b', {text: 'never'}))))))),
@@ -687,7 +692,7 @@ const TOUR = [
   {title: 'A recorded fact is missing', body: () => { const m = S.tour.r.miss, c = S.tour.r.crash, w = n => (S.state.datasets[n] || {}).withdrawn;
       const show = (r, who) => r && h('div', {class: 'info' + (r.path === 'program_error' ? ' bad' : r.path === 'guard_fallback' ? '' : ' plain')}, mark(...PATH[r.path]),
         h('span', {}, r.path === 'guard_fallback' ? `${who} refused after ${fT(r.t_program)}: ` : r.path === 'program_error' ? `${who} failed after ${fT(r.t_program)} (${r.note}). ` : `${who} does not rely on this fact and answered in ${fT(r.t_program)}. `,
-          r.path === 'guard_fallback' && h('code', {text: r.note}), r.path === 'guard_fallback' || r.path === 'program_error' ? ` DuckDB answered in ${fT(r.t_reference)}: ${fN(r.rows)} rows. ` : (r.equal ? ' Equal to DuckDB. ' : ''), pv('now')));
+          r.path === 'guard_fallback' && h('code', {text: r.note}), r.path === 'guard_fallback' || r.path === 'program_error' ? `${r.path === 'guard_fallback' ? '.' : ''} DuckDB answered in ${fT(r.t_reference)}: ${fN(r.rows)} rows. ` : (r.equal ? ' Equal to DuckDB. ' : ''), pv('now')));
       return [h('p', {text: 'A program may rely only on facts it reads from the store it opens. Here a fact is withdrawn from the catalog while the data stay the same, so DuckDB\'s answer is still the right one.'}),
         w(TOUR_DS + '_nokey') && h('p', {class: 'fine', text: `Store 1: ${w(TOUR_DS + '_nokey').what}. Store 2: ${w(TOUR_DS + '_nominmax').what}.`}),
         show(m, 'The program'), show(c, 'Q9\'s program'),
@@ -754,9 +759,9 @@ function admitBox(t) {
     h('div', {class: 'btns'}, h('button', {class: 'b', id: 'r-admit-now', text: first ? 'Compile now, against the rule' : 'Optimize now, against the rule', onclick: guard(async () => {
       const r = await api(`/api/templates/${t.id}/admit`, {}); if (!r.queued && r.replayable === false) fail('Replay mode has no recorded session for this SQL.'); S.sbKey = ''; await poll(); })}),
       h('details', {class: 'fine', id: 'r-admit-why'}, h('summary', {text: 'Where the threshold comes from'}),
-        h('span', {text: `${what[0].toUpperCase() + what.slice(1)} is expected to cost $${est.usd} and to run ${est.speedup}× faster than ${first ? 'DuckDB' : 'the first program'} (${pol.estimate.source}). `
+        h('span', {text: `${what[0].toUpperCase() + what.slice(1)} is expected to cost $${est.usd.toFixed(2)} and to run ${est.speedup.toFixed(2)}× faster than ${first ? 'DuckDB' : 'the first program'} (${pol.estimate.source}). `
           + `It is requested when the time it would have saved on the runs so far is worth that much, with machine time at $${+pol.usd_per_hour}/h${pol.theta !== 1 ? ' and the threshold scaled by ' + pol.theta : ''}: `
-          + `$${est.usd} ÷ (1 − 1/${est.speedup}) = ${fU(a.need_usd)} of engine time. Whatever the template does next, the total is at most ${(2 - 1 / est.speedup).toFixed(1)} times the best choice made with hindsight.`}))));
+          + `$${est.usd.toFixed(2)} ÷ (1 − 1/${est.speedup.toFixed(2)}) = ${fU(a.need_usd)} of engine time. Whatever the template does next, the total is at most ${(2 - 1 / est.speedup).toFixed(1)} times the best choice made with hindsight.`}))));
 }
 // who answers on a data set where the program and DuckDB have been compared often enough
 function standingBox(t) {
@@ -826,8 +831,8 @@ function renderResult() {
       h('div', {}, h('h4', {text: 'ANSWERS'}), r.equal == null ? mark('open', 'not compared') : r.equal ? mark('done', 'equal' + (speed ? `, program ${fX(speed)}` : '')) : mark('no', 'DIFFERENT')),
       prog && h('div', {class: 'wide', id: 'r-paths'}, h('h4', {text: 'PATH PER RECORDED FACT'}), badges(r.paths) || h('span', {class: 'fine', text: 'This program does not report which path it took (it prints no PATH lines).'}))),
     r.note && h('p', {class: 'fine', text: r.note}), fallbackNote(r),
-    h('div', {class: 'tw rows'}, h('table', {}, h('thead', {}, h('tr', {}, r.columns.map(c => h('th', {text: c})))), h('tbody', {}, r.result.map(row => h('tr', {}, row.map(v => h('td', {text: v}))))))),
-    h('p', {class: 'fine', text: `${fN(r.rows)} row(s)${r.rows > r.result.length ? `, first ${r.result.length} shown` : ''} · parameters ${r.params.join(' | ') || 'none'} · ${r.dataset}, version ${r.version} of the data · ${r.threads} threads · run ${r.run} of this template. Program time is the whole process, DuckDB runs in process.`}));
+    h('div', {class: 'tw rows'}, h('table', {}, h('thead', {}, h('tr', {}, r.columns.map(c => h('th', {text: c})))), h('tbody', {}, r.result.map(row => h('tr', {}, row.map(v => h('td', {text: fCell(v), title: fCell(v) === v ? null : String(v)}))))))),
+    h('p', {class: 'fine', text: `${fN(r.rows)} ${r.rows === 1 ? 'row' : 'rows'}${r.rows > r.result.length ? `, first ${r.result.length} shown` : ''}${r.result.some(row => row.some(v => fCell(v) !== v)) ? ', decimals shown to four places' : ''} · parameters ${r.params.join(' | ') || 'none'} · ${r.dataset}, version ${r.version} of the data · ${r.threads} threads · run ${r.run} of this template. Program time is the whole process, DuckDB runs in process.`}));
 }
 // why DuckDB answered although a program exists, and what the fallback does not catch
 function fallbackNote(r) {
@@ -1185,7 +1190,7 @@ function drawLine() {
       + `${pc(rp.pooled.share_templates_paying)} of the templates pay and carry ${pc(rp.pooled.share_time_in_paying)} of the select time, on ${rp.per_instance.instances_with_a_paying_template} of ${rp.per_instance.instances} instances. `
       + `Compiling every template: ${rel(rp.pooled.always_over_never)} of the engine-only bill; the admission rule: ${rel(rp.pooled.ski[String(rp.rule_theta)].over_never)}; with hindsight: ${rel(rp.pooled.oracle_over_never)}.`})]
     : h('span', {class: 'fine', text: 'Choose a measured setting above to see the same numbers replayed over the log query by query, generation delay included.'}));
-  cancelAnimationFrame(playTrace.raf); drawTrace();
+  cancelAnimationFrame(playTrace.raf); drawTrace(playTrace.done ? undefined : -1);
   $('#m-note').textContent = `Dollars: engine seconds at the machine price ($${+p}/h, set below), every template sped up by the same factor. The log's fingerprint groups queries that differ in more than their literals, so repetition is overestimated; cache hits and queries on external or system tables are left out; Redshift's seconds are not this machine's. The log places the line on a real distribution of repetition; it does not predict Redshift. ${RS.source}`;
 }
 // Replay of one template's history from the log, in compressed time: what the engine alone, compiling at first sight
@@ -1206,8 +1211,8 @@ function drawTrace(upto) {
   sel.value = D.examples.some(e => e.key === keep) ? keep : D.examples[0].key;
   const E = D.examples.find(e => e.key === sel.value), P = E.points, n = P.length, c = 10 ** +$('#m-c').value, s = 10 ** +$('#m-s').value, p = S.price.m;
   const near = Object.values(RS.settings).find(g => Math.abs(Math.log10(g.c / c)) < 0.012 && Math.abs(Math.log10(g.s / s)) < 0.012), T = (near || RS.settings.first).T, X = traceBills(E, c, s, p, T);
-  const last = upto == null ? n - 1 : Math.max(0, Math.min(n - 1, upto));
-  $('#x-cs').textContent = `One select template of a ${S.mset} instance. Its executions arrive as in the log; a generation costs ${fU(c)}, takes ${fT(T)} and gives ${s.toFixed(2)}×, machine time costs $${+p}/h (the sliders above).`;
+  const start = upto === -1, last = upto == null ? n - 1 : Math.max(0, Math.min(n - 1, upto));     // -1: before the first execution
+  $('#x-cs').textContent = `One select template of a ${S.mset} instance. Its executions arrive as in the log; a generation costs ${fU(c)}, takes ${fT(T)} and gives ${s.toFixed(2)}×, machine time costs $${+p}/h (the sliders above). The replay runs slower until the rule fires.`;
   const W = Math.max(280, box.clientWidth), H = 250, L = 52, Rm = 14, Tm = 10, Bm = 30, xmax = P[n - 1][0] || 1, ymax = Math.max(X.never(n - 1), X.always(n - 1), X.rule(n - 1)) * 1.05 || 1;
   const px = d => L + d / xmax * (W - L - Rm), py = v => H - Bm - v / ymax * (H - Tm - Bm);
   const svg = sv('svg', {viewBox: `0 0 ${W} ${H}`, height: H, role: 'img', 'aria-label': 'Cumulative dollars of three admission policies over the history of one template'});
@@ -1215,24 +1220,33 @@ function drawTrace(upto) {
   const day = xmax >= 2, xt = v => day ? +v.toFixed(0) + ' d' : fT(v * 86400);
   for (const v of ticks(xmax)) svg.append(sv('text', {x: px(v), y: H - Bm + 14, 'text-anchor': 'middle', text: xt(v)}));
   svg.append(sv('text', {x: (L + W - Rm) / 2, y: H - 3, 'text-anchor': 'middle', text: 'time since the template was first seen'}));
-  const path = f => 'M' + P.slice(0, last + 1).map((x, i) => `${px(x[0]).toFixed(1)},${py(f(i)).toFixed(1)}`).join('L');
+  const path = f => start ? '' : 'M' + P.slice(0, last + 1).map((x, i) => `${px(x[0]).toFixed(1)},${py(f(i)).toFixed(1)}`).join('L');
   for (const [f, col, w] of [[X.always, 'var(--idle)', 1.6], [X.never, 'var(--s2)', 2], [X.rule, 'var(--s1)', 2.4]]) svg.append(sv('path', {d: path(f), fill: 'none', stroke: col, 'stroke-width': w}));
-  if (X.fire >= 0 && X.fire <= last) svg.append(sv('line', {x1: px(P[X.fire][0]), x2: px(P[X.fire][0]), y1: Tm, y2: H - Bm, stroke: 'var(--ink)', 'stroke-dasharray': '3 3'}),
+  if (!start && X.fire >= 0 && X.fire <= last) svg.append(sv('line', {x1: px(P[X.fire][0]), x2: px(P[X.fire][0]), y1: Tm, y2: H - Bm, stroke: 'var(--ink)', 'stroke-dasharray': '3 3'}),
     sv('text', {x: px(P[X.fire][0]) + (px(P[X.fire][0]) > W * 0.7 ? -6 : 6), y: Tm + 12, 'text-anchor': px(P[X.fire][0]) > W * 0.7 ? 'end' : 'start', class: 'b6 halo', text: 'the rule requests a program'}));
   box.replaceChildren(svg);
-  const spent = X.never(last), pct = Math.min(1, spent / X.need), fired = X.fire >= 0 && X.fire <= last, done = last === n - 1;
+  const spent = start ? 0 : X.never(last), pct = Math.min(1, spent / X.need), fired = !start && X.fire >= 0 && X.fire <= last, done = !start && last === n - 1;
+  const at = d => d >= 1 ? d.toFixed(1) + ' d' : d > 0 ? fT(d * 86400) : '0 s', ex = k => `${fN(k)} execution${k === 1 ? '' : 's'}`;
   put($('#x-meter'), h('div', {class: 'row'}, h('b', {text: fired ? 'Admission: requested' : 'Admission: not yet worth a program'}), pv('proj'),
-      h('span', {class: 'fine', text: `${xt(P[last][0])}, ${fN(P[last][2])} executions: the engine has spent ${fU(spent)} of the ${fU(X.need)} at which the rule fires`})),
+      h('span', {class: 'fine', text: start ? `Before the first execution: the rule fires when the engine has spent ${fU(X.need)} on this template`
+        : fired ? `${at(P[last][0])}, ${ex(P[last][2])}: the engine alone would have spent ${fU(spent)}. The rule fired at ${fU(X.need)}, after ${ex(P[X.fire][2])}`
+        : `${at(P[last][0])}, ${ex(P[last][2])}: the engine has spent ${fU(spent)} of the ${fU(X.need)} at which the rule fires`})),
     h('div', {class: 'meter'}, h('i', {style: `width:${(pct * 100).toFixed(2)}%`})));
   const rel = v => (v >= 1 ? '+' : '−') + (Math.abs(v - 1) * 100).toFixed(1) + '%';
-  $('#x-out').textContent = !done ? '' : `After ${xt(xmax)}: the engine alone ${fU(X.never(n - 1))}; compiled at first sight ${fU(X.always(n - 1))} (${rel(X.always(n - 1) / X.never(n - 1))}); `
-    + (X.fire < 0 ? 'the rule never requested a program, so it paid what the engine paid.' : `the rule ${fU(X.rule(n - 1))} (${rel(X.rule(n - 1) / X.never(n - 1))}), requested after ${fN(P[X.fire][2])} executions.`);
+  $('#x-out').textContent = start ? 'Press the button: the executions of this template arrive as they did in the log.' : !done ? '' : `After ${xt(xmax)}: the engine alone ${fU(X.never(n - 1))}; compiled at first sight ${fU(X.always(n - 1))} (${rel(X.always(n - 1) / X.never(n - 1))}); `
+    + (X.fire < 0 ? 'the rule never requested a program, so it paid what the engine paid.' : `the rule ${fU(X.rule(n - 1))} (${rel(X.rule(n - 1) / X.never(n - 1))}), requested after ${ex(P[X.fire][2])}.`);
   put($('#x-pv'), pv('proj', 0, 'replayed from the log'));
 }
 function playTrace() {
-  const D = S.boundary.redset.sets[S.mset], E = D.examples.find(e => e.key === $('#x-ex').value) || D.examples[0], n = E.points.length, t0 = performance.now(), dur = 6000;
-  cancelAnimationFrame(playTrace.raf);
-  const step = now => { const k = Math.min(1, (now - t0) / dur); drawTrace(Math.round(k * (n - 1))); if (k < 1) playTrace.raf = requestAnimationFrame(step); };
+  const RS = S.boundary.redset, D = RS.sets[S.mset], E = D.examples.find(e => e.key === $('#x-ex').value) || D.examples[0], n = E.points.length, t0 = performance.now();
+  const c = 10 ** +$('#m-c').value, s = 10 ** +$('#m-s').value, near = Object.values(RS.settings).find(g => Math.abs(Math.log10(g.c / c)) < 0.012 && Math.abs(Math.log10(g.s / s)) < 0.012);
+  const f = traceBills(E, c, s, S.price.m, (near || RS.settings.first).T).fire;
+  // Compressed time in two parts when the rule fires: the executions up to its request take 2.5 to 5 s, so that the meter
+  // is seen filling, then the picture holds for 0.7 s, then the rest of the history runs. Without a request: 6 s in all.
+  const a = f > 0 ? Math.max(2500, Math.min(5000, 6500 * f / (n - 1))) : 0, hold = f >= 0 ? 700 : 0, b = f >= 0 ? Math.max(1500, 6500 - a) : 6000;
+  cancelAnimationFrame(playTrace.raf); playTrace.done = false;
+  const step = now => { const t = now - t0, i = t < a ? Math.round(t / a * f) : t < a + hold ? f : Math.round(Math.max(f, 0) + Math.min(1, (t - a - hold) / b) * (n - 1 - Math.max(f, 0)));
+    drawTrace(i); if (i < n - 1) playTrace.raf = requestAnimationFrame(step); else playTrace.done = true; };
   playTrace.raf = requestAnimationFrame(step);
 }
 function renderBoundaryTable() {
@@ -1253,7 +1267,7 @@ function renderBoundaryTable() {
 
 // ---------- boot ----------
 put($('#rail'), TABS.map(([id, short, long], i) => h('button', {id: 't-' + id, role: 'tab', 'aria-controls': 'p-' + id, onclick: () => show(id)},
-  h('span', {class: 'code', text: '0' + (i + 1)}), h('span', {class: 'name'}, h('span', {class: 'long', text: long}), h('span', {class: 'short', text: short})), h('span', {class: 'note'}))));
+  h('span', {class: 'name'}, h('span', {class: 'long', text: long}), h('span', {class: 'short', text: short})), h('span', {class: 'note'}))));
 $('#r-t').addEventListener('change', e => { S.tid = e.target.value; S.exec = null; syncRace(); });
 $('#r-run').addEventListener('click', guard(() => runQuery(0)));
 $('#r-100').addEventListener('click', guard(() => runQuery(100)));
@@ -1266,7 +1280,7 @@ $('#c-race').addEventListener('click', txn('race'));
 $('#pc-go').addEventListener('click', txn('powercut', () => ({survive: $('#pc-survive').value, commit: +$('#pc-commit').value || null})));
 for (const id of ['b-n', 'b-u', 'b-g']) $('#' + id).addEventListener('input', drawBoundary);
 for (const id of ['m-c', 'm-s']) $('#' + id).addEventListener('input', drawLine);
-$('#x-ex').addEventListener('change', () => { cancelAnimationFrame(playTrace.raf); drawTrace(); });
+$('#x-ex').addEventListener('change', () => { cancelAnimationFrame(playTrace.raf); playTrace.done = false; drawTrace(-1); });
 $('#x-play').addEventListener('click', playTrace);
 for (const [id, k] of [['r-pm', 'm'], ['b-pm', 'm'], ['r-pa', 'a'], ['b-pa', 'a']]) $('#' + id).addEventListener('input', e => {
   const v = +e.target.value; if (!(v >= 0) || e.target.value === '') return;

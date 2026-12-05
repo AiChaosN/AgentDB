@@ -3,6 +3,7 @@
 200 provisioned Amazon Redshift instances, van Renen et al., VLDB 2024; CC BY-NC 4.0; data/REDSET_README.md).
 
    .venv/bin/python redset/analyze.py [serverless|provisioned ...]      -> results/redset.json
+   .venv/bin/python redset/analyze.py examples [serverless|provisioned ...]   only the histories of the demo's replay
 
 What is computed, per data set (pooled over its instances, and the median over instances):
   * templates: one per (instance, feature_fingerprint). The fingerprint is Redset's proxy for "same query up to its
@@ -154,9 +155,11 @@ def totals_cdf(con, per_decade=10, lo=-4, hi=5):
 
 def examples(con, g, points=220):
     """A few templates of the log with their history, for the demo's replay: cumulative engine seconds and executions
-    over the days since the template was first seen, resampled to at most `points` steps. Chosen by shape: the
-    heaviest frequent template, a heavy one with few long executions, one that reaches the rule's threshold late, and
-    one that repeats without ever reaching it."""
+    over the days since the template was first seen. Every execution is kept until the template is half past the
+    rule's threshold (at most 400), so that the replay shows the meter filling and the execution at which the rule
+    fires is exact; the rest is resampled to about `points` steps. Chosen by shape: the heaviest frequent template, a
+    heavy one with few long executions, one that reaches the rule's threshold late, and one that repeats without
+    ever reaching it."""
     thr = g["c"] / (PRICE * (1 - 1 / g["s"]))              # engine seconds at which the rule requests a program
     picks = [("hot", "many short executions", f"n >= 1000 AND tot >= {3 * thr}", "tot DESC"),
              ("long", "few long executions", f"n BETWEEN 5 AND 80 AND tot >= {3 * thr}", "tot DESC"),
@@ -169,10 +172,12 @@ def examples(con, g, points=220):
         inst, fp, n, tot = row
         rows = con.execute("SELECT epoch(ts - (SELECT min(ts) FROM q WHERE inst = ? AND fp = ?)) / 86400.0, t FROM q WHERE inst = ? AND fp = ? ORDER BY ts",
                            [inst, fp, inst, fp]).fetchall()
-        step = max(1, len(rows) // points); pts, cs = [], 0.0
-        for i, (day, sec) in enumerate(rows):
-            cs += sec
-            if i % step == step - 1 or i == len(rows) - 1: pts.append([round(day, 4), round(cs, 3), i + 1])
+        cum, cs = [], 0.0
+        for _, sec in rows: cs += sec; cum.append(cs)
+        last = len(rows) - 1
+        fine = min(400, next((i for i, v in enumerate(cum) if v >= 1.5 * thr), last))      # every execution up to here
+        step = max(1, (last - fine) // points)
+        pts = [[round(rows[i][0], 4), round(cum[i], 3), i + 1] for i in range(len(rows)) if i <= fine or (i - fine) % step == 0 or i == last]
         out.append({"key": key, "label": label, "executions": n, "engine_seconds": round(tot, 1), "days": round(rows[-1][0], 2), "points": pts})
     return out
 
@@ -185,6 +190,15 @@ def main():
         for name in sys.argv[2:] or list(out["sets"]):
             load(con, name); out["sets"][name]["map"] = template_map(con); out["sets"][name]["totals"] = totals_cdf(con)
             print(name, len(out["sets"][name]["map"]), "cells,", len(out["sets"][name]["totals"]["at_least"]), "thresholds", flush=True)
+            json.dump(out, open(path, "w"), indent=1)
+        return
+    if sys.argv[1:2] == ["examples"]:                  # only the histories of the demo's replay (the rest is kept)
+        path = os.path.join(X, "results", "redset.json"); out = json.load(open(path))
+        con = duckdb.connect(os.path.join(DATA, "work.duckdb"))
+        con.execute("SET threads=16"); con.execute("SET memory_limit='40GB'"); con.execute(f"SET temp_directory='{DATA}/tmp'")
+        for name in sys.argv[2:] or list(out["sets"]):
+            load(con, name); out["sets"][name]["examples"] = examples(con, out["settings"]["first"])
+            print(name, [(e["key"], e["executions"], len(e["points"])) for e in out["sets"][name]["examples"]], flush=True)
             json.dump(out, open(path, "w"), indent=1)
         return
     names = sys.argv[1:] or [n for n in ("serverless", "provisioned") if os.path.exists(os.path.join(DATA, f"{n}_full.parquet"))]
