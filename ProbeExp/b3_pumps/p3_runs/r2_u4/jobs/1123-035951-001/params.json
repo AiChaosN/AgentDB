@@ -1,0 +1,53 @@
+{
+ "default": [
+  "1234",
+  "2025-06-01",
+  "2025-07-01"
+ ],
+ "doc": "dashboard of one site: per pump and day, readings, mean flow, peak pressure, energy",
+ "params": [
+  {
+   "name": "$1",
+   "type": "int",
+   "default": "1234",
+   "doc": "site id, BIGINT (a site that does not exist gives an empty result)",
+   "range": [
+    1,
+    2000
+   ],
+   "edges": [
+    "0",
+    "999999999999"
+   ]
+  },
+  {
+   "name": "$2",
+   "type": "date",
+   "default": "2025-06-01",
+   "doc": "first day (inclusive)",
+   "range": [
+    "2024-01-01",
+    "2025-12-31"
+   ],
+   "edges": [
+    "1900-01-01",
+    "2100-12-31"
+   ]
+  },
+  {
+   "name": "$3",
+   "type": "date",
+   "default": "2025-07-01",
+   "doc": "end day (exclusive)",
+   "range": [
+    "2024-01-01",
+    "2025-12-31"
+   ],
+   "edges": [
+    "1900-01-01",
+    "2100-12-31"
+   ]
+  }
+ ],
+ "family": "pumps"
+}

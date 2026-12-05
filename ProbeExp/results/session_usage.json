@@ -1,0 +1,470 @@
+[
+ {
+  "session": "E3 transaction-engine agent",
+  "model": "claude-opus-5-5",
+  "api_messages": 81,
+  "tokens": {
+   "input": 164,
+   "output": 186369,
+   "cache_write": 266761,
+   "cache_read": 14764964
+  },
+  "wall_s": 1942
+ },
+ {
+  "session": "B3 query agent u2",
+  "model": "claude-opus-5-5",
+  "api_messages": 45,
+  "tokens": {
+   "input": 90,
+   "output": 143371,
+   "cache_write": 193677,
+   "cache_read": 6118532
+  },
+  "wall_s": 1298
+ },
+ {
+  "session": "B4 storage agent (real hits data)",
+  "model": "claude-opus-5-5",
+  "api_messages": 39,
+  "tokens": {
+   "input": 80,
+   "output": 141082,
+   "cache_write": 229487,
+   "cache_read": 5268013
+  },
+  "wall_s": 1663
+ },
+ {
+  "session": "B1 first-correct q03",
+  "model": "claude-opus-5-5",
+  "api_messages": 8,
+  "tokens": {
+   "input": 16,
+   "output": 7761,
+   "cache_write": 43217,
+   "cache_read": 360862
+  },
+  "wall_s": 72
+ },
+ {
+  "session": "P1 param query agent q18",
+  "model": "claude-opus-5-5",
+  "api_messages": 78,
+  "tokens": {
+   "input": 156,
+   "output": 129433,
+   "cache_write": 214282,
+   "cache_read": 10736979
+  },
+  "wall_s": 1692
+ },
+ {
+  "session": "B1 first-correct q01",
+  "model": "claude-opus-5-5",
+  "api_messages": 9,
+  "tokens": {
+   "input": 18,
+   "output": 8831,
+   "cache_write": 64061,
+   "cache_read": 403021
+  },
+  "wall_s": 84
+ },
+ {
+  "session": "Execution-path breakdown",
+  "model": "claude-fable-5-2",
+  "api_messages": 31,
+  "tokens": {
+   "input": 62,
+   "output": 97587,
+   "cache_write": 364687,
+   "cache_read": 6214596
+  },
+  "wall_s": 924
+ },
+ {
+  "session": "Build AgentDB demo runtime and UI",
+  "model": "claude-fable-5-2",
+  "api_messages": 91,
+  "tokens": {
+   "input": 184,
+   "output": 226923,
+   "cache_write": 631487,
+   "cache_read": 22736151
+  },
+  "wall_s": 2851
+ },
+ {
+  "session": "B4 query agent h2",
+  "model": "claude-opus-5-5",
+  "api_messages": 55,
+  "tokens": {
+   "input": 110,
+   "output": 135768,
+   "cache_write": 195474,
+   "cache_read": 7380918
+  },
+  "wall_s": 1737
+ },
+ {
+  "session": "P2 second-model param agent q01",
+  "model": "claude-fable-5-2",
+  "api_messages": 41,
+  "tokens": {
+   "input": 82,
+   "output": 161330,
+   "cache_write": 282317,
+   "cache_read": 6853254
+  },
+  "wall_s": 1706
+ },
+ {
+  "session": "P2 second-model param agent q03",
+  "model": "claude-fable-5-2",
+  "api_messages": 38,
+  "tokens": {
+   "input": 76,
+   "output": 175389,
+   "cache_write": 234397,
+   "cache_read": 5729648
+  },
+  "wall_s": 1911
+ },
+ {
+  "session": "B4 query agent h4",
+  "model": "claude-opus-5-5",
+  "api_messages": 88,
+  "tokens": {
+   "input": 176,
+   "output": 156021,
+   "cache_write": 242697,
+   "cache_read": 14189422
+  },
+  "wall_s": 1547
+ },
+ {
+  "session": "P2 second-model param agent q18",
+  "model": "claude-fable-5-2",
+  "api_messages": 51,
+  "tokens": {
+   "input": 102,
+   "output": 188473,
+   "cache_write": 261937,
+   "cache_read": 9264612
+  },
+  "wall_s": 2085
+ },
+ {
+  "session": "B4 query agent h3",
+  "model": "claude-opus-5-5",
+  "api_messages": 79,
+  "tokens": {
+   "input": 158,
+   "output": 175885,
+   "cache_write": 249832,
+   "cache_read": 13259475
+  },
+  "wall_s": 1815
+ },
+ {
+  "session": "B1 first-correct q18",
+  "model": "claude-opus-5-5",
+  "api_messages": 9,
+  "tokens": {
+   "input": 18,
+   "output": 9350,
+   "cache_write": 43734,
+   "cache_read": 412812
+  },
+  "wall_s": 91
+ },
+ {
+  "session": "P2 second-model param agent q09",
+  "model": "claude-fable-5-2",
+  "api_messages": 65,
+  "tokens": {
+   "input": 130,
+   "output": 199890,
+   "cache_write": 320535,
+   "cache_read": 12781170
+  },
+  "wall_s": 3056
+ },
+ {
+  "session": "E2 query agent q03",
+  "model": "claude-opus-5-5",
+  "api_messages": 53,
+  "tokens": {
+   "input": 106,
+   "output": 86983,
+   "cache_write": 162267,
+   "cache_read": 6092889
+  },
+  "wall_s": 884
+ },
+ {
+  "session": "B4 query agent h5",
+  "model": "claude-opus-5-5",
+  "api_messages": 67,
+  "tokens": {
+   "input": 134,
+   "output": 182092,
+   "cache_write": 251909,
+   "cache_read": 10473460
+  },
+  "wall_s": 1842
+ },
+ {
+  "session": "P1 param query agent q09",
+  "model": "claude-opus-5-5",
+  "api_messages": 53,
+  "tokens": {
+   "input": 106,
+   "output": 90825,
+   "cache_write": 145862,
+   "cache_read": 5861347
+  },
+  "wall_s": 1078
+ },
+ {
+  "session": "P1 param query agent q03",
+  "model": "claude-opus-5-5",
+  "api_messages": 83,
+  "tokens": {
+   "input": 166,
+   "output": 119211,
+   "cache_write": 208662,
+   "cache_read": 10966868
+  },
+  "wall_s": 1252
+ },
+ {
+  "session": "E1 storage-manager agent",
+  "model": "claude-opus-5-5",
+  "api_messages": 39,
+  "tokens": {
+   "input": 78,
+   "output": 138064,
+   "cache_write": 212428,
+   "cache_read": 5401390
+  },
+  "wall_s": 1438
+ },
+ {
+  "session": "E2 query agent q06",
+  "model": "claude-opus-5-5",
+  "api_messages": 69,
+  "tokens": {
+   "input": 138,
+   "output": 109162,
+   "cache_write": 169308,
+   "cache_read": 7636622
+  },
+  "wall_s": 1044
+ },
+ {
+  "session": "P2 second-model param agent q06",
+  "model": "claude-fable-5-2",
+  "api_messages": 45,
+  "tokens": {
+   "input": 90,
+   "output": 183125,
+   "cache_write": 249528,
+   "cache_read": 7777281
+  },
+  "wall_s": 1919
+ },
+ {
+  "session": "E2 query agent q01",
+  "model": "claude-opus-5-5",
+  "api_messages": 74,
+  "tokens": {
+   "input": 148,
+   "output": 143560,
+   "cache_write": 208012,
+   "cache_read": 10334506
+  },
+  "wall_s": 1366
+ },
+ {
+  "session": "E2 query agent q09",
+  "model": "claude-opus-5-5",
+  "api_messages": 66,
+  "tokens": {
+   "input": 132,
+   "output": 167607,
+   "cache_write": 230148,
+   "cache_read": 9836047
+  },
+  "wall_s": 1567
+ },
+ {
+  "session": "P1 param query agent q01",
+  "model": "claude-opus-5-5",
+  "api_messages": 65,
+  "tokens": {
+   "input": 130,
+   "output": 103430,
+   "cache_write": 181645,
+   "cache_read": 8007158
+  },
+  "wall_s": 1572
+ },
+ {
+  "session": "M1 incremental maintenance agent",
+  "model": "claude-opus-5-5",
+  "api_messages": 58,
+  "tokens": {
+   "input": 118,
+   "output": 126940,
+   "cache_write": 304677,
+   "cache_read": 11164055
+  },
+  "wall_s": 2065
+ },
+ {
+  "session": "Demo UI revision",
+  "model": "claude-fable-5-2",
+  "api_messages": 30,
+  "tokens": {
+   "input": 60,
+   "output": 24540,
+   "cache_write": 198773,
+   "cache_read": 4325107
+  },
+  "wall_s": 285
+ },
+ {
+  "session": "B3 query agent u3",
+  "model": "claude-opus-5-5",
+  "api_messages": 67,
+  "tokens": {
+   "input": 134,
+   "output": 126295,
+   "cache_write": 178584,
+   "cache_read": 8693313
+  },
+  "wall_s": 1216
+ },
+ {
+  "session": "P1 param query agent q06",
+  "model": "claude-opus-5-5",
+  "api_messages": 81,
+  "tokens": {
+   "input": 162,
+   "output": 115799,
+   "cache_write": 179553,
+   "cache_read": 10036162
+  },
+  "wall_s": 1151
+ },
+ {
+  "session": "Draw AgentDB architecture figure",
+  "model": "claude-opus-5-5",
+  "api_messages": 27,
+  "tokens": {
+   "input": 58,
+   "output": 88886,
+   "cache_write": 231497,
+   "cache_read": 3126239
+  },
+  "wall_s": 949
+ },
+ {
+  "session": "B3 query agent u1",
+  "model": "claude-opus-5-5",
+  "api_messages": 41,
+  "tokens": {
+   "input": 82,
+   "output": 92248,
+   "cache_write": 140359,
+   "cache_read": 4372852
+  },
+  "wall_s": 876
+ },
+ {
+  "session": "B1 first-correct q09",
+  "model": "claude-opus-5-5",
+  "api_messages": 9,
+  "tokens": {
+   "input": 18,
+   "output": 7735,
+   "cache_write": 41583,
+   "cache_read": 414783
+  },
+  "wall_s": 76
+ },
+ {
+  "session": "Related-work fact sheet",
+  "model": "claude-fable-5-2",
+  "api_messages": 49,
+  "tokens": {
+   "input": 98,
+   "output": 76571,
+   "cache_write": 415540,
+   "cache_read": 12503788
+  },
+  "wall_s": 910
+ },
+ {
+  "session": "B3 storage agent (pumps)",
+  "model": "claude-opus-5-5",
+  "api_messages": 55,
+  "tokens": {
+   "input": 110,
+   "output": 138408,
+   "cache_write": 186703,
+   "cache_read": 7429674
+  },
+  "wall_s": 1431
+ },
+ {
+  "session": "B4 query agent h1",
+  "model": "claude-opus-5-5",
+  "api_messages": 50,
+  "tokens": {
+   "input": 100,
+   "output": 68682,
+   "cache_write": 127952,
+   "cache_read": 5128722
+  },
+  "wall_s": 714
+ },
+ {
+  "session": "B1 first-correct q06",
+  "model": "claude-opus-5-5",
+  "api_messages": 11,
+  "tokens": {
+   "input": 22,
+   "output": 5274,
+   "cache_write": 31617,
+   "cache_read": 455507
+  },
+  "wall_s": 54
+ },
+ {
+  "session": "Reference folder and prior art",
+  "model": "claude-opus-5-5",
+  "api_messages": 64,
+  "tokens": {
+   "input": 128,
+   "output": 65903,
+   "cache_write": 207694,
+   "cache_read": 7562692
+  },
+  "wall_s": 1177
+ },
+ {
+  "session": "E2 query agent q18",
+  "model": "claude-opus-5-5",
+  "api_messages": 36,
+  "tokens": {
+   "input": 72,
+   "output": 48912,
+   "cache_write": 93439,
+   "cache_read": 2777123
+  },
+  "wall_s": 480
+ }
+]

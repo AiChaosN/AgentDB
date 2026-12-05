@@ -1,0 +1,268 @@
+{
+ "duckdb": "2.0.1",
+ "file": "/path/to/AgentDB/pilot/data/sf10/tpch.duckdb",
+ "sets": [
+  {
+   "threads": 32,
+   "params": [
+    "MAIL",
+    "SHIP",
+    "1994-01-01",
+    "1995-01-01"
+   ],
+   "duck": 0.02832261798903346,
+   "quick": 0.00313730095513165,
+   "quick_ok": true,
+   "optimized": 0.0019265839946456254,
+   "optimized_ok": true
+  },
+  {
+   "threads": 32,
+   "params": [
+    "RAIL",
+    "MAIL",
+    "1996-01-01",
+    "1997-01-01"
+   ],
+   "duck": 0.030303613981232047,
+   "quick": 0.0032321689650416374,
+   "quick_ok": true,
+   "optimized": 0.001887810998596251,
+   "optimized_ok": true
+  },
+  {
+   "threads": 32,
+   "params": [
+    "MAIL",
+    "RAIL",
+    "1997-01-01",
+    "1998-01-01"
+   ],
+   "duck": 0.03157922299578786,
+   "quick": 0.0036589810042642057,
+   "quick_ok": true,
+   "optimized": 0.0020228439825586975,
+   "optimized_ok": true
+  },
+  {
+   "threads": 32,
+   "params": [
+    "SHIP",
+    "REG AIR",
+    "1994-01-01",
+    "1995-01-01"
+   ],
+   "duck": 0.03198807197622955,
+   "quick": 0.0034817190025933087,
+   "quick_ok": true,
+   "optimized": 0.002380837977398187,
+   "optimized_ok": true
+  },
+  {
+   "threads": 32,
+   "params": [
+    "SHIP",
+    "RAIL",
+    "1995-01-01",
+    "1996-01-01"
+   ],
+   "duck": 0.033228734973818064,
+   "quick": 0.0031701819971203804,
+   "quick_ok": true,
+   "optimized": 0.0019963340018875897,
+   "optimized_ok": true
+  },
+  {
+   "threads": 32,
+   "params": [
+    "MAIL",
+    "TRUCK",
+    "1996-01-01",
+    "1997-01-01"
+   ],
+   "duck": 0.029199997952673584,
+   "quick": 0.0028677330119535327,
+   "quick_ok": true,
+   "optimized": 0.0017520850524306297,
+   "optimized_ok": true
+  },
+  {
+   "threads": 32,
+   "params": [
+    "TRUCK",
+    "REG AIR",
+    "1994-01-01",
+    "1995-01-01"
+   ],
+   "duck": 0.02925505198072642,
+   "quick": 0.003214856027625501,
+   "quick_ok": true,
+   "optimized": 0.0019898319733329117,
+   "optimized_ok": true
+  },
+  {
+   "threads": 32,
+   "params": [
+    "AIR",
+    "SHIP",
+    "1997-01-01",
+    "1998-01-01"
+   ],
+   "duck": 0.029077877989038825,
+   "quick": 0.0029024180257692933,
+   "quick_ok": true,
+   "optimized": 0.001814172021113336,
+   "optimized_ok": true
+  },
+  {
+   "threads": 32,
+   "params": [
+    "AIR",
+    "RAIL",
+    "1995-01-01",
+    "1996-01-01"
+   ],
+   "duck": 0.0290080169797875,
+   "quick": 0.00305235997075215,
+   "quick_ok": true,
+   "optimized": 0.0018250819994136691,
+   "optimized_ok": true
+  },
+  {
+   "threads": 1,
+   "params": [
+    "MAIL",
+    "SHIP",
+    "1994-01-01",
+    "1995-01-01"
+   ],
+   "duck": 0.2788336989469826,
+   "quick": 0.01147723599569872,
+   "quick_ok": true,
+   "optimized": 0.00839097099378705,
+   "optimized_ok": true
+  },
+  {
+   "threads": 1,
+   "params": [
+    "RAIL",
+    "MAIL",
+    "1996-01-01",
+    "1997-01-01"
+   ],
+   "duck": 0.2809574130224064,
+   "quick": 0.01033062901115045,
+   "quick_ok": true,
+   "optimized": 0.0058219299535267055,
+   "optimized_ok": true
+  },
+  {
+   "threads": 1,
+   "params": [
+    "MAIL",
+    "RAIL",
+    "1997-01-01",
+    "1998-01-01"
+   ],
+   "duck": 0.27869010000722483,
+   "quick": 0.008704691019374877,
+   "quick_ok": true,
+   "optimized": 0.005602427001576871,
+   "optimized_ok": true
+  },
+  {
+   "threads": 1,
+   "params": [
+    "SHIP",
+    "REG AIR",
+    "1994-01-01",
+    "1995-01-01"
+   ],
+   "duck": 0.27894922700943425,
+   "quick": 0.011720873997546732,
+   "quick_ok": true,
+   "optimized": 0.009311822999734432,
+   "optimized_ok": true
+  },
+  {
+   "threads": 1,
+   "params": [
+    "SHIP",
+    "RAIL",
+    "1995-01-01",
+    "1996-01-01"
+   ],
+   "duck": 0.2865208879811689,
+   "quick": 0.011376316018868238,
+   "quick_ok": true,
+   "optimized": 0.008505866979248822,
+   "optimized_ok": true
+  },
+  {
+   "threads": 1,
+   "params": [
+    "MAIL",
+    "TRUCK",
+    "1996-01-01",
+    "1997-01-01"
+   ],
+   "duck": 0.2843359989929013,
+   "quick": 0.010215753049124032,
+   "quick_ok": true,
+   "optimized": 0.006751046981662512,
+   "optimized_ok": true
+  },
+  {
+   "threads": 1,
+   "params": [
+    "TRUCK",
+    "REG AIR",
+    "1994-01-01",
+    "1995-01-01"
+   ],
+   "duck": 0.27969302801648155,
+   "quick": 0.011208280979190022,
+   "quick_ok": true,
+   "optimized": 0.008871264988556504,
+   "optimized_ok": true
+  },
+  {
+   "threads": 1,
+   "params": [
+    "AIR",
+    "SHIP",
+    "1997-01-01",
+    "1998-01-01"
+   ],
+   "duck": 0.2816814069519751,
+   "quick": 0.009006098029203713,
+   "quick_ok": true,
+   "optimized": 0.005569514993112534,
+   "optimized_ok": true
+  },
+  {
+   "threads": 1,
+   "params": [
+    "AIR",
+    "RAIL",
+    "1995-01-01",
+    "1996-01-01"
+   ],
+   "duck": 0.287248338048812,
+   "quick": 0.012295815977267921,
+   "quick_ok": true,
+   "optimized": 0.008846849028486758,
+   "optimized_ok": true
+  }
+ ],
+ "geo_ms@32": {
+  "duck": 30.18,
+  "quick": 3.18,
+  "optimized": 1.95
+ },
+ "geo_ms@1": {
+  "duck": 281.86,
+  "quick": 10.64,
+  "optimized": 7.37
+ }
+}

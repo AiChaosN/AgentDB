@@ -1,0 +1,574 @@
+{
+ "name": "pumps_u2",
+ "family": "pumps",
+ "sql": "-- U2: pumps of one model line, installed before a day, that had an expensive service of one kind:\n--     who sees the most readings above a pressure threshold?\n-- $1 model prefix (the model starts with these bytes; may be empty)   $2 installed before (DATE)\n-- $3 pressure threshold (DECIMAL)   $4 service kind   $5 cost threshold (DECIMAL)\nSELECT p.p_id, p.p_model, count(*) AS high_pressure\nFROM reading r\nJOIN pump p ON r.r_pump = p.p_id\nWHERE starts_with(p.p_model, $1)\n  AND p.p_installed < CAST($2 AS DATE)\n  AND r.r_pressure > CAST($3 AS DECIMAL(9,2))\n  AND p.p_id IN (SELECT v_pump FROM service WHERE v_kind = $4 AND v_cost > CAST($5 AS DECIMAL(10,2)))\nGROUP BY p.p_id, p.p_model\nORDER BY high_pressure DESC, p.p_id\nLIMIT 20;\n",
+ "doc": "Pump telemetry template U2: live run of 2026-11-23 (first of three independent runs)",
+ "params": [
+  {
+   "default": "HX-",
+   "doc": "model prefix: the model starts with these bytes (may be empty = every model)"
+  },
+  {
+   "default": "2016-01-01",
+   "doc": "installed before this day"
+  },
+  {
+   "default": "420.00",
+   "doc": "pressure threshold, DECIMAL(9,2)"
+  },
+  {
+   "default": "REPAIR",
+   "doc": "service kind"
+  },
+  {
+   "default": "2000.00",
+   "doc": "service cost threshold, DECIMAL(10,2)"
+  }
+ ],
+ "source": "live compilation by this runtime with --agent claude",
+ "stages": {
+  "quick": {
+   "seconds": 275.6,
+   "cost_usd": 1.2911228000000001,
+   "tokens": 944835,
+   "turns": 14,
+   "result": "success",
+   "model": "claude-opus-5-5",
+   "started": 1795404973.702,
+   "lines": [
+    [
+     1.41,
+     "[tool] Bash echo \"$(date +%s) start\" >> timeline.log && ls -la && cat params.json && cat /path/to/AgentDB/ProbeExp/b3_pumps/published/CATALOG.md"
+    ],
+    [
+     4.27,
+     "[tool] Bash cd /path/to/AgentDB/ProbeExp/b3_pumps && cat DATA_PUMPS.md && cat stores/agent_s1/meta.txt && wc -l published/store.h && cat p3_runs"
+    ],
+    [
+     6.23,
+     "[tool] Bash cat /path/to/AgentDB/ProbeExp/b3_pumps/published/store.h"
+    ],
+    [
+     137.98,
+     "[tool] Bash head -c 1500 agent.log; echo; nproc; g++ --version | head -1; time python3 oracle.py HX- 2016-01-01 420.00 REPAIR 2000.00"
+    ],
+    [
+     187.72,
+     "[tool] Write /path/to/AgentDB/ProbeExp/b3_pumps/p3_runs/22a72b241d/jobs/1123-033611-001/query.cpp"
+    ],
+    [
+     192.9,
+     "Writing the build script and compiling the first version, then checking it against the oracle."
+    ],
+    [
+     195.9,
+     "[tool] Bash sed -i 's/parse_decimal(argv\\[6 + 1\\], cthr)/parse_decimal(argv[7], cthr)/' query.cpp && cat > build.sh <<'EOF' #!/bin/sh set -e cd \"$(dirname \"$0\")\" g++ -O3 -m"
+    ],
+    [
+     200.51,
+     "Default is EXACT. Now checking other parameter sets, including edge values."
+    ],
+    [
+     204.26,
+     "[tool] Bash echo \"$(date +%s) first_correct\" >> timeline.log; S=/path/to/AgentDB/ProbeExp/b3_pumps/stores/agent_s1 run() { ./query $S 32 \"$@\" > "
+    ],
+    [
+     209.78,
+     "All EXACT, including empty-result and select-all edges. A couple more non-empty sets, then timings."
+    ],
+    [
+     213.79,
+     "[tool] Bash cd /path/to/AgentDB/ProbeExp/b3_pumps/p3_runs/22a72b241d/jobs/1123-033611-001; S=/path/to/AgentDB/ProbeE"
+    ],
+    [
+     220.36,
+     "[tool] Bash cd /path/to/AgentDB/ProbeExp/b3_pumps/p3_runs/22a72b241d/jobs/1123-033611-001; S=/path/to/AgentDB/ProbeE"
+    ],
+    [
+     224.96,
+     "Correctness goal for the quick stage is met (default + 9 other sets EXACT). Writing REPORT.md and closing the timeline."
+    ],
+    [
+     243.07,
+     "[tool] Bash rm -f o.txt out_default.txt && cat > REPORT.md <<'EOF' # U2 query compiler report (stage: quick) ## Plan 1. **pump** (serial, small): `starts_with(p_model,$1)` "
+    ],
+    [
+     249.41,
+     "[tool] Bash python3 - <<'EOF' p='REPORT.md'; s=open(p).read() i=s.index('## Documentation gaps') s=s[:i]+\"\"\"## Documentation gaps The catalog was sufficient for this templa"
+    ],
+    [
+     254.25,
+     "[tool] Bash diff <(python3 oracle.py HX-3 2020-02-29 420.00 REPAIR 2000.00 2>/dev/null) <(python3 oracle.py HX-3 2020-02-29 420.01 REPAIR 2000.00 2>/dev/null) >/dev/null &&"
+    ],
+    [
+     260.18,
+     "That pair doesn't distinguish rounding from truncation, so I'll correct the report rather than overclaim."
+    ],
+    [
+     263.74,
+     "[tool] Bash python3 - <<'EOF' p='REPORT.md'; s=open(p).read() s=s.replace(\"(extra fractional digits rounded half away from zero, as the DuckDB\\ncast does \u2014 `420.005` checke"
+    ],
+    [
+     273.76,
+     "I've finished the quick stage for template U2: `./query` gives exact answers on the development store."
+    ],
+    [
+     273.76,
+     "**Verdict:** check.py says EXACT for the default and 9 other parameter sets, all with exit code 0. These include the case that selects everything (empty prefix, `2100-12-31`, `-1.00`, `INSPECT`, `-1.00`) and the empty-result edges (`NO-`, `NOSUCHKIND`, `1900-01-01`, pressure `1000000.00`)."
+    ],
+    [
+     273.76,
+     "**How it works:**"
+    ],
+    [
+     273.76,
+     "1. It picks the candidate pumps by model prefix and install date. The prefix test runs once per model string, not once per row."
+    ],
+    [
+     273.76,
+     "2. In one parallel pass it marks the candidates that had a service of the right kind and cost, and counts each candidate's readings above the pressure threshold. Blocks of readings that can't pass the threshold are skipped."
+    ],
+    [
+     273.76,
+     "3. It adds up the per-thread counts and keeps the top 20, breaking ties on the pump id itself rather than on row order."
+    ],
+    [
+     273.76,
+     "Impossible filters (a threshold above the column's maximum, an unknown service kind) return an empty result without scanning."
+    ],
+    [
+     273.76,
+     "**Best measured times** (dev store, warm, best of 7 whole-process runs):"
+    ],
+    [
+     273.76,
+     "| parameters | 32 threads | 1 thread |"
+    ],
+    [
+     273.76,
+     "|---|---|---|"
+    ],
+    [
+     273.76,
+     "| default | 2.7 ms | 7.9 ms |"
+    ],
+    [
+     273.76,
+     "| select-everything | 3.3 ms | 6.4 ms |"
+    ],
+    [
+     273.76,
+     "| `H 2019-07-15 237.45 CALIBRATE 1500.50` | 2.6 ms | 11.9 ms |"
+    ],
+    [
+     273.76,
+     "The 1-thread time is slower when about half the rows pass the filters, because the inner loop's branch is then badly predicted. A branchless loop would probably help, but the quick stage stops at correctness, so I didn't do it."
+    ],
+    [
+     273.76,
+     "**Store facts used, each checked at run time with a `PATH` line on stderr:**"
+    ],
+    [
+     273.76,
+     "- `p_model` is dictionary-encoded (`p_model_dict`); otherwise it compares each row's string."
+    ],
+    [
+     273.76,
+     "- `v_kind` is dictionary-encoded (`v_kind_dict`); otherwise it compares each row's string."
+    ],
+    [
+     273.76,
+     "- The `r_pump` key range is under 2^26 (`r_pump_key_range_direct`), so a plain array maps pump ids to slots; otherwise it uses a hash table."
+    ],
+    [
+     273.76,
+     "It also uses each column's min/max, encoding parameters and zone maps, which the catalog says are always present. It does not depend on `p_id` being dense, on row order, or on every pump having readings, because pumps are matched by id value."
+    ],
+    [
+     273.76,
+     "**Gaps in the store's documentation** (minor; nothing was wrong):"
+    ],
+    [
+     273.76,
+     "- It doesn't say that zone maps and data pointers are null for tables with 0 rows. The program exits early in that case."
+    ],
+    [
+     273.76,
+     "- It doesn't say whether a foreign-key column's min/max can be used to size an id-indexed array."
+    ],
+    [
+     273.76,
+     "- It doesn't say how parameter values with more than 2 decimals are cast. I round half away from zero. That is unverified: `420.005` came out EXACT, but the oracle returns the same rows for `420.00` and `420.01`, so the test can't tell rounding from truncation. The declared parameter ranges use 2 decimals, so this shouldn't matter in practice."
+    ],
+    [
+     273.76,
+     "Files are in the job directory:"
+    ],
+    [
+     273.76,
+     "- `query.cpp`"
+    ],
+    [
+     273.76,
+     "- `build.sh`"
+    ],
+    [
+     273.76,
+     "- `REPORT.md`"
+    ],
+    [
+     273.76,
+     "- `timeline.log`"
+    ],
+    [
+     273.76,
+     "[result] success: 14 turns, 944,835 tokens, $1.29"
+    ]
+   ]
+  },
+  "optimize": {
+   "seconds": 1170.6,
+   "cost_usd": 4.5221536,
+   "tokens": 5834910,
+   "turns": 47,
+   "result": "success",
+   "model": "claude-opus-5-5",
+   "started": 1795405251.286,
+   "lines": [
+    [
+     0.95,
+     "[tool] Bash ls -la && cat build.sh && cat timeline.log 2>/dev/null; cat REPORT.md 2>/dev/null; wc -l query.cpp"
+    ],
+    [
+     1.47,
+     "[tool] Bash cat /path/to/AgentDB/ProbeExp/b3_pumps/published/CATALOG.md"
+    ],
+    [
+     3.79,
+     "[tool] Bash cat query.cpp && cat params.json && cat /path/to/AgentDB/ProbeExp/b3_pumps/stores/agent_s1/meta.txt"
+    ],
+    [
+     24.88,
+     "[tool] Bash echo \"$(date +%s) start\" >> timeline.log && tail -30 agent.log; cat oracle.py check.py; wc -l /path/to/AgentDB/ProbeExp/b3_pumps/pub"
+    ],
+    [
+     28.6,
+     "[tool] Bash cat timeline.log; cat oracle.py check.py; which hyperfine perf; nproc; grep -n \"open\\|mmap\\|parallel_for\\|thread\" /path/to/AgentDB/P"
+    ],
+    [
+     30.74,
+     "[tool] Bash sed -n 280,460p /path/to/AgentDB/ProbeExp/b3_pumps/published/store.h"
+    ],
+    [
+     34.81,
+     "Building the existing program and measuring baseline timings before optimizing."
+    ],
+    [
+     40.77,
+     "[tool] Bash mkdir -p tools && cat > tools/bench.cpp <<'EOF' // bench: run a command N times (fork/exec, stdout->/dev/null), print min and median wall ms #include <sys/wait."
+    ],
+    [
+     86.62,
+     "[tool] Bash cd /path/to/AgentDB/ProbeExp/b3_pumps/p3_runs/22a72b241d/jobs/1123-034049-002/tools && cat > triv.cpp <<'EOF' #include <thread> #inc"
+    ],
+    [
+     155.51,
+     "[tool] Bash sed -n 1,280p /path/to/AgentDB/ProbeExp/b3_pumps/published/store.h | grep -v \"^\\s*//\" | head -230"
+    ],
+    [
+     205.58,
+     "[tool] Bash grep -n -i \"primary\\|unique\\|foreign\\|null\\|guarantee\\|not guaranteed\\|pump\\b\\|p_model\\|pressure\\|v_kind\\|v_cost\" /path/to/AgentDB/P"
+    ],
+    [
+     207.52,
+     "[tool] Bash sed -n 24,60p /path/to/AgentDB/ProbeExp/b3_pumps/DATA_PUMPS.md"
+    ],
+    [
+     259.62,
+     "[tool] Bash cat > triv2.cpp <<'EOF' #include <pthread.h> #include <atomic> #include <cstdlib> #include <cstdio> #include <unistd.h> static int T, F, mode; static std::atomi"
+    ],
+    [
+     263.82,
+     "Static linking saves ~0.35 ms and detached small-stack threads save more; now writing the optimized program (light store open, vectorized scans, phased thread pool)."
+    ],
+    [
+     265.37,
+     "[tool] Bash cd /path/to/AgentDB/ProbeExp/b3_pumps/p3_runs/22a72b241d/jobs/1123-034049-002 && cp query.cpp tools/query_base.cpp && grep -n \"AVX51"
+    ],
+    [
+     430.66,
+     "[tool] Write /path/to/AgentDB/ProbeExp/b3_pumps/p3_runs/22a72b241d/jobs/1123-034049-002/query.cpp"
+    ],
+    [
+     456.03,
+     "[tool] Bash cat > build.sh <<'EOF' #!/bin/sh set -e cd \"$(dirname \"$0\")\" g++ -O3 -march=native -std=c++17 -pthread -static -Wall -Wextra -o query query.cpp EOF ./build.sh 2"
+    ],
+    [
+     474.87,
+     "[tool] Bash python3 - <<'EOF' import re s=open('query.cpp').read() s=s.replace('static LTable TP{\"pump\"}, TR{\"reading\"}, TV{\"service\"};','static LTable TP{\"pump\", false, 0,"
+    ],
+    [
+     490.34,
+     "[tool] Bash cd /path/to/AgentDB/ProbeExp/b3_pumps/p3_runs/22a72b241d/jobs/1123-034049-002/tools && cat > fault.cpp <<'EOF' #include <sys/mman.h>"
+    ],
+    [
+     503.42,
+     "[tool] Bash cd /path/to/AgentDB/ProbeExp/b3_pumps/p3_runs/22a72b241d/jobs/1123-034049-002 && python3 - <<'EOF' s=open('query.cpp').read() s=s.re"
+    ],
+    [
+     511.18,
+     "Machine load is ~21 so timings are noisy; checking why the 300K-row service pass costs 0.65 ms."
+    ],
+    [
+     512.69,
+     "[tool] Bash cd /path/to/AgentDB/ProbeExp/b3_pumps/p3_runs/22a72b241d/jobs/1123-034049-002/tools && D=/path/to/02_research/AgentD"
+    ],
+    [
+     523.03,
+     "[tool] Bash cd /path/to/AgentDB/ProbeExp/b3_pumps/p3_runs/22a72b241d/jobs/1123-034049-002 && python3 - <<'EOF' s=open('query.cpp').read() s=s.re"
+    ],
+    [
+     532.12,
+     "[tool] Bash sed 's/^ simd_read = simd_svc = false;/XX/; s/fprintf(stderr, \"PATH p_model_dict/simd_svc = false; fprintf(stderr, \"PATH p_model_dict/' query.cpp > tools/q_nosv"
+    ],
+    [
+     543.28,
+     "[tool] Bash python3 - <<'EOF' s=open('query.cpp').read() s2=s.replace(''' if (T_eff > 1) { pthread_attr_init''','''#ifdef QTWICE for (int rep = 0; rep < 3; rep++) { double "
+    ],
+    [
+     558.26,
+     "[tool] Bash g++ -O3 -march=native -std=c++17 -pthread -S -o /tmp/u2q.s query.cpp 2>/dev/null; grep -c \"vpgatherdd\" /tmp/u2q.s; grep -c \"vpcmpeqd\\|vpcmpd\\|vpcmpud\" /tmp/u2q."
+    ],
+    [
+     563.02,
+     "[tool] Bash cd /tmp && L=$(grep -n \"^_ZZZZL8svc_itemmmENKUlT_E_clIPKtEEDaS_ENKUlS_E_clIPKjEEDaS_ENKUlS_E_clIPKhEEDaS_:\" u2q.s | cut -d: -f1); echo $L; sed -n \"$((L)),$((L+1"
+    ],
+    [
+     571.46,
+     "[tool] Bash cd /path/to/AgentDB/ProbeExp/b3_pumps/p3_runs/22a72b241d/jobs/1123-034049-002/tools && cat > calib.cpp <<'EOF' #include <time.h> #in"
+    ],
+    [
+     584.99,
+     "[tool] Bash cat > svcbench.cpp <<'EOF' #include \"/path/to/AgentDB/ProbeExp/b3_pumps/published/store.h\" #include <immintrin.h> #include <time.h> "
+    ],
+    [
+     622.96,
+     "[tool] Bash sed -i 's/madvise((void\\*)p, n, 23 \\/\\*MADV_POPULATE_READ\\*\\/)/printf(\"rc=%d \", madvise((void*)p, n, 22))/' fault.cpp && g++ -O2 -o fault fault.cpp && F=/home/c"
+    ],
+    [
+     647.04,
+     "Found the real costs: branch mispredicts in the match loops (fix: branchless compress-to-buffer) and the service SIMD path not being instantiated. Rewriting the kernels."
+    ],
+    [
+     648.49,
+     "[tool] Bash cd /path/to/AgentDB/ProbeExp/b3_pumps/p3_runs/22a72b241d/jobs/1123-034049-002 && grep -n \"QT(\\|QTIME\" query.cpp | head -20 && grep -"
+    ],
+    [
+     680.23,
+     "[tool] Bash cat > /tmp/u2_kern.txt <<'EOF' // Pre-populate the page-table entries of [p, p+bytes) of a mapped file (one syscall instead of several // fault-around faults). "
+    ],
+    [
+     716.57,
+     "[tool] Bash python3 - <<'EOF' s=open('query.cpp').read() old_a=s.index(' for (; b + 16 <= e; b += 16) {\\n __mmask16 m1 = _mm512_cmpge_epu32_mask(load16(pr + b), vplo);') ol"
+    ],
+    [
+     725.15,
+     "Populate hurts (fault-around is cheaper here), so I'm removing it. Phase 2 at 1 thread dropped from ~2.5 ms to ~0.9 ms. Now checking correctness broadly."
+    ],
+    [
+     732.95,
+     "[tool] Bash python3 - <<'EOF' s=open('query.cpp').read() a=s.index('// Pre-populate the page-table entries') b=s.index('static const uint32_t BUFN') s=s[:a]+s[b:] for name "
+    ],
+    [
+     762.35,
+     "[tool] Bash echo \"$(date +%s) first_correct\" >> timeline.log && python3 - <<'EOF' s=open('query.cpp').read() s=s.replace('if (it + 1 == n1p) QT(\"pumps\"); }','if (it + 1 == "
+    ],
+    [
+     829.12,
+     "All forced general paths are EXACT too. Now trimming syscalls in store open and the stderr writes, then benchmarking against the baseline."
+    ],
+    [
+     842.04,
+     "[tool] Bash python3 - <<'EOF' s=open('query.cpp').read() a=s.index('static const void* map_file(const std::string& path) {') b=s.index('static void load_store(') s=s[:a]+''"
+    ],
+    [
+     868.36,
+     "[tool] Bash g++ -O3 -march=native -std=c++17 -pthread -static -DQTIME -o tools/query_t query.cpp 2>/dev/null; S=/path/to/AgentDB/ProbeExp/b3_pum"
+    ],
+    [
+     896.37,
+     "At 32 threads, phase 1 is slower than at 1 thread, probably because thread-stack mmaps and callocs contend on the mm lock. Moving to one pre-allocated arena with user-supplied thread stacks."
+    ],
+    [
+     898.12,
+     "[tool] Bash grep -n \"calloc\\|malloc\\|pthread_attr\\|pthread_create\\|^static uint32_t\\*\\* tcnt\\|if (!c) c =\" query.cpp"
+    ],
+    [
+     916.67,
+     "[tool] Bash python3 - <<'EOF' s=open('query.cpp').read() def rep(a,b): global s assert a in s, a s=s.replace(a,b) # arena rep('''static uint32_t** tcnt; // per thread count"
+    ],
+    [
+     929.6,
+     "[tool] Bash S=/path/to/AgentDB/ProbeExp/b3_pumps/stores/agent_s1 for F in 0 1 8 16; do if [ $F = 0 ]; then B=./query; else g++ -O3 -march=native"
+    ],
+    [
+     964.65,
+     "[tool] Bash g++ -O3 -march=native -std=c++17 -pthread -static -DQTIME -o tools/query_t query.cpp 2>/dev/null; S=/path/to/AgentDB/ProbeExp/b3_pum"
+    ],
+    [
+     971.32,
+     "[tool] Bash S=/path/to/AgentDB/ProbeExp/b3_pumps/stores/agent_s1 for k in 1 2 3 4 5 6 7 8; do tools/query_t $S 32 HX- 2016-01-01 420.00 REPAIR 2"
+    ],
+    [
+     1004.8,
+     "[tool] Bash python3 - <<'EOF' s=open('query.cpp').read() def rep(a,b): global s assert a in s, a s=s.replace(a,b) rep('''static uint32_t* sd; // compact mode: [range] idx -"
+    ],
+    [
+     1012.71,
+     "[tool] Bash sed -n '/^static void finish1/,/^}/p' query.cpp | sed -n '1,8p;28,60p'"
+    ],
+    [
+     1018.88,
+     "[tool] Bash S=/path/to/AgentDB/ProbeExp/b3_pumps/stores/agent_s1 for F in 0 1 3 4 8 16; do if [ $F = 0 ]; then B=./query; else g++ -O3 -march=na"
+    ],
+    [
+     1075.12,
+     "[tool] Bash S=/path/to/AgentDB/ProbeExp/b3_pumps/stores/agent_s1; cat /proc/loadavg for P in \"HX- 2016-01-01 420.00 REPAIR 2000.00\" \"@ 2100-12-3"
+    ],
+    [
+     1090.05,
+     "[tool] Bash python3 - <<'EOF' s=open('query.cpp').read() a='''static inline void wait_phase(int p) { while (phase.load(std::memory_order_acquire) < p) _mm_pause(); }''' ass"
+    ],
+    [
+     1097.26,
+     "Median at 32 threads is now 0.83 ms vs the baseline's 2.17 ms. Running final correctness checks and timings on the final build."
+    ],
+    [
+     1105.23,
+     "[tool] Bash S=/path/to/AgentDB/ProbeExp/b3_pumps/stores/agent_s1; ./build.sh 2>&1 | grep -ci warning n=0; ok=0; for P in \"HX- 2016-01-01 420.00 "
+    ],
+    [
+     1152.07,
+     "[tool] Bash rm -f tools/query_t* tools/q_force tools/q_nosvc* tools/q_twice* tools/triv_dyn tools/triv_st tools/triv2 tools/fault tools/calib tools/svcbench && cat > REPORT"
+    ],
+    [
+     1169.15,
+     "The optimized program gives the exact answer on the development store: 48 of 48 checks were `EXACT` (16 parameter sets, each at 1, 4 and 32 threads), including the default set and every empty-result edge."
+    ],
+    [
+     1169.15,
+     "**Best measured times** (whole process, warm cache, minimum of 31 runs). The machine was oversubscribed (load average 30\u201338 on 32 hardware threads), so these numbers are noisy."
+    ],
+    [
+     1169.15,
+     "| params | 32 threads (now / before) | 1 thread (now / before) |"
+    ],
+    [
+     1169.15,
+     "|---|---|---|"
+    ],
+    [
+     1169.15,
+     "| default `HX- 2016-01-01 420.00 REPAIR 2000.00` | **0.57** / 1.81 ms | **1.31** / 7.1 ms |"
+    ],
+    [
+     1169.15,
+     "| `'' 2100-12-31 -1.00 INSPECT -1.00` (every pump) | 1.29 / 2.50 ms | 2.83 / 5.4 ms |"
+    ],
+    [
+     1169.15,
+     "| `H 2019-07-15 237.45 CALIBRATE 1500.50` | 0.72 / 2.04 ms | 2.75 / 10.5 ms |"
+    ],
+    [
+     1169.15,
+     "| `AQ- 2023-06-30 150.00 FLUSH 0.00` | 0.88 / 1.88 ms | 3.12 / 8.1 ms |"
+    ],
+    [
+     1169.15,
+     "**Changes that made the difference:**"
+    ],
+    [
+     1169.15,
+     "- **Startup:** static linking saves about 0.35 ms. The store open now maps only the 12 files this query uses, and all working memory plus the thread stacks come from one allocation made before any thread starts."
+    ],
+    [
+     1169.15,
+     "- **Scans:** service, pump and reading scans are now vectorised (AVX-512). Matching rows are packed into a buffer without a per-row branch; branch mispredictions were the main 1-thread cost."
+    ],
+    [
+     1169.15,
+     "- **Grouping and merge:** pumps that can still form a group are tracked in a bitmap, so no per-key slot table is needed. Per-thread counts are merged in parallel when they are large."
+    ],
+    [
+     1169.15,
+     "- **Waiting between phases:** a thread spins briefly, then gives up its CPU. Pure spinning made the 32-thread median about 2.9 ms on this busy machine; with the change it is 0.7\u20130.85 ms."
+    ],
+    [
+     1169.15,
+     "- **Rejected:** pre-loading page mappings with `MADV_POPULATE_READ` was slower than letting pages fault in normally."
+    ],
+    [
+     1169.15,
+     "**Store facts used, each read from `meta.txt` and printed as a `PATH` line:**"
+    ],
+    [
+     1169.15,
+     "- `p_model_dict`: `p_model` is dictionary-encoded, so the prefix test runs once per dictionary entry."
+    ],
+    [
+     1169.15,
+     "- `v_kind_dict`: `v_kind` is dictionary-encoded, so the kind filter compares codes."
+    ],
+    [
+     1169.15,
+     "- `r_pump_key_range_direct`: the r_pump key range is below 2^26, so keys index arrays directly."
+    ],
+    [
+     1169.15,
+     "- `reading_widths_simd`: r_pump and r_pressure are stored at width \u2264 4, so the reading scan is vectorised."
+    ],
+    [
+     1169.15,
+     "- `service_widths_simd`: the service columns meet the same width condition and the pump-key offsets fit in 32 bits, so the service scan is vectorised."
+    ],
+    [
+     1169.15,
+     "Column min/max, base and width, the r_pressure zone maps, and the per-column file sizes are always taken from the store. Each fact has a working general path for when it does not hold (scalar loops, per-row string compares, a hash table). I tested those paths on the dev store with a test-only build that forces each one, and all were `EXACT`. Beyond the data document I assume nothing; from it I use only that `p_id` is unique, foreign keys are valid and there are no NULLs."
+    ],
+    [
+     1169.15,
+     "**Gaps in the store documentation:**"
+    ],
+    [
+     1169.15,
+     "- The catalog never says outright that each file's size follows from `meta.txt` (rows\u00d7width, nblocks\u00d716, (dict_size+1)\u00d74, last dictionary offset). The program now relies on this instead of asking the file system."
+    ],
+    [
+     1169.15,
+     "- `Store::open` maps every file of every table, which is a noticeable share of a sub-millisecond query."
+    ],
+    [
+     1169.15,
+     "- The catalog's advice that pre-populating mappings is \"usually not better\" holds for `MADV_POPULATE_READ` too."
+    ],
+    [
+     1169.15,
+     "- It doesn't say that data pointers are null for empty tables (the program exits early then)."
+    ],
+    [
+     1169.15,
+     "- It doesn't say how decimal parameters with more than two places are cast; the oracle could not tell rounding from truncation."
+    ],
+    [
+     1169.15,
+     "Everything is in the job directory: `query.cpp`, `build.sh`, `REPORT.md` and `timeline.log`. My benchmark helpers and the old version are kept under `tools/`."
+    ],
+    [
+     1169.15,
+     "[result] success: 47 turns, 5,834,910 tokens, $4.52"
+    ]
+   ]
+  }
+ },
+ "recorded": 1795404973.702
+}

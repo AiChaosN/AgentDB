@@ -1,0 +1,82 @@
+{
+ "lines": 2000,
+ "write_commits": 1284,
+ "runs": {
+  "agent": {
+   "s": [
+    2.716,
+    9.014,
+    2.677
+   ],
+   "oublock": [
+    30672,
+    30672,
+    30672
+   ],
+   "ok": [
+    true,
+    true,
+    true
+   ],
+   "commits_per_s": 472.8,
+   "bytes_per_commit": 12231
+  },
+  "sqlite_ckpt1000": {
+   "s": [
+    33.953,
+    34.031,
+    21.343
+   ],
+   "oublock": [
+    353256,
+    353856,
+    353792
+   ],
+   "ok": [
+    true,
+    true,
+    true
+   ],
+   "commits_per_s": 37.8,
+   "bytes_per_commit": 141076
+  },
+  "sqlite_ckpt16k": {
+   "s": [
+    35.909,
+    27.503,
+    22.442
+   ],
+   "oublock": [
+    69536,
+    69480,
+    69480
+   ],
+   "ok": [
+    true,
+    true,
+    true
+   ],
+   "commits_per_s": 46.7,
+   "bytes_per_commit": 27705
+  },
+  "sqlite_nockpt": {
+   "s": [
+    30.33,
+    33.785,
+    29.126
+   ],
+   "oublock": [
+    69480,
+    69536,
+    69480
+   ],
+   "ok": [
+    true,
+    true,
+    true
+   ],
+   "commits_per_s": 42.3,
+   "bytes_per_commit": 27705
+  }
+ }
+}

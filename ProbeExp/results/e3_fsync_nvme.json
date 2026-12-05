@@ -1,0 +1,83 @@
+{
+ "lines": 2000,
+ "write_commits": 1284,
+ "work_dir": "/tmp/scratch/e3_nvme",
+ "runs": {
+  "agent": {
+   "s": [
+    1.045,
+    1.047,
+    1.076
+   ],
+   "oublock": [
+    61728,
+    61560,
+    61648
+   ],
+   "ok": [
+    true,
+    true,
+    true
+   ],
+   "commits_per_s": 1226.4,
+   "bytes_per_commit": 24582
+  },
+  "sqlite_ckpt1000": {
+   "s": [
+    2.999,
+    2.847,
+    2.905
+   ],
+   "oublock": [
+    353792,
+    353792,
+    353792
+   ],
+   "ok": [
+    true,
+    true,
+    true
+   ],
+   "commits_per_s": 442.0,
+   "bytes_per_commit": 141076
+  },
+  "sqlite_ckpt16k": {
+   "s": [
+    2.844,
+    2.918,
+    2.86
+   ],
+   "oublock": [
+    69480,
+    69480,
+    69480
+   ],
+   "ok": [
+    true,
+    true,
+    true
+   ],
+   "commits_per_s": 449.0,
+   "bytes_per_commit": 27705
+  },
+  "sqlite_nockpt": {
+   "s": [
+    2.796,
+    2.865,
+    2.947
+   ],
+   "oublock": [
+    69480,
+    69480,
+    69480
+   ],
+   "ok": [
+    true,
+    true,
+    true
+   ],
+   "commits_per_s": 448.2,
+   "bytes_per_commit": 27705
+  }
+ }
+}

@@ -1,0 +1,875 @@
+{
+ "runs": [
+  {
+   "family": "pumps",
+   "template": "u1",
+   "template_id": "403cad8de221",
+   "var": "/path/to/AgentDB/ProbeExp/b3_pumps/p3o_runs/r1_u1",
+   "wall_seconds": 1249.1,
+   "status": "optimized",
+   "backend": "mini",
+   "model": "anthropic/claude-opus-5-5",
+   "budget_usd": 5.0,
+   "jobs": [
+    {
+     "id": "1126-062259-001",
+     "stage": "quick",
+     "status": "done",
+     "seconds": 112.178,
+     "agent_seconds": 103.2,
+     "cost_usd": 0.3548,
+     "tokens": 183323,
+     "turns": 9,
+     "agent_result": "Submitted",
+     "models": [
+      "anthropic/claude-opus-5-5"
+     ],
+     "harness": "mini-swe-agent 2.4.6",
+     "error": null,
+     "dir": "/path/to/AgentDB/ProbeExp/b3_pumps/p3o_runs/r1_u1/jobs/1126-062259-001",
+     "started": 1795674179.8256447,
+     "finished": 1795674292.003212,
+     "validated": true,
+     "verified": true,
+     "validation_counts": {
+      "EXACT": 18
+     },
+     "verify_counts": {
+      "EXACT": 18
+     },
+     "validation_seconds": 0.072,
+     "verify_seconds": 0.072,
+     "failure": null
+    },
+    {
+     "id": "1126-062452-002",
+     "stage": "optimize",
+     "status": "done",
+     "seconds": 1135.631,
+     "agent_seconds": 1125.0,
+     "cost_usd": 2.3849,
+     "tokens": 3425758,
+     "turns": 55,
+     "agent_result": "Submitted",
+     "models": [
+      "anthropic/claude-opus-5-5"
+     ],
+     "harness": "mini-swe-agent 2.4.6",
+     "error": null,
+     "dir": "/path/to/AgentDB/ProbeExp/b3_pumps/p3o_runs/r1_u1/jobs/1126-062452-002",
+     "started": 1795674292.0032787,
+     "finished": 1795675427.6339614,
+     "validated": true,
+     "verified": true,
+     "validation_counts": {
+      "EXACT": 18
+     },
+     "verify_counts": {
+      "EXACT": 18
+     },
+     "validation_seconds": 0.041,
+     "verify_seconds": 0.041,
+     "failure": null
+    }
+   ],
+   "rep": 1,
+   "started": 1795674179.7279215,
+   "finished": 1795675428.9292426,
+   "run": "mini_r1_u1",
+   "harness": "mini"
+  },
+  {
+   "family": "pumps",
+   "template": "u2",
+   "template_id": "38490268110a",
+   "var": "/path/to/AgentDB/ProbeExp/b3_pumps/p3o_runs/r1_u2",
+   "wall_seconds": 757.1,
+   "status": "optimized",
+   "backend": "mini",
+   "model": "anthropic/claude-opus-5-5",
+   "budget_usd": 5.0,
+   "jobs": [
+    {
+     "id": "1126-062259-001",
+     "stage": "quick",
+     "status": "done",
+     "seconds": 84.115,
+     "agent_seconds": 79.9,
+     "cost_usd": 0.3836,
+     "tokens": 227129,
+     "turns": 9,
+     "agent_result": "Submitted",
+     "models": [
+      "anthropic/claude-opus-5-5"
+     ],
+     "harness": "mini-swe-agent 2.4.6",
+     "error": null,
+     "dir": "/path/to/AgentDB/ProbeExp/b3_pumps/p3o_runs/r1_u2/jobs/1126-062259-001",
+     "started": 1795674179.8223903,
+     "finished": 1795674263.937301,
+     "validated": true,
+     "verified": true,
+     "validation_counts": {
+      "EXACT": 18
+     },
+     "verify_counts": {
+      "EXACT": 18
+     },
+     "validation_seconds": 0.12,
+     "verify_seconds": 0.12,
+     "failure": null
+    },
+    {
+     "id": "1126-062423-002",
+     "stage": "optimize",
+     "status": "done",
+     "seconds": 670.385,
+     "agent_seconds": 665.7,
+     "cost_usd": 2.0741,
+     "tokens": 2634096,
+     "turns": 47,
+     "agent_result": "Submitted",
+     "models": [
+      "anthropic/claude-opus-5-5"
+     ],
+     "harness": "mini-swe-agent 2.4.6",
+     "error": null,
+     "dir": "/path/to/AgentDB/ProbeExp/b3_pumps/p3o_runs/r1_u2/jobs/1126-062423-002",
+     "started": 1795674263.9373925,
+     "finished": 1795674934.322578,
+     "validated": true,
+     "verified": true,
+     "validation_counts": {
+      "EXACT": 18
+     },
+     "verify_counts": {
+      "EXACT": 18
+     },
+     "validation_seconds": 0.077,
+     "verify_seconds": 0.077,
+     "failure": null
+    }
+   ],
+   "rep": 1,
+   "started": 1795674179.7280025,
+   "finished": 1795674936.9047685,
+   "run": "mini_r1_u2",
+   "harness": "mini"
+  },
+  {
+   "family": "pumps",
+   "template": "u3",
+   "template_id": "4e8378c26e02",
+   "var": "/path/to/AgentDB/ProbeExp/b3_pumps/p3o_runs/r1_u3",
+   "wall_seconds": 259.0,
+   "status": "optimized",
+   "backend": "mini",
+   "model": "anthropic/claude-opus-5-5",
+   "budget_usd": 5.0,
+   "jobs": [
+    {
+     "id": "1126-062259-001",
+     "stage": "quick",
+     "status": "done",
+     "seconds": 71.271,
+     "agent_seconds": 66.8,
+     "cost_usd": 0.3081,
+     "tokens": 173810,
+     "turns": 8,
+     "agent_result": "Submitted",
+     "models": [
+      "anthropic/claude-opus-5-5"
+     ],
+     "harness": "mini-swe-agent 2.4.6",
+     "error": null,
+     "dir": "/path/to/AgentDB/ProbeExp/b3_pumps/p3o_runs/r1_u3/jobs/1126-062259-001",
+     "started": 1795674179.8220596,
+     "finished": 1795674251.0932815,
+     "validated": true,
+     "verified": true,
+     "validation_counts": {
+      "EXACT": 18
+     },
+     "verify_counts": {
+      "EXACT": 18
+     },
+     "validation_seconds": 0.21,
+     "verify_seconds": 0.21,
+     "failure": null
+    },
+    {
+     "id": "1126-062411-002",
+     "stage": "optimize",
+     "status": "done",
+     "seconds": 185.196,
+     "agent_seconds": 180.5,
+     "cost_usd": 0.6327,
+     "tokens": 440244,
+     "turns": 17,
+     "agent_result": "Submitted",
+     "models": [
+      "anthropic/claude-opus-5-5"
+     ],
+     "harness": "mini-swe-agent 2.4.6",
+     "error": null,
+     "dir": "/path/to/AgentDB/ProbeExp/b3_pumps/p3o_runs/r1_u3/jobs/1126-062411-002",
+     "started": 1795674251.0933447,
+     "finished": 1795674436.289406,
+     "validated": true,
+     "verified": true,
+     "validation_counts": {
+      "EXACT": 18
+     },
+     "verify_counts": {
+      "EXACT": 18
+     },
+     "validation_seconds": 0.091,
+     "verify_seconds": 0.091,
+     "failure": null
+    }
+   ],
+   "rep": 1,
+   "started": 1795674179.7281415,
+   "finished": 1795674438.8557637,
+   "run": "mini_r1_u3",
+   "harness": "mini"
+  },
+  {
+   "family": "pumps",
+   "template": "u4",
+   "template_id": "dc50364b80db",
+   "var": "/path/to/AgentDB/ProbeExp/b3_pumps/p3o_runs/r1_u4",
+   "wall_seconds": 1649.1,
+   "status": "optimized",
+   "backend": "mini",
+   "model": "anthropic/claude-opus-5-5",
+   "budget_usd": 5.0,
+   "jobs": [
+    {
+     "id": "1126-062259-001",
+     "stage": "quick",
+     "status": "done",
+     "seconds": 575.45,
+     "agent_seconds": 453.6,
+     "cost_usd": 0.4105,
+     "tokens": 254907,
+     "turns": 10,
+     "agent_result": "Submitted",
+     "models": [
+      "anthropic/claude-opus-5-5"
+     ],
+     "harness": "mini-swe-agent 2.4.6",
+     "error": null,
+     "dir": "/path/to/AgentDB/ProbeExp/b3_pumps/p3o_runs/r1_u4/jobs/1126-062259-001",
+     "started": 1795674179.815388,
+     "finished": 1795674755.2655256,
+     "validated": true,
+     "verified": true,
+     "validation_counts": {
+      "EXACT": 18
+     },
+     "verify_counts": {
+      "EXACT": 18
+     },
+     "validation_seconds": 0.055,
+     "verify_seconds": 0.055,
+     "failure": null
+    },
+    {
+     "id": "1126-063235-002",
+     "stage": "optimize",
+     "status": "done",
+     "seconds": 1071.806,
+     "agent_seconds": 1067.9,
+     "cost_usd": 2.8181,
+     "tokens": 3738363,
+     "turns": 50,
+     "agent_result": "Submitted",
+     "models": [
+      "anthropic/claude-opus-5-5"
+     ],
+     "harness": "mini-swe-agent 2.4.6",
+     "error": null,
+     "dir": "/path/to/AgentDB/ProbeExp/b3_pumps/p3o_runs/r1_u4/jobs/1126-063235-002",
+     "started": 1795674755.265599,
+     "finished": 1795675827.0715685,
+     "validated": true,
+     "verified": true,
+     "validation_counts": {
+      "EXACT": 18
+     },
+     "verify_counts": {
+      "EXACT": 18
+     },
+     "validation_seconds": 0.03,
+     "verify_seconds": 0.03,
+     "failure": null
+    }
+   ],
+   "rep": 1,
+   "started": 1795674179.7286828,
+   "finished": 1795675828.91368,
+   "run": "mini_r1_u4",
+   "harness": "mini"
+  },
+  {
+   "family": "pumps",
+   "template": "u5",
+   "template_id": "bbc6d27571fc",
+   "var": "/path/to/AgentDB/ProbeExp/b3_pumps/p3o_runs/r1_u5",
+   "wall_seconds": 699.0,
+   "status": "optimized",
+   "backend": "mini",
+   "model": "anthropic/claude-opus-5-5",
+   "budget_usd": 5.0,
+   "jobs": [
+    {
+     "id": "1126-062259-001",
+     "stage": "quick",
+     "status": "done",
+     "seconds": 82.841,
+     "agent_seconds": 78.7,
+     "cost_usd": 0.3649,
+     "tokens": 241208,
+     "turns": 10,
+     "agent_result": "Submitted",
+     "models": [
+      "anthropic/claude-opus-5-5"
+     ],
+     "harness": "mini-swe-agent 2.4.6",
+     "error": null,
+     "dir": "/path/to/AgentDB/ProbeExp/b3_pumps/p3o_runs/r1_u5/jobs/1126-062259-001",
+     "started": 1795674179.8312538,
+     "finished": 1795674262.6717904,
+     "validated": true,
+     "verified": true,
+     "validation_counts": {
+      "EXACT": 18
+     },
+     "verify_counts": {
+      "EXACT": 18
+     },
+     "validation_seconds": 0.234,
+     "verify_seconds": 0.234,
+     "failure": null
+    },
+    {
+     "id": "1126-062422-002",
+     "stage": "optimize",
+     "status": "done",
+     "seconds": 614.66,
+     "agent_seconds": 607.8,
+     "cost_usd": 2.2159,
+     "tokens": 2873509,
+     "turns": 50,
+     "agent_result": "Submitted",
+     "models": [
+      "anthropic/claude-opus-5-5"
+     ],
+     "harness": "mini-swe-agent 2.4.6",
+     "error": null,
+     "dir": "/path/to/AgentDB/ProbeExp/b3_pumps/p3o_runs/r1_u5/jobs/1126-062422-002",
+     "started": 1795674262.6718678,
+     "finished": 1795674877.3319407,
+     "validated": true,
+     "verified": true,
+     "validation_counts": {
+      "EXACT": 18
+     },
+     "verify_counts": {
+      "EXACT": 18
+     },
+     "validation_seconds": 0.142,
+     "verify_seconds": 0.142,
+     "failure": null
+    }
+   ],
+   "rep": 1,
+   "started": 1795674179.7287753,
+   "finished": 1795674878.9120085,
+   "run": "mini_r1_u5",
+   "harness": "mini"
+  },
+  {
+   "family": "pumps",
+   "template": "u1",
+   "template_id": "403cad8de221",
+   "var": "/path/to/AgentDB/ProbeExp/b3_pumps/p3o_runs/r2_u1",
+   "wall_seconds": 141.0,
+   "status": "quick",
+   "backend": "mini",
+   "model": "anthropic/claude-opus-5-5",
+   "budget_usd": 5.0,
+   "jobs": [
+    {
+     "id": "1126-065121-001",
+     "stage": "quick",
+     "status": "done",
+     "seconds": 138.465,
+     "agent_seconds": 128.8,
+     "cost_usd": 0.5041,
+     "tokens": 345239,
+     "turns": 12,
+     "agent_result": "Submitted",
+     "models": [
+      "anthropic/claude-opus-5-5"
+     ],
+     "harness": "mini-swe-agent 2.4.6",
+     "error": null,
+     "dir": "/path/to/AgentDB/ProbeExp/b3_pumps/p3o_runs/r2_u1/jobs/1126-065121-001",
+     "started": 1795675881.75859,
+     "finished": 1795676020.2238462,
+     "validated": true,
+     "verified": true,
+     "validation_counts": {
+      "EXACT": 18
+     },
+     "verify_counts": {
+      "EXACT": 18
+     },
+     "validation_seconds": 0.073,
+     "verify_seconds": 0.073,
+     "failure": null
+    }
+   ],
+   "rep": 2,
+   "started": 1795675881.6369598,
+   "finished": 1795676022.785432,
+   "run": "mini_r2_u1",
+   "harness": "mini"
+  },
+  {
+   "family": "pumps",
+   "template": "u2",
+   "template_id": "38490268110a",
+   "var": "/path/to/AgentDB/ProbeExp/b3_pumps/p3o_runs/r2_u2",
+   "wall_seconds": 91.0,
+   "status": "quick",
+   "backend": "mini",
+   "model": "anthropic/claude-opus-5-5",
+   "budget_usd": 5.0,
+   "jobs": [
+    {
+     "id": "1126-065121-001",
+     "stage": "quick",
+     "status": "done",
+     "seconds": 88.541,
+     "agent_seconds": 84.5,
+     "cost_usd": 0.3797,
+     "tokens": 217299,
+     "turns": 10,
+     "agent_result": "Submitted",
+     "models": [
+      "anthropic/claude-opus-5-5"
+     ],
+     "harness": "mini-swe-agent 2.4.6",
+     "error": null,
+     "dir": "/path/to/AgentDB/ProbeExp/b3_pumps/p3o_runs/r2_u2/jobs/1126-065121-001",
+     "started": 1795675881.7253332,
+     "finished": 1795675970.2667,
+     "validated": true,
+     "verified": true,
+     "validation_counts": {
+      "EXACT": 18
+     },
+     "verify_counts": {
+      "EXACT": 18
+     },
+     "validation_seconds": 0.148,
+     "verify_seconds": 0.148,
+     "failure": null
+    }
+   ],
+   "rep": 2,
+   "started": 1795675881.6370811,
+   "finished": 1795675972.7511685,
+   "run": "mini_r2_u2",
+   "harness": "mini"
+  },
+  {
+   "family": "pumps",
+   "template": "u3",
+   "template_id": "4e8378c26e02",
+   "var": "/path/to/AgentDB/ProbeExp/b3_pumps/p3o_runs/r2_u3",
+   "wall_seconds": 73.0,
+   "status": "quick",
+   "backend": "mini",
+   "model": "anthropic/claude-opus-5-5",
+   "budget_usd": 5.0,
+   "jobs": [
+    {
+     "id": "1126-065121-001",
+     "stage": "quick",
+     "status": "done",
+     "seconds": 71.582,
+     "agent_seconds": 67.3,
+     "cost_usd": 0.3197,
+     "tokens": 202009,
+     "turns": 9,
+     "agent_result": "Submitted",
+     "models": [
+      "anthropic/claude-opus-5-5"
+     ],
+     "harness": "mini-swe-agent 2.4.6",
+     "error": null,
+     "dir": "/path/to/AgentDB/ProbeExp/b3_pumps/p3o_runs/r2_u3/jobs/1126-065121-001",
+     "started": 1795675881.7341926,
+     "finished": 1795675953.3164606,
+     "validated": true,
+     "verified": true,
+     "validation_counts": {
+      "EXACT": 18
+     },
+     "verify_counts": {
+      "EXACT": 18
+     },
+     "validation_seconds": 0.187,
+     "verify_seconds": 0.187,
+     "failure": null
+    }
+   ],
+   "rep": 2,
+   "started": 1795675881.6372378,
+   "finished": 1795675954.7607577,
+   "run": "mini_r2_u3",
+   "harness": "mini"
+  },
+  {
+   "family": "pumps",
+   "template": "u4",
+   "template_id": "dc50364b80db",
+   "var": "/path/to/AgentDB/ProbeExp/b3_pumps/p3o_runs/r2_u4",
+   "wall_seconds": 153.0,
+   "status": "quick",
+   "backend": "mini",
+   "model": "anthropic/claude-opus-5-5",
+   "budget_usd": 5.0,
+   "jobs": [
+    {
+     "id": "1126-065121-001",
+     "stage": "quick",
+     "status": "done",
+     "seconds": 150.833,
+     "agent_seconds": 146.9,
+     "cost_usd": 0.5041,
+     "tokens": 306191,
+     "turns": 12,
+     "agent_result": "Submitted",
+     "models": [
+      "anthropic/claude-opus-5-5"
+     ],
+     "harness": "mini-swe-agent 2.4.6",
+     "error": null,
+     "dir": "/path/to/AgentDB/ProbeExp/b3_pumps/p3o_runs/r2_u4/jobs/1126-065121-001",
+     "started": 1795675881.7234013,
+     "finished": 1795676032.55592,
+     "validated": true,
+     "verified": true,
+     "validation_counts": {
+      "EXACT": 18
+     },
+     "verify_counts": {
+      "EXACT": 18
+     },
+     "validation_seconds": 0.058,
+     "verify_seconds": 0.058,
+     "failure": null
+    }
+   ],
+   "rep": 2,
+   "started": 1795675881.6374986,
+   "finished": 1795676034.7525837,
+   "run": "mini_r2_u4",
+   "harness": "mini"
+  },
+  {
+   "family": "pumps",
+   "template": "u5",
+   "template_id": "bbc6d27571fc",
+   "var": "/path/to/AgentDB/ProbeExp/b3_pumps/p3o_runs/r2_u5",
+   "wall_seconds": 89.0,
+   "status": "quick",
+   "backend": "mini",
+   "model": "anthropic/claude-opus-5-5",
+   "budget_usd": 5.0,
+   "jobs": [
+    {
+     "id": "1126-065121-001",
+     "stage": "quick",
+     "status": "done",
+     "seconds": 86.305,
+     "agent_seconds": 80.9,
+     "cost_usd": 0.3685,
+     "tokens": 238418,
+     "turns": 9,
+     "agent_result": "Submitted",
+     "models": [
+      "anthropic/claude-opus-5-5"
+     ],
+     "harness": "mini-swe-agent 2.4.6",
+     "error": null,
+     "dir": "/path/to/AgentDB/ProbeExp/b3_pumps/p3o_runs/r2_u5/jobs/1126-065121-001",
+     "started": 1795675881.7799246,
+     "finished": 1795675968.084446,
+     "validated": true,
+     "verified": true,
+     "validation_counts": {
+      "EXACT": 18
+     },
+     "verify_counts": {
+      "EXACT": 18
+     },
+     "validation_seconds": 0.216,
+     "verify_seconds": 0.216,
+     "failure": null
+    }
+   ],
+   "rep": 2,
+   "started": 1795675881.6377513,
+   "finished": 1795675970.8349447,
+   "run": "mini_r2_u5",
+   "harness": "mini"
+  },
+  {
+   "family": "pumps",
+   "template": "u1",
+   "template_id": "403cad8de221",
+   "var": "/path/to/AgentDB/ProbeExp/b3_pumps/p3o_runs/r3_u1",
+   "wall_seconds": 103.0,
+   "status": "quick",
+   "backend": "mini",
+   "model": "anthropic/claude-opus-5-5",
+   "budget_usd": 5.0,
+   "jobs": [
+    {
+     "id": "1126-065234-001",
+     "stage": "quick",
+     "status": "done",
+     "seconds": 101.143,
+     "agent_seconds": 96.1,
+     "cost_usd": 0.4237,
+     "tokens": 225505,
+     "turns": 9,
+     "agent_result": "Submitted",
+     "models": [
+      "anthropic/claude-opus-5-5"
+     ],
+     "harness": "mini-swe-agent 2.4.6",
+     "error": null,
+     "dir": "/path/to/AgentDB/ProbeExp/b3_pumps/p3o_runs/r3_u1/jobs/1126-065234-001",
+     "started": 1795675954.8451903,
+     "finished": 1795676055.988603,
+     "validated": true,
+     "verified": true,
+     "validation_counts": {
+      "EXACT": 18
+     },
+     "verify_counts": {
+      "EXACT": 18
+     },
+     "validation_seconds": 0.066,
+     "verify_seconds": 0.066,
+     "failure": null
+    }
+   ],
+   "rep": 3,
+   "started": 1795675954.7624087,
+   "finished": 1795676057.8674273,
+   "run": "mini_r3_u1",
+   "harness": "mini"
+  },
+  {
+   "family": "pumps",
+   "template": "u2",
+   "template_id": "38490268110a",
+   "var": "/path/to/AgentDB/ProbeExp/b3_pumps/p3o_runs/r3_u2",
+   "wall_seconds": 91.0,
+   "status": "quick",
+   "backend": "mini",
+   "model": "anthropic/claude-opus-5-5",
+   "budget_usd": 5.0,
+   "jobs": [
+    {
+     "id": "1126-065250-001",
+     "stage": "quick",
+     "status": "done",
+     "seconds": 88.541,
+     "agent_seconds": 84.9,
+     "cost_usd": 0.3459,
+     "tokens": 173370,
+     "turns": 8,
+     "agent_result": "Submitted",
+     "models": [
+      "anthropic/claude-opus-5-5"
+     ],
+     "harness": "mini-swe-agent 2.4.6",
+     "error": null,
+     "dir": "/path/to/AgentDB/ProbeExp/b3_pumps/p3o_runs/r3_u2/jobs/1126-065250-001",
+     "started": 1795675970.9135768,
+     "finished": 1795676059.4542887,
+     "validated": true,
+     "verified": true,
+     "validation_counts": {
+      "EXACT": 18
+     },
+     "verify_counts": {
+      "EXACT": 18
+     },
+     "validation_seconds": 0.158,
+     "verify_seconds": 0.158,
+     "failure": null
+    }
+   ],
+   "rep": 3,
+   "started": 1795675970.836674,
+   "finished": 1795676061.9356182,
+   "run": "mini_r3_u2",
+   "harness": "mini"
+  },
+  {
+   "family": "pumps",
+   "template": "u3",
+   "template_id": "4e8378c26e02",
+   "var": "/path/to/AgentDB/ProbeExp/b3_pumps/p3o_runs/r3_u3",
+   "wall_seconds": 73.0,
+   "status": "quick",
+   "backend": "mini",
+   "model": "anthropic/claude-opus-5-5",
+   "budget_usd": 5.0,
+   "jobs": [
+    {
+     "id": "1126-065252-001",
+     "stage": "quick",
+     "status": "done",
+     "seconds": 71.762,
+     "agent_seconds": 67.2,
+     "cost_usd": 0.35,
+     "tokens": 227730,
+     "turns": 9,
+     "agent_result": "Submitted",
+     "models": [
+      "anthropic/claude-opus-5-5"
+     ],
+     "harness": "mini-swe-agent 2.4.6",
+     "error": null,
+     "dir": "/path/to/AgentDB/ProbeExp/b3_pumps/p3o_runs/r3_u3/jobs/1126-065252-001",
+     "started": 1795675972.835592,
+     "finished": 1795676044.5977466,
+     "validated": true,
+     "verified": true,
+     "validation_counts": {
+      "EXACT": 18
+     },
+     "verify_counts": {
+      "EXACT": 18
+     },
+     "validation_seconds": 0.191,
+     "verify_seconds": 0.191,
+     "failure": null
+    }
+   ],
+   "rep": 3,
+   "started": 1795675972.7530632,
+   "finished": 1795676045.8580897,
+   "run": "mini_r3_u3",
+   "harness": "mini"
+  },
+  {
+   "family": "pumps",
+   "template": "u4",
+   "template_id": "dc50364b80db",
+   "var": "/path/to/AgentDB/ProbeExp/b3_pumps/p3o_runs/r3_u4",
+   "wall_seconds": 99.0,
+   "status": "quick",
+   "backend": "mini",
+   "model": "anthropic/claude-opus-5-5",
+   "budget_usd": 5.0,
+   "jobs": [
+    {
+     "id": "1126-065342-001",
+     "stage": "quick",
+     "status": "done",
+     "seconds": 97.742,
+     "agent_seconds": 94.0,
+     "cost_usd": 0.4265,
+     "tokens": 320205,
+     "turns": 11,
+     "agent_result": "Submitted",
+     "models": [
+      "anthropic/claude-opus-5-5"
+     ],
+     "harness": "mini-swe-agent 2.4.6",
+     "error": null,
+     "dir": "/path/to/AgentDB/ProbeExp/b3_pumps/p3o_runs/r3_u4/jobs/1126-065342-001",
+     "started": 1795676022.8605769,
+     "finished": 1795676120.6022015,
+     "validated": true,
+     "verified": true,
+     "validation_counts": {
+      "EXACT": 18
+     },
+     "verify_counts": {
+      "EXACT": 18
+     },
+     "validation_seconds": 0.056,
+     "verify_seconds": 0.056,
+     "failure": null
+    }
+   ],
+   "rep": 3,
+   "started": 1795676022.7875276,
+   "finished": 1795676121.8815334,
+   "run": "mini_r3_u4",
+   "harness": "mini"
+  },
+  {
+   "family": "pumps",
+   "template": "u5",
+   "template_id": "bbc6d27571fc",
+   "var": "/path/to/AgentDB/ProbeExp/b3_pumps/p3o_runs/r3_u5",
+   "wall_seconds": 117.0,
+   "status": "quick",
+   "backend": "mini",
+   "model": "anthropic/claude-opus-5-5",
+   "budget_usd": 5.0,
+   "jobs": [
+    {
+     "id": "1126-065354-001",
+     "stage": "quick",
+     "status": "done",
+     "seconds": 114.099,
+     "agent_seconds": 109.5,
+     "cost_usd": 0.4169,
+     "tokens": 282529,
+     "turns": 12,
+     "agent_result": "Submitted",
+     "models": [
+      "anthropic/claude-opus-5-5"
+     ],
+     "harness": "mini-swe-agent 2.4.6",
+     "error": null,
+     "dir": "/path/to/AgentDB/ProbeExp/b3_pumps/p3o_runs/r3_u5/jobs/1126-065354-001",
+     "started": 1795676034.8364265,
+     "finished": 1795676148.9352262,
+     "validated": true,
+     "verified": true,
+     "validation_counts": {
+      "EXACT": 18
+     },
+     "verify_counts": {
+      "EXACT": 18
+     },
+     "validation_seconds": 0.155,
+     "verify_seconds": 0.155,
+     "failure": null
+    }
+   ],
+   "rep": 3,
+   "started": 1795676034.7540953,
+   "finished": 1795676151.8760748,
+   "run": "mini_r3_u5",
+   "harness": "mini"
+  }
+ ],
+ "note": "merged by p3cmp_merge.py"
+}

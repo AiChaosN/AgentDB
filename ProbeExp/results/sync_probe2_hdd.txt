@@ -1,0 +1,10 @@
+round 0  6 x 4120 B (WAL frames), fsync                 12.73 ms/commit
+round 0  6 x 4096 B (block aligned), fsync               5.29 ms/commit
+round 0  1 x 24720 B (unaligned, one write), fsync      12.75 ms/commit
+round 0  1 x 24576 B (aligned, one write), fsync         5.69 ms/commit
+round 0  6 x 4120 B, fdatasync                          14.51 ms/commit
+round 1  6 x 4120 B (WAL frames), fsync                 21.96 ms/commit
+round 1  6 x 4096 B (block aligned), fsync               8.19 ms/commit
+round 1  1 x 24720 B (unaligned, one write), fsync      11.98 ms/commit
+round 1  1 x 24576 B (aligned, one write), fsync         4.14 ms/commit
+round 1  6 x 4120 B, fdatasync                           9.36 ms/commit

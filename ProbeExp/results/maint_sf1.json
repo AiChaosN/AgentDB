@@ -1,0 +1,51 @@
+{
+ "sf1 val_n": {
+  "verdict": "IDENTICAL",
+  "apply_s": [
+   2.49
+  ],
+  "median_s": 2.49
+ },
+ "sf1 val_x": {
+  "verdict": "IDENTICAL",
+  "apply_s": [
+   11.69
+  ],
+  "median_s": 11.69
+ },
+ "sf1 val_ins": {
+  "verdict": "IDENTICAL",
+  "apply_s": [
+   3.395
+  ],
+  "median_s": 3.395
+ },
+ "sf1 val_del": {
+  "verdict": "IDENTICAL",
+  "apply_s": [
+   2.501
+  ],
+  "median_s": 2.501
+ },
+ "sf1 val_empty": {
+  "verdict": "IDENTICAL",
+  "apply_s": [
+   0.004
+  ],
+  "median_s": 0.004
+ },
+ "sf1 val_n threads=1": {
+  "verdict": "IDENTICAL",
+  "apply_s": [
+   2.324
+  ],
+  "median_s": 2.324
+ },
+ "sf1 val_n threads=32": {
+  "verdict": "IDENTICAL",
+  "apply_s": [
+   2.21
+  ],
+  "median_s": 2.21
+ }
+}

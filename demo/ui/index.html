@@ -1,0 +1,1289 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgentDB demo</title>
+<!-- Single file, no external resources. -->
+<style>
+:root{
+  --bg:#f2f4f7; --surface:#ffffff; --ink:#17202a; --ink-2:#465361; --muted:#77828e;
+  --line:#dce2e8; --line-strong:#b9c3cd; --accent:#43407a; --accent-soft:#ecebf5;
+  --s1:#2a78d6; --s2:#eb6834; --good:#0ca30c; --warn:#fab219; --crit:#d03b3b; --idle:#98a2ad;
+  --f-display:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Noto Serif","DejaVu Serif",serif;
+  --f-body:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --f-mono:ui-monospace,"SF Mono","Cascadia Mono",Menlo,Consolas,"Liberation Mono","DejaVu Sans Mono",monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0e1317; --surface:#161d23; --ink:#e8edf1; --ink-2:#b4bec8; --muted:#87929d;
+    --line:#27323b; --line-strong:#3a4753; --accent:#aaa6e8; --accent-soft:#201f38;
+    --s1:#3987e5; --s2:#d95926; --idle:#6f7a85; color-scheme:dark;
+  }
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.6;margin:0}
+.page{max-width:1240px;margin-inline:auto;padding:20px max(16px,env(safe-area-inset-right,0px)) 56px max(16px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:18px}
+p,h1,h2,h3,h4,figure{margin:0}
+code,.mono,pre{font-family:var(--f-mono);font-size:.9em}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.mast{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:end;gap:6px 32px}
+.mast .meta{grid-column:1 / -1}
+.mast h1{font-family:var(--f-display);font-size:clamp(28px,4vw,34px);line-height:1.1;font-weight:700}
+.mast .lede{color:var(--ink-2);max-width:46em;font-size:14.5px}
+.meta{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:13px;color:var(--muted)}
+.meta b{font-weight:600;color:var(--ink-2)}
+/* status marks: icon + label, never colour alone */
+.st{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--ink-2)}
+.st i{font-style:normal;display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;font-size:10px;line-height:1;font-weight:700;color:#fff;flex:none}
+.st-done i{background:var(--good)} .st-prog i{background:var(--warn);color:#0b0b0b} .st-no i{background:var(--crit)}
+.st-open i{background:transparent;border:1.5px solid var(--idle)} .st-wait i{background:transparent;border:1.5px dashed var(--idle)}
+/* tab rail */
+.rail{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));background:var(--surface);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.rail button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:baseline;gap:0 8px;padding:7px 13px 8px;border-left:1px solid var(--line);border-top:3px solid transparent;min-width:0}
+.rail button:first-child{border-left:0}
+.rail button[aria-selected="true"]{border-top-color:var(--accent);background:var(--accent-soft)}
+.rail button:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+.rail .code{font-family:var(--f-mono);font-size:11.5px;color:var(--muted);letter-spacing:.06em}
+.rail .name{font-weight:650;font-size:15.5px}
+.rail .note{grid-column:1 / -1;font-size:12.5px;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+section{display:flex;flex-direction:column;gap:18px;min-width:0}
+section[hidden]{display:none}
+.sechead h2{font-family:var(--f-display);font-size:24px;line-height:1.3;font-weight:700}
+.sechead .sub{color:var(--ink-2);max-width:60em;font-size:14.5px}
+h3{font-size:15.5px;font-weight:650}
+h4{font-size:12px;font-weight:600;color:var(--muted);letter-spacing:.04em}
+.fine{font-size:12.5px;color:var(--muted);line-height:1.55}
+.cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:26px;align-items:start}
+.cols.chartleft{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.col{display:flex;flex-direction:column;gap:14px;min-width:0}
+/* tables */
+.tw{overflow:auto;min-width:0}
+table{border-collapse:collapse;width:100%;font-size:13.5px;line-height:1.5}
+th{font-weight:600;text-align:left;color:var(--ink-2);font-size:12.5px;border-bottom:1px solid var(--line-strong);padding:6px 10px;white-space:nowrap;vertical-align:bottom;position:sticky;top:0;background:var(--bg)}
+td{padding:6px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th:first-child,td:first-child{padding-left:0}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td ul{margin:0;padding:0;list-style:none}
+tr.sel td{background:var(--accent-soft)} tr.pick{cursor:pointer}
+.rows{max-height:230px;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+.rows th{background:var(--surface)} .rows th:first-child,.rows td:first-child{padding-left:10px} .rows td{font-family:var(--f-mono);font-size:12.5px;white-space:nowrap}
+/* tiles */
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 14px;display:flex;flex-direction:column;min-width:0}
+.kpi .l{font-size:12.5px;color:var(--ink-2)} .kpi .v{font-size:23px;font-weight:650;line-height:1.3;letter-spacing:-.01em;overflow-wrap:anywhere} .kpi .n{font-size:12px;color:var(--muted);line-height:1.4}
+/* forms */
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px 14px;align-items:end}
+label{display:flex;flex-direction:column;gap:3px;font-size:12.5px;color:var(--ink-2);min-width:0}
+label small{color:var(--muted);font-size:11.5px;line-height:1.35}
+label.chk{flex-direction:row;align-items:center;gap:7px}
+input,select,textarea,button{font:inherit;color:var(--ink)}
+input:not([type=checkbox]):not([type=range]),select,textarea{background:var(--surface);border:1px solid var(--line-strong);border-radius:4px;padding:5px 8px;width:100%;min-width:0}
+input:not([type=checkbox]):not([type=range]),select{height:34px}
+textarea,input.mono{font-family:var(--f-mono);font-size:12.5px}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.btns{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}
+button.b{background:var(--surface);border:1px solid var(--line-strong);border-radius:4px;padding:6px 14px;cursor:pointer;font-weight:600;font-size:14px}
+button.b:hover:not(:disabled){border-color:var(--accent)}
+button.b:disabled{opacity:.5;cursor:default}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+button.danger{border-color:var(--crit);border-width:2px;padding:5px 13px}
+.seg{display:inline-flex;border:1px solid var(--line-strong);border-radius:5px;overflow:hidden;width:max-content;max-width:100%}
+.seg button{all:unset;cursor:pointer;padding:5px 14px;font-size:13.5px;font-weight:600;color:var(--ink-2);border-left:1px solid var(--line-strong)}
+.seg button:first-child{border-left:0}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--bg)}
+.seg button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+details{border-top:1px solid var(--line);padding-top:10px}
+summary{cursor:pointer;font-weight:650;font-size:14px}
+details > *:not(summary){margin-top:10px}
+pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+pre.box{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 12px;font-size:12.5px;line-height:1.5;max-height:300px;overflow:auto}
+#a-log{height:260px;max-height:none} #a-log .sys{color:var(--muted)}
+.answer{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 16px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:12px 14px}
+.answer .big{font-size:20px;font-weight:650} .answer > .wide{grid-column:1 / -1}
+.err{background:var(--surface);border:1px solid var(--crit);border-left-width:4px;border-radius:4px;padding:8px 12px;font-size:13.5px}
+.steps{list-style:none;margin:0;padding:0;font-size:13.5px;color:var(--ink-2)}
+.steps li{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px solid var(--line)}
+.steps li span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}
+.flow{display:flex;flex-wrap:wrap;gap:6px 6px;list-style:none;margin:0;padding:0;font-size:13px;color:var(--ink-2)}
+.flow li{display:flex;align-items:center;gap:6px}
+.flow li + li::before{content:"→";color:var(--muted)}
+.hash{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;font-size:13.5px;align-items:baseline}
+.hash code{overflow-wrap:anywhere}
+/* charts */
+.viz{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px clamp(12px,2vw,20px) 14px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.viz .ct{font-weight:650;font-size:15.5px} .viz .cs{font-size:13px;color:var(--ink-2)}
+.legend{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 18px;font-size:13px;color:var(--ink-2)}
+.legend li{display:inline-flex;align-items:center;gap:7px}
+.key{width:16px;height:0;border-top:2.5px solid var(--c);flex:none} .key.dash{border-top-style:dashed;border-top-color:var(--muted)} .key.box{height:10px;width:12px;border:0;background:var(--c);border-radius:2px} .key.dot{height:9px;width:9px;border:0;background:var(--c);border-radius:50%}
+svg{display:block;width:100%;overflow:visible}
+svg text{font-family:var(--f-body);font-size:12px;fill:var(--muted)}
+svg .lb{fill:var(--ink-2);font-size:12.5px} svg .vl{fill:var(--ink);font-size:12.5px;font-variant-numeric:tabular-nums} svg .b6{font-weight:650;fill:var(--ink)} svg .halo{paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round}
+svg .grid{stroke:var(--line);stroke-width:1} svg .axis{stroke:var(--line-strong);stroke-width:1} svg .base{stroke:var(--ink);stroke-width:1.2}
+svg .ln{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+svg .hit{fill:transparent} svg .hit:focus-visible{outline:none;stroke:var(--accent);stroke-width:2}
+svg g.row:hover path.bar{filter:brightness(1.12)}
+#b-pay td:first-child{white-space:nowrap} #b-table th,#b-table td{padding-left:5px;padding-right:5px} #b-table th{white-space:normal;text-align:right} #b-table th:first-child,#b-table td:first-child{padding-left:0}
+#tip{position:fixed;z-index:30;pointer-events:none;background:var(--surface);color:var(--ink);border:1px solid var(--line-strong);border-radius:5px;padding:8px 10px;font-size:12.5px;line-height:1.5;max-width:300px;box-shadow:0 6px 18px rgba(0,0,0,.14)}
+#tip .tv{font-size:15px;font-weight:650} #tip .tl{display:flex;align-items:center;gap:6px;color:var(--ink-2)} #tip .tn{color:var(--muted)}
+.slider{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;align-items:baseline;font-size:13.5px}
+.slider input{grid-column:1 / -1} .slider output{font-weight:650;font-variant-numeric:tabular-nums;text-align:right}
+#r-kpis{grid-template-columns:repeat(3,minmax(0,1fr))} #pc-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+#r-params{align-items:start}
+#s-table{min-width:900px} #d-checks{min-width:520px} #b-pay{min-width:760px} #b-table{min-width:440px} #a-report table{min-width:480px}
+@media (max-width:900px){
+  .cols,.cols.chartleft,.mast{grid-template-columns:minmax(0,1fr)}
+  .kpis,#r-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  .rail button{padding:8px 4px 9px;grid-template-columns:minmax(0,1fr);justify-items:center} .rail .note{display:none} .rail .name{font-size:13px} .rail .code{font-size:10.5px}
+}
+@media (min-width:901px) and (max-height:860px){   /* a projector at 1280x800: keep the panel above the fold */
+  .mast{grid-template-columns:auto minmax(0,1fr);align-items:baseline} .mast .lede,.mast .eyebrow{display:none} .mast .meta{grid-column:auto;justify-content:flex-end}
+  .page{padding-top:12px;gap:14px}
+}
+@media (forced-colors: active){.key,.key.box{border-top-color:CanvasText;background:CanvasText}}
+/* provenance labels: every number is measured now, recorded earlier (with the date), or projected */
+.pv{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;line-height:17px;padding:0 7px 0 5px;border:1px solid var(--line-strong);border-radius:9px;color:var(--ink-2);white-space:nowrap;background:var(--surface);font-weight:500;vertical-align:middle;font-family:var(--f-body);letter-spacing:0;text-transform:none}
+.pv i{width:8px;height:8px;border-radius:50%;flex:none;box-sizing:border-box}
+.pv-now i{background:var(--good)} .pv-rec i{border:2px solid var(--accent)} .pv-proj i{border:1.5px dashed var(--ink-2);border-radius:1px}
+.pv-proj{border-style:dashed}
+.modebar{display:flex;flex-wrap:wrap;gap:5px 14px;align-items:center;font-size:13px;color:var(--ink-2);background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:4px;padding:7px 12px}
+.modebar b{color:var(--ink)} .modebar .keys{display:inline-flex;flex-wrap:wrap;gap:5px 8px;margin-left:auto}
+.badge{display:inline-flex;align-items:center;gap:4px;font-family:var(--f-mono);font-size:11.5px;border-radius:3px;padding:0 6px;line-height:18px;border:1px solid var(--line-strong);white-space:nowrap;color:var(--ink-2)}
+.badge b{font-weight:650;color:var(--ink)} .badge.fast{border-color:var(--s1)} .badge.general{border-style:dashed} .badge.refuse{border-color:var(--crit)}
+.badges{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center}
+.info{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--warn);border-radius:4px;padding:8px 12px;font-size:13.5px;display:flex;flex-direction:column;gap:5px}
+.info.plain{border-left-color:var(--line-strong)} .info.bad{border-color:var(--crit);border-left-width:4px}
+/* admission rule: how far a template is from being worth a program */
+.admit{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:4px;padding:8px 12px;font-size:13.5px;display:flex;flex-direction:column;gap:6px}
+.admit .meter{height:10px;border-radius:5px;background:var(--accent-soft);border:1px solid var(--line-strong);overflow:hidden}
+.admit .meter i{display:block;height:100%;min-width:2px;background:var(--accent)}
+.admit .row{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline}
+.admit .row b{font-variant-numeric:tabular-nums}
+/* tour: one query, step by step */
+.tour{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,8fr);gap:22px;align-items:start}
+.tour ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.tour ol button{all:unset;cursor:pointer;display:flex;gap:9px;align-items:baseline;padding:7px 10px;border-radius:5px;font-size:14px;color:var(--ink-2);width:100%;box-sizing:border-box}
+.tour ol button[aria-current="step"]{background:var(--accent-soft);color:var(--ink);font-weight:650}
+.tour ol button:disabled{cursor:default;color:var(--muted)}
+.tour ol .n{font-family:var(--f-mono);font-size:12px;color:var(--muted);flex:none}
+.tour .card{display:flex;flex-direction:column;gap:12px}
+.tour .card h3{font-size:19px} .tour .card p{font-size:14.5px;max-width:62em}
+.tour pre.box{max-height:210px}
+.tour .kpi{padding:8px 12px} .tour .kpi .v{font-size:18px;margin-bottom:5px}
+@media (max-width: 760px){.tour{grid-template-columns:minmax(0,1fr)}}
+.admit details{border:0;padding:0;flex:1 1 240px} .admit summary{font-size:12.5px;font-weight:600;color:var(--ink-2)} .admit details > *:not(summary){margin-top:6px;display:block}
+.info pre{font-size:12.5px;color:var(--ink)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:14px 16px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.card .rows,.card .kpi,.card .answer{background:var(--bg)} .card .rows th{background:var(--bg)}
+.kpi .pv{align-self:flex-start;margin-top:auto} .kpi .n{margin-bottom:6px}
+.rule{border-top:1px solid var(--line-strong);padding-top:18px}
+.tools{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:end}
+.tools label{flex:0 1 150px} .tools label.wide{flex:0 1 250px}
+td.was{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--line-strong)} td.now{font-weight:650} td.was,td.now{white-space:nowrap}
+.factrow td:first-child{white-space:nowrap}
+.rail .name .long{display:inline} .rail .name .short{display:none}
+@media (max-width:1100px){.rail .name .long{display:none} .rail .name .short{display:inline}}
+</style>
+</head>
+<body>
+<div class="page">
+<header class="mast">
+  <div>
+    <span class="eyebrow">Demo runtime</span>
+    <h1>AgentDB</h1>
+  </div>
+  <div class="lede">
+    <p class="lede">A database in which coding agents replace the engine. Every query is answered at once by a reference engine; an agent compiles each SQL template in the background, the program is validated against the reference, and from then on the program answers.</p>
+  </div>
+  <div class="meta" id="meta" aria-live="polite"></div>
+</header>
+<nav class="rail" role="tablist" aria-label="Demo panels" id="rail"></nav>
+<div class="modebar" id="mode"></div>
+<div id="err" class="err" role="alert" hidden></div>
+
+<section id="p-tour" role="tabpanel" aria-labelledby="t-tour" hidden>
+  <div class="sechead"><h2>Follow one query</h2>
+    <p class="sub">One query, step by step: DuckDB answers it first, the admission rule decides, an agent writes a program, the program is validated and takes over, the data change under it, and a recorded fact goes missing. You set the pace. Every number says whether it is measured now, recorded on a date, or projected.</p></div>
+  <div class="tour"><ol id="u-steps"></ol><div class="card" id="u-card"></div></div>
+</section>
+
+<section id="p-store" role="tabpanel" aria-labelledby="t-store">
+  <div class="sechead"><h2>Read the store</h2>
+    <p class="sub">A storage agent wrote the loader that turned the raw files into this columnar store. While loading it verified facts about the data and recorded them; query programs read a fact from the store they open and take a fast path only when it holds.</p></div>
+  <div id="s-body" class="col"></div>
+  <div id="s-data" class="col"></div>
+</section>
+
+<section id="p-race" role="tabpanel" aria-labelledby="t-race" hidden>
+  <div class="sechead"><h2>Race the engine</h2>
+    <p class="sub">Run a template. DuckDB always has an answer; the cached program answers when there is a validated one, and DuckDB steps in when the program refuses. The chart adds up all runs of this template for both systems, in time or in dollars.</p></div>
+  <div class="cols">
+    <div class="col">
+      <div id="r-fam"></div>
+      <div class="form" style="grid-template-columns:minmax(0,2.4fr) minmax(0,1.3fr) minmax(0,.8fr)">
+        <label>Template<select id="r-t"></select></label>
+        <label>Dataset<select id="r-ds"></select></label>
+        <label>Threads<input id="r-th" type="number" min="1" max="64" value="32"></label>
+      </div>
+      <div class="form" id="r-params"></div>
+      <div class="btns">
+        <button class="b primary" id="r-run">Run</button>
+        <button class="b" id="r-100">Run 100 times with random parameters</button>
+        <label class="chk"><input type="checkbox" id="r-race" checked> also run DuckDB and compare</label>
+      </div>
+      <div class="btns" id="r-policy"></div>
+      <div id="r-status" class="col" aria-live="polite"></div>
+      <div id="r-result" class="col" aria-live="polite"></div>
+      <details><summary>SQL of this template</summary><pre class="box" id="r-sql"></pre></details>
+      <details id="r-new"><summary>Register a new SQL template</summary>
+        <label>SQL (DuckDB dialect) with parameters $1 … $n<textarea id="n-sql" rows="7" spellcheck="false"></textarea></label>
+        <label>Default parameter values, one per line<textarea id="n-def" rows="3" spellcheck="false"></textarea></label>
+        <label id="n-replay-l" hidden>Replay mode only: outcome of the compilation<select id="n-replay"></select></label>
+        <div class="btns"><button class="b primary" id="n-go">Register</button><button class="b" id="n-ex">Fill in a copy of the selected template</button><span id="n-rec"></span></div>
+        <p class="fine" id="n-msg"></p>
+      </details>
+    </div>
+    <div class="col">
+      <figure class="viz">
+        <figcaption><div class="ct" id="r-ct">Cumulative time over the runs of this template</div>
+          <div class="cs">The AgentDB line includes the generation of the program at the run where it arrived.</div></figcaption>
+        <div class="tools">
+          <div class="seg" role="group" aria-label="Unit" id="r-unit"></div>
+          <label>Machine price, USD/h<input id="r-pm" type="number" min="0" step="0.5"></label>
+          <label title="Used only where a session's own cost was not recorded">Agent price, USD/h<input id="r-pa" type="number" min="0" step="0.5"></label>
+        </div>
+        <ul class="legend" id="r-legend"></ul>
+        <div id="r-chart"></div>
+        <p class="fine" id="r-note"></p>
+      </figure>
+      <div class="kpis" id="r-kpis"></div>
+    </div>
+  </div>
+</section>
+
+<section id="p-agents" role="tabpanel" aria-labelledby="t-agents" hidden>
+  <div class="sechead"><h2>Watch an agent</h2>
+    <p class="sub">Each template is compiled in two stages: <b>quick</b> stops at the first program that passes validation, <b>optimize</b> makes it fast and must stay exact. A program enters the cache only after differential validation: its results are compared with the reference engine for the default and generated parameter sets.</p></div>
+  <div class="cols">
+    <div class="col"><h3>Compile queue</h3><div class="tw" style="max-height:520px"><table><thead><tr><th>Template</th><th>Stage</th><th>Status</th><th class="num">Time</th><th>Source</th></tr></thead><tbody id="a-jobs"></tbody></table></div>
+      <p class="fine">Stage <code>import</code>: a program an agent wrote before this server started, validated and cached at start-up. Time is the wall clock of the job in this server, not the generation time.</p></div>
+    <div class="col" id="a-detail"><p class="fine">No job selected.</p></div>
+  </div>
+</section>
+
+<section id="p-crash" role="tabpanel" aria-labelledby="t-crash" hidden>
+  <div class="sechead"><h2>Pull the plug</h2>
+    <p class="sub">A transaction agent compiled six transaction templates into an engine with a redo log. The engine keeps its own row store: it is separate from the analytical store the query programs read, and nothing on this panel touches that store or DuckDB. Two actions, labelled on their cards: <b>kill the process</b> (a real SIGKILL, which keeps everything the operating system had been handed) and <b>cut the power</b> (simulated: only what had been synced is certain to be on the disk). After either, the engine recovers from its log, and its state is checked against SQLite: SQLite replays the same transactions up to the recovered commit, both dump their tables in a canonical order, and the SHA-256 of the two dumps must be equal.</p></div>
+  <div class="cols">
+    <div class="card">
+      <h3>Kill the process (SIGKILL)</h3>
+      <div class="btns"><button class="b" id="c-prep">Prepare</button><button class="b primary" id="c-start">Start</button><button class="b danger" id="c-kill">✕ Kill now</button></div>
+      <label>Kill automatically after this many printed results (0 = by hand)<input id="c-lines" type="number" min="0" step="10000" value="100000" style="max-width:220px">
+        <small>Without a flush per commit the whole stream runs for a fraction of a second, too short to hit by hand.</small></label>
+      <label class="chk"><input type="checkbox" id="c-fsync"> fsync at every commit (slow enough to kill by hand)</label>
+      <div id="c-status" class="col" aria-live="polite"></div>
+    </div>
+    <div class="col" id="c-result"></div>
+  </div>
+  <div class="cols">
+    <div class="card">
+      <h3>Cut the power (simulated)</h3>
+      <p class="fine">The engine runs with fsync at every commit under a shim that stops it the moment the log sync of commit N returns. The disk state after the cut is then built: the state after loading, some of the 4 KB data pages the engine had modified, and some of the 512-byte sectors of the last log record. Small inputs (a slice of TPC-H SF1 in memory), so one cut takes about a second.</p>
+      <div class="tools">
+        <label class="wide">What reaches the disk<select id="pc-survive">
+          <option value="random">a random part (pages and sectors)</option><option value="synced_only">only what was synced</option>
+          <option value="torn">half the pages, last log sector only</option><option value="all">everything written</option></select></label>
+        <label>Cut at commit (empty = random)<input id="pc-commit" type="number" min="1" placeholder="random"></label>
+        <button class="b danger" id="pc-go">⚡ Cut the power</button>
+      </div>
+      <div id="pc-status" class="col" aria-live="polite"></div>
+    </div>
+    <div class="col" id="pc-result"></div>
+  </div>
+  <div class="col rule">
+    <h3>Throughput race</h3>
+    <div class="btns"><button class="b" id="c-race">Run the whole stream on both engines</button></div>
+    <div id="c-race-out" class="col" style="max-width:760px"></div>
+  </div>
+</section>
+
+<section id="p-boundary" role="tabpanel" aria-labelledby="t-boundary" hidden>
+  <div class="sechead"><h2>Move the line</h2>
+    <p class="sub">Where a generated program pays for itself. The map places the break-even line on the templates of a real query log. The bars below it divide what the engine costs by what the agents cost in the scenarios measured here, generation included, in time or in dollars. The costs were measured earlier and the sliders set how the system is used, so every number on this panel is a projection from recorded measurements.</p></div>
+  <div class="cols chartleft" id="m-block" hidden>
+    <div class="col">
+      <figure class="viz" style="margin:0">
+        <figcaption><div class="ct">The line on a real query log</div><div class="cs" id="m-cs"></div></figcaption>
+        <ul class="legend"><li><span class="key box" style="--c:var(--ink-2)"></span>templates of the log, darker = more</li><li><span class="key" style="--c:var(--s1)"></span>break-even line</li><li><span class="key dot" style="--c:var(--ink)"></span>templates measured here</li><li id="m-pv"></li></ul>
+        <div id="m-chart"></div>
+      </figure>
+    </div>
+    <div class="col">
+      <div class="seg" role="group" aria-label="Query log" id="m-set"></div>
+      <div class="slider"><label for="m-c">Cost of generating a program</label><output id="m-c-o"></output><input id="m-c" type="range" min="-1" max="1.3" step="0.001" value="0"></div>
+      <div class="slider"><label for="m-s">Speed-up of the program over the engine</label><output id="m-s-o"></output><input id="m-s" type="range" min="0.01" max="1.3" step="0.001" value="0.34"></div>
+      <div class="btns" id="m-presets"></div>
+      <div class="kpis" id="m-kpis" style="grid-template-columns:repeat(2,minmax(0,1fr))"></div>
+      <p id="m-replay" style="font-size:13.5px"></p>
+      <p class="fine" id="m-note"></p>
+    </div>
+  </div>
+  <div class="cols chartleft rule" id="x-block" hidden>
+    <div class="col">
+      <figure class="viz" style="margin:0">
+        <figcaption><div class="ct">Replay one template of the log</div><div class="cs" id="x-cs"></div></figcaption>
+        <ul class="legend"><li><span class="key" style="--c:var(--s2)"></span>engine only</li><li><span class="key" style="--c:var(--idle)"></span>compiled at first sight</li><li><span class="key" style="--c:var(--s1)"></span>admission rule</li><li id="x-pv"></li></ul>
+        <div id="x-chart"></div>
+      </figure>
+    </div>
+    <div class="col">
+      <label>Template<select id="x-ex"></select></label>
+      <div class="btns"><button class="b primary" id="x-play">Replay its history</button></div>
+      <div class="admit" id="x-meter"></div>
+      <p id="x-out" style="font-size:13.5px" aria-live="polite"></p>
+    </div>
+  </div>
+  <div class="cols chartleft rule">
+    <div class="col">
+      <figure class="viz" style="margin:0">
+        <figcaption><div class="ct" id="b-ct">Engine time ÷ agent time per scenario</div><div class="cs">Log scale. Right of 1 the agents win, left of 1 the engine wins.</div></figcaption>
+        <ul class="legend"><li><span class="key box" style="--c:var(--s1)"></span><span id="b-l1">agents faster</span></li><li><span class="key box" style="--c:var(--s2)"></span><span id="b-l2">engine faster</span></li><li><span class="key box" style="--c:var(--idle)"></span>within 15%</li><li id="b-pv"></li></ul>
+        <div id="b-chart"></div>
+      </figure>
+    </div>
+    <div class="col">
+      <div class="tools">
+        <div class="seg" role="group" aria-label="Unit" id="b-unit"></div>
+        <label>Machine price, USD/h<input id="b-pm" type="number" min="0" step="0.5"></label>
+        <label>Agent price, USD/h<input id="b-pa" type="number" min="0" step="0.5"></label>
+      </div>
+      <p class="fine" id="b-price"></p>
+      <div class="slider"><label for="b-n">Runs per template</label><output id="b-n-o"></output><input id="b-n" type="range" min="0" max="9" step="0.05" value="4"></div>
+      <div class="slider"><label for="b-u">Updates between runs (how often the data changes)</label><output id="b-u-o"></output><input id="b-u" type="range" min="-5" max="0" step="0.05" value="-5"></div>
+      <div class="slider"><label for="b-g">Generation time scale</label><output id="b-g-o"></output><input id="b-g" type="range" min="-2" max="1" step="0.05" value="0"></div>
+      <h3>Measured costs <span id="b-tab-pv"></span></h3>
+      <div class="tw"><table id="b-table"></table></div>
+      <div id="b-extra" class="col" style="gap:6px;font-size:13.5px"></div>
+      <p class="fine">Query rows: engine = N·t<sub>reference</sub> + updates·t<sub>update</sub>; agents = scale·t<sub>generation</sub> + N·t<sub>program</sub> + updates·t<sub>apply</sub>, with N runs and updates = N × (updates between runs); t<sub>apply</sub> is the agent-written incremental program. An update is shared by the templates of a group, so each row carries its share; the unseen workload has no update program, so updates apply to the TPC-H rows only. In the transaction rows N counts transactions. In dollars, machine time is priced at the machine price and generation time at the agent price. <span id="b-src"></span></p>
+    </div>
+  </div>
+  <div class="col rule">
+    <h3>Payoff at these settings <span id="b-pay-pv"></span></h3>
+    <p class="fine">What the agents save against the engine in each scenario, in time and in dollars. A minus sign means the engine is ahead.</p>
+    <div class="tw"><table id="b-pay"></table></div>
+  </div>
+</section>
+</div>
+<div id="tip" hidden></div>
+
+<script>
+"use strict";
+// ---------- helpers ----------
+const $ = (q, r = document) => r.querySelector(q);
+function h(tag, a = {}, ...kids) {               // DOM builder; text always goes through textContent
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(a)) {
+    if (v == null || v === false) continue;
+    if (k === 'text') e.textContent = v; else if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
+    else if (k === 'class') e.className = v; else e.setAttribute(k, v === true ? '' : v);
+  }
+  e.append(...kids.flat(3).filter(x => x != null && x !== false));
+  return e;
+}
+function sv(tag, a = {}, ...kids) {              // same for SVG
+  const e = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  for (const [k, v] of Object.entries(a)) if (v != null) { if (k === 'text') e.textContent = v; else e.setAttribute(k, v); }
+  e.append(...kids.flat(2).filter(Boolean));
+  return e;
+}
+const ICON = {done: '✓', prog: '…', no: '✕', open: '', wait: ''};
+const mark = (kind, label) => h('span', {class: 'st st-' + kind}, h('i', {'aria-hidden': 'true', text: ICON[kind]}), h('span', {text: label}));
+// A program is *validated* when it agreed with the reference on every parameter set tried; *verified* is kept for facts a loader checked.
+const TSTAT = {'reference-only': ['open', 'reference only'], 'compiling:quick': ['prog', 'compiling (quick stage)'], quick: ['done', 'quick program, validated'],
+  'compiling:optimize': ['prog', 'quick program validated, optimizing'], optimized: ['done', 'optimized program, validated'], failed: ['no', 'compile failed, reference only']};
+const JSTAT = {queued: 'wait', running: 'prog', building: 'prog', validating: 'prog', done: 'done', failed: 'no'};
+const PATH = {optimized: ['done', 'optimized program'], quick: ['done', 'quick program'], reference: ['open', 'reference engine (DuckDB)'],
+  guard_fallback: ['prog', 'guard fallback: the program refused, DuckDB answered'], program_error: ['no', 'program error: DuckDB answered']};
+const HIST = {'reference-only': 'registered', 'compiling:quick': 'queued', quick: 'quick validated', 'compiling:optimize': 'optimizing', optimized: 'optimized validated', failed: 'failed'};
+const FAIL = {timeout: 'The agent ran into its time limit', budget: 'The agent used up its budget', build: 'The program the agent left does not build',
+  no_program: 'The agent session ended without leaving a program (network, credentials or an early stop: see the log)',
+  validation: 'The program failed validation against the reference', no_recording: 'No recorded session for this SQL', error: 'The compile job failed'};
+const fN = v => v == null ? '–' : Math.round(v).toLocaleString('en-US');
+const fC = v => v >= 1e9 ? +(v / 1e9).toFixed(1) + 'B' : v >= 1e6 ? +(v / 1e6).toFixed(1) + 'M' : v >= 1e4 ? +(v / 1e3).toFixed(0) + 'k' : fN(v);
+const fT = v => v == null ? '–' : v === 0 ? '0' : v < 0 ? '−' + fT(-v) : v < 1e-3 ? +(v * 1e6).toPrecision(3) + ' µs' : v < 1 ? +(v * 1e3).toPrecision(3) + ' ms' : v < 120 ? +v.toPrecision(3) + ' s'
+  : v < 7200 ? +(v / 60).toPrecision(3) + ' min' : v < 172800 ? +(v / 3600).toPrecision(3) + ' h' : fC(v / 86400) + ' d';
+const fU = v => v == null ? '–' : v === 0 ? '$0' : v < 0 ? '−' + fU(-v) : v >= 1e4 ? '$' + fC(v) : v >= 100 ? '$' + fN(v) : v >= 1 ? '$' + v.toFixed(2) : v >= 0.01 ? '$' + v.toFixed(3) : '$' + +v.toPrecision(2);
+const fB = v => v >= 1e9 ? (v / 1e9).toFixed(2) + ' GB' : v >= 1e6 ? (v / 1e6).toFixed(1) + ' MB' : (v / 1e3).toFixed(1) + ' kB';
+const fX = r => r >= 100 ? fC(r) + '×' : r >= 1 ? r.toFixed(1) + '×' : r > 0.5 ? r.toFixed(2) + '×' : '1/' + (1 / r < 100 ? +(1 / r).toFixed(1) : fC(1 / r));
+const fD = ts => { if (!ts) return 'date unknown'; const d = new Date(ts * 1000), p = n => String(n).padStart(2, '0'); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`; };
+const avg = xs => xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : null;
+const median = xs => { if (!xs.length) return null; const s = [...xs].sort((a, b) => a - b), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
+const big = v => v >= 1e9 ? fC(v) : v >= 1e6 ? (v / 1e6).toFixed(2) + 'M' : fN(v);
+// provenance label: 'now' = measured now (in this server session), 'rec' = recorded earlier (with its date), 'proj' = projected
+const pv = (kind, when, text) => h('span', {class: 'pv pv-' + kind}, h('i', {'aria-hidden': 'true'}),
+  text || (kind === 'now' ? 'measured now' : kind === 'rec' ? `recorded ${fD(when)}` : 'projected'));
+const kpi = (l, v, n, tag) => h('div', {class: 'kpi'}, h('span', {class: 'l', text: l}), h('span', {class: 'v', text: v}), n && h('span', {class: 'n', text: n}), tag);
+const badges = paths => Object.keys(paths || {}).length ? h('span', {class: 'badges'}, Object.entries(paths).map(([k, v]) =>
+  h('span', {class: 'badge ' + (v === 'fast' ? 'fast' : v === 'general' ? 'general' : 'refuse'), title: `fact ${k}: the program took the ${v} path`}, k, h('b', {text: v})))) : null;
+async function api(path, body) {
+  const r = await fetch(path, body === undefined ? {} : {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)});
+  const j = await r.json();
+  if (!r.ok) throw new Error(j.error || r.statusText);
+  return j;
+}
+function fail(e) { const el = $('#err'); el.textContent = e && e.message ? e.message : String(e); el.hidden = false; clearTimeout(fail.t); fail.t = setTimeout(() => el.hidden = true, 9000); }
+const guard = fn => async (...a) => { try { $('#err').hidden = true; await fn(...a); } catch (e) { fail(e); } };
+function tip(ev, ...kids) { const t = $('#tip'); t.replaceChildren(...kids); t.hidden = false;
+  const x = ev.clientX ?? ev.target.getBoundingClientRect().left, y = ev.clientY ?? ev.target.getBoundingClientRect().top;
+  t.style.left = Math.max(8, Math.min(x + 14, innerWidth - t.offsetWidth - 8)) + 'px'; t.style.top = Math.max(8, Math.min(y + 14, innerHeight - t.offsetHeight - 8)) + 'px'; }
+const untip = () => $('#tip').hidden = true;
+const put = (el, ...kids) => el.replaceChildren(...kids.flat(3).filter(x => x != null && x !== false));
+const unit = max => max < 1e-3 ? [1e-6, 'µs'] : max < 1 ? [1e-3, 'ms'] : max < 120 ? [1, 's'] : max < 7200 ? [60, 'min'] : max < 172800 ? [3600, 'h'] : [86400, 'd'];
+function ticks(max, n = 4) { const raw = max / n, p = 10 ** Math.floor(Math.log10(raw)), m = [1, 2, 2.5, 5, 10].find(m => m * p >= raw) * p, out = [];
+  for (let v = 0; v <= max * 1.0001; v += m) out.push(v); return out; }
+const steps = xs => h('ol', {class: 'steps'}, xs.map(x => h('li', {}, h('span', {text: x.name}), h('span', {text: fT(x.seconds)}))));
+
+// ---------- state, tabs, polling ----------
+const S = {state: null, full: null, tab: 'store', family: null, ds: null, tid: null, shown: null, tkey: '', exec: null, last: null, busy: false,
+           jobId: null, logNext: 0, jkey: '', txn: null, boundary: null, data: null, unit: 'time', price: {m: 2, a: 15}, vkey: ''};
+const TABS = [['tour', 'Tour', 'Follow one query'], ['store', 'Store', 'Read the store'], ['race', 'Race', 'Race the engine'], ['agents', 'Agents', 'Watch an agent'], ['crash', 'Crash', 'Pull the plug'], ['boundary', 'Line', 'Move the line']];
+function show(tab) {
+  S.tab = TABS.some(t => t[0] === tab) ? tab : 'store';
+  for (const [id] of TABS) { $('#p-' + id).hidden = id !== S.tab; $('#t-' + id).setAttribute('aria-selected', id === S.tab); }
+  if (location.hash.slice(1) !== S.tab) history.replaceState(null, '', '#' + S.tab);
+  render();
+  if (S.tab === 'store') { renderStore(); pollData(); }
+  if (S.tab === 'race' && S.exec) drawRace();
+  if (S.tab === 'agents') pollJob();
+  if (S.tab === 'crash') pollTxn();
+  if (S.tab === 'boundary') { drawBoundary(); drawLine(); }
+  if (S.tab === 'tour') renderTour(true);
+}
+const replaySpeed = st => st.config.replay_speed > 0 ? `at ${+st.config.replay_speed}× the recorded speed` : `in ${st.config.replay_delay_s.quick} s per quick stage and ${st.config.replay_delay_s.optimize} s per optimize stage (each job shows its speed-up, “replayed at N×”)`;
+function render() {
+  if (!S.state) return;
+  const st = S.state, c = st.counters, jobs = st.jobs, active = jobs.filter(j => !['done', 'failed'].includes(j.status)).length, replay = st.backend === 'fake';
+  put($('#meta'),
+    mark(st.ready ? 'done' : 'prog', st.ready ? 'runtime ready' : 'validating existing programs'),
+    h('span', {}, h('b', {text: 'agent mode '}), replay ? 'replay of recorded sessions' : `live agents (${st.config.model}, $${st.config.budget_usd} per stage)`),
+    h('span', {}, h('b', {text: 'queries '}), `${fN(c.queries)} · ${fN(c.optimized + c.quick)} by programs · ${fN(c.reference)} by DuckDB · ${fN(c.guard_fallback)} guard fallbacks`));
+  const mkey = st.backend + st.config.replay_speed;
+  if (mkey !== render.mkey) { render.mkey = mkey;
+    put($('#mode'), h('span', {}, h('b', {text: replay ? 'Replay mode. ' : 'Live agents. '}),
+        replay ? `No agent is running and no network is needed: compilations are recorded sessions, replayed ${replaySpeed(st)}. Query times, validation, crash tests and data changes are measured now.`
+               : `Compilations are live agent sessions (${st.config.model}): up to $${st.config.budget_usd} and ${fT(st.config.timeout_s)} per stage. They take minutes; DuckDB answers meanwhile.`),
+      h('span', {class: 'keys'}, h('span', {class: 'fine', text: 'Every number is labelled:'}), pv('now'), pv('rec', 0, 'recorded + date'), pv('proj'))); }
+  const notes = {tour: 'first run, handover, update, missing fact', store: `${Object.keys(st.datasets).length} datasets in ${Object.keys(st.families).length} families`, race: `${st.templates.length} templates · ${c.programs} programs`,
+    agents: active ? `${active} job(s) active` : `${jobs.length} jobs · ${c.jobs_failed} failed`,
+    crash: S.txn ? (S.txn.busy || (S.txn.phase === 'idle' ? 'kill −9 or power cut' : S.txn.phase)) : 'kill −9 or power cut', boundary: 'who wins, in time and dollars'};
+  for (const [id] of TABS) $('#t-' + id + ' .note').textContent = notes[id];
+  const vkey = Object.entries(st.datasets).map(([n, d]) => n + d.version + d.available).join();
+  if (S.vkey && vkey !== S.vkey) refreshFull();      // a version switch or a dataset that came or went: read the store facts again
+  S.vkey = vkey;
+  if (S.tab === 'race') syncRace();
+  if (S.tab === 'agents') renderAgents();
+  if (S.tab === 'tour') renderTour();
+}
+async function refreshFull() { try { S.full = await api('/api/state'); renderStore(); } catch (e) { /* the next poll retries */ } }
+async function poll() {
+  try { S.state = await api('/api/state?lite=1'); render(); }
+  catch (e) { put($('#meta'), mark('no', 'server not reachable')); }
+}
+function familySeg() {
+  return h('div', {class: 'seg', role: 'group', 'aria-label': 'Schema family'}, Object.entries(S.state.families).map(([f, v]) =>
+    h('button', {'aria-pressed': String(f === S.family), 'data-family': f, text: v.label, onclick: () => setFamily(f)})));
+}
+function setFamily(f) {
+  const fam = S.state.families[f]; if (!fam) return;
+  S.family = f;
+  if (!fam.datasets.includes(S.ds)) S.ds = fam.dev || fam.datasets[0];
+  S.tid = null; S.shown = null; S.tkey = ''; S.exec = null; S.last = null;
+  renderStore(); render(); renderData();
+}
+
+// ---------- 1. store ----------
+function renderStore() {
+  if (!S.full || !S.state) return;
+  const fam = S.state.families[S.family], d = S.full.datasets[S.ds], live = S.state.datasets[S.ds], st = d.store || {}, list = xs => h('ul', {}, xs.map(x => h('li', {text: x})));
+  const head = h('div', {class: 'btns'}, familySeg(), h('div', {class: 'seg', role: 'group', 'aria-label': 'Dataset'}, fam.datasets.map(n =>
+    h('button', {'aria-pressed': String(n === S.ds), 'data-ds': n, text: n + (S.state.datasets[n].available ? '' : ' (unavailable)'), onclick: () => { S.ds = n; renderStore(); renderData(); }}))));
+  if (!live.available || !st.tables) return put($('#s-body'), head, h('div', {class: 'info'},
+    h('b', {text: `${S.ds} (${d.label}) is configured but cannot be used right now`}),
+    h('span', {text: `Reason: ${live.unavailable_reason || st.error || 'no catalog'}.`}),
+    h('span', {text: 'The runtime lists it and leaves it alone. Templates of this family keep running on the datasets that are available: ' +
+      (fam.datasets.filter(n => S.state.datasets[n].available).join(', ') || 'none at the moment') + '.'})));
+  const ver = st.version ? `version ${st.version} of the data` : live.versioned ? 'version 0, as loaded' : '';
+  put($('#s-body'), head,
+    h('div', {class: 'kpis'}, kpi('Dataset', d.label || S.ds, [d.dev ? 'development store: programs are validated here' : 'programs run here unchanged', ver].filter(Boolean).join(' · ')),
+      kpi('Rows', fN(st.rows), `${st.tables.length} tables, ${st.n_columns} columns and join structures`, st.version ? pv('now', 0, 'rewritten by the last batch') : pv('rec', st.recorded)),
+      kpi('Size on disk', fB(st.bytes), `format ${st.format}, blocks of ${fN(st.block_rows)} rows`, pv('now')),
+      kpi('Facts recorded', fN(st.n_facts), st.version ? `in ${st.meta_file}: verified by the loader, kept exact by the batch program` : `verified by the loader on all the data, in ${st.meta_file}`, st.version ? pv('now', 0, 'rewritten by the last batch') : pv('rec', st.recorded))),
+    h('div', {class: 'tw'}, h('table', {id: 's-table'}, h('thead', {}, h('tr', {}, ['Table', 'Rows', 'Size', 'Row order', 'Primary key', 'Foreign keys', 'Other recorded facts'].map((x, i) => h('th', {class: i === 1 || i === 2 ? 'num' : '', text: x})))),
+      h('tbody', {}, st.tables.map(t => { const f = t.view; return h('tr', {}, h('td', {}, h('code', {text: t.name})), h('td', {class: 'num', text: fN(t.rows)}), h('td', {class: 'num', text: fB(t.bytes)}),
+        h('td', {text: f.order}), h('td', {text: f.key}), h('td', {}, f.fks.length ? list(f.fks) : '–'), h('td', {}, list(f.other))); })))),
+    h('p', {class: 'fine', text: st.notes}),
+    h('details', {}, h('summary', {text: 'Excerpt of CATALOG.md, the documentation the storage agent wrote for query agents'}), h('pre', {class: 'box', text: st.catalog_excerpt || ''})));
+}
+async function pollData(force) {
+  if (S.tab !== 'store' && !force) return;
+  try { S.data = await api('/api/data'); renderData(); } catch (e) { /* retry on the next tick */ }
+}
+const dataAct = (action, body) => guard(async () => { S.data = await api('/api/data/' + action, body); renderData.key = ''; renderData(); });
+function factText(c, v) { return v == null ? '–' : c.name.startsWith('spread.') ? `[${v.replace(',', ', ')}] days` : v; }
+function renderData() {
+  const box = $('#s-data'), dd = S.data && S.data.datasets[S.ds];
+  if (!S.data || !S.state) return;
+  if (!dd) { renderData.key = ''; return put(box, h('p', {class: 'fine rule', text: `Changing the data is shown on ${Object.keys(S.data.datasets).join(', ')}: select it above to apply a batch and see a new version of the store.`})); }
+  const job = S.data.job, busy = !!S.data.busy, v = dd.versions.find(x => x.version === dd.current), key = JSON.stringify([S.ds, dd.current, busy, job.phase, job.steps.length, job.error, dd.available]);
+  if (key === renderData.key) return;
+  renderData.key = key;
+  const chain = [h('li', {}, mark(dd.current === 0 ? 'done' : 'open', 'version 0, as loaded' + (dd.current === 0 ? ' (answering)' : '')))].concat(dd.versions.map(x =>
+    h('li', {}, mark(x.version === dd.current ? 'done' : 'open', `version ${x.version}: ${x.batch.label.toLowerCase()}` + (x.version === dd.current ? ' (answering)' : '')))));
+  if (busy && job.dataset === S.ds) chain.push(h('li', {}, mark('prog', `version ${job.to_version}: being built`)));
+  const kids = [h('h3', {class: 'rule', text: 'Change the data: a batch builds a new version'}),
+    h('p', {class: 'sub fine', style: 'max-width:76em', text: 'A store is never changed in place. An agent-written incremental program applies the batch to a copy of the store and rewrites its catalog, facts included; ' +
+      'the same batch files go into a copy of the DuckDB reference in one transaction; then both are switched together. Queries that arrive meanwhile are answered from the old version. ' +
+      'Programs are not recompiled: they read the facts of the store they open.'}),
+    h('ol', {class: 'flow', 'aria-label': 'Versions'}, chain),
+    h('div', {class: 'btns'}, dd.batches.map(b => h('button', {class: 'b', 'data-batch': b.id, disabled: busy || !dd.available, title: b.doc, text: 'Apply: ' + b.label.toLowerCase(), onclick: dataAct('apply', {dataset: S.ds, batch: b.id})})),
+      h('button', {class: 'b', id: 'd-reset', disabled: busy || dd.current === 0 && !dd.versions.length, text: 'Back to version 0', onclick: dataAct('reset', {dataset: S.ds})})),
+    h('ul', {class: 'fine', style: 'margin:0;padding-left:18px'}, dd.batches.map(b => h('li', {}, h('b', {text: b.label + '. '}), b.doc))),
+    !dd.available && h('p', {class: 'err', text: dd.why})];
+  if (job.dataset === S.ds && (busy || job.error)) kids.push(h('div', {class: 'info' + (job.error && !busy ? ' bad' : '')},
+    busy ? mark('prog', `Building version ${job.to_version} (${job.label.toLowerCase()}): ${job.phase}. Version ${job.from_version} keeps answering.`)
+         : h('b', {text: `The batch was not applied; version ${dd.current} keeps answering.`}), job.error && h('pre', {text: job.error}), job.steps.length ? steps(job.steps) : null));
+  if (v) {
+    const b = v.batch, facts = v.changes.filter(c => c.kind === 'fact'), stats = v.changes.filter(c => c.kind === 'stat'), total = v.steps.reduce((a, x) => a + x.seconds, 0), ok = v.checks.length && v.checks.every(c => c.equal);
+    const row = c => h('tr', {class: 'factrow'}, h('td', {}, h('code', {text: c.table})), h('td', {}, h('code', {text: c.name})), h('td', {class: 'was', text: factText(c, c.before)}), h('td', {class: 'now', text: factText(c, c.after)}));
+    const tbl = rows => h('div', {class: 'tw'}, h('table', {}, h('thead', {}, h('tr', {}, ['Table', 'Entry in catalog.txt', `Version ${v.parent}`, `Version ${v.version}`].map(x => h('th', {text: x})))), h('tbody', {}, rows.map(row))));
+    kids.push(
+      h('div', {class: 'kpis'}, kpi('Answering now', `version ${v.version}`, `built from version ${v.parent} by the batch “${b.label.toLowerCase()}” on ${fD(v.created)}`, pv('now')),
+        kpi('Batch', `+${fN(b.inserted_orders)} / −${fN(b.deleted_orders)} orders`, `${fN(b.inserted_lineitems)} line items inserted; now ${fN(v.rows.orders)} orders, ${fN(v.rows.lineitem)} line items in store and reference`, pv('now')),
+        kpi('Build and switch', fT(total), `${fN(v.served_during_build)} queries arrived meanwhile and were answered from version ${v.parent}`, pv('now')),
+        kpi('Facts that changed', fN(v.facts_changed), `${fN(v.stats_changed)} statistics changed · programs recompiled: 0`, pv('now'))),
+      h('div', {class: 'cols'},
+        h('div', {class: 'col'}, h('h3', {text: facts.length ? 'Facts that stopped holding and were rewritten' : 'No recorded fact changed'}),
+          facts.length ? tbl(facts) : h('p', {class: 'fine', text: 'Every new value lies inside what the loader had recorded, so only statistics moved.'}),
+          b.note && h('p', {class: 'fine', text: b.note + (b.witness ? ' Q3 reads this fact when it opens the store and skips orders too old to have a line item shipped after its ship-date bound; with the rewritten fact the window it scans is wider, and its answer below contains the new order.' : '')}),
+          h('details', {}, h('summary', {text: `${stats.length} statistics that changed (row counts, key ranges, distinct counts, sizes)`}), tbl(stats)),
+          h('details', {}, h('summary', {text: 'Steps of the build'}), steps(v.steps), h('p', {class: 'fine', text: `Copies live under the state directory; the experiment store and database are never written. ${v.sync ? 'apply synced what it wrote.' : 'apply ran without fsync.'}`}))),
+        h('div', {class: 'col'}, h('h3', {text: 'Cached programs on the new version'}),
+          h('div', {class: 'meta'}, mark(ok ? 'done' : 'no', ok ? `all ${v.checks.length} programs answer without recompilation and agree with the reference on version ${v.version}` : v.checks.length ? 'a program disagrees with the reference' : 'no cached program to check'), pv('now')),
+          h('div', {class: 'tw'}, h('table', {id: 'd-checks'}, h('thead', {}, h('tr', {}, ['Template', 'Answered by', 'Program', 'DuckDB', 'Answers', 'First row of the result'].map((x, i) => h('th', {class: i === 2 || i === 3 ? 'num' : '', text: x})))),
+            h('tbody', {}, v.checks.map(c => h('tr', {}, h('td', {text: c.template}), h('td', {}, PATH[c.path][1].split(':')[0], badges(c.paths)), h('td', {class: 'num', text: fT(c.t_program)}), h('td', {class: 'num', text: fT(c.t_reference)}),
+              h('td', {}, mark(c.equal ? 'done' : 'no', c.equal ? 'equal' : 'DIFFERENT')), h('td', {}, h('code', {text: c.first_row.length > 44 ? c.first_row.slice(0, 44) + ' …' : c.first_row}))))))))));
+  }
+  put(box, kids);
+}
+
+// ---------- 0. tour: one query from its first DuckDB run to a missing fact ----------
+const TOUR_DS = 'tpch_sf1';
+S.tour = {tid: null, step: 0, r: {}, log: null, pos: 0, busy: ''};
+function tourQuery() {                           // the recorded Q3 session if there is one, otherwise the built-in Q3 (its program was recorded, its log was not)
+  const st = S.state, rec = st.recordings.find(r => r.name.toUpperCase() === 'Q3'), b = st.templates.find(x => x.builtin === 'q03'), src = rec || b;
+  return src ? {sql: src.sql, params: src.params.map(p => ({default: p.default, doc: p.doc || ''})), session: rec || null} : null;
+}
+const tourT = () => S.state.templates.find(x => x.id === S.tour.tid);
+const tourEntry = () => S.state.cache.find(m => m.template_id === S.tour.tid && m.tier === 'optimized') || S.state.cache.find(m => m.template_id === S.tour.tid && m.tier === 'quick');
+async function tourWait(test, ms, every = 400) { const t0 = Date.now(); while (Date.now() - t0 < ms) { const v = await test(); if (v) return v; await new Promise(r => setTimeout(r, every)); } throw new Error('this step is taking longer than expected; it keeps running, press the button again in a moment'); }
+function tourStats(ex, version) {                // medians of the program's and DuckDB's time over the compared runs of one data version (default: the latest)
+  const all = ex.executions.filter(r => r.dataset === TOUR_DS); if (version == null && all.length) version = all[all.length - 1].version;
+  const rs = all.filter(r => r.version === version && r.t_program != null && r.t_reference != null && (r.path === 'quick' || r.path === 'optimized'));
+  return rs.length ? {n: rs.length, prog: median(rs.map(r => r.t_program)), ref: median(rs.map(r => r.t_reference)), equal: rs.every(r => r.equal !== false), tier: rs[rs.length - 1].path} : null;
+}
+function tourGen(ex, tier) { const g = ex.summary.tiers[tier]; return g ? {...tierCost(g), recorded: g.recorded, origin: g.origin} : null; }
+const TOUR = [
+  {title: 'The first run', body: () => { const q = tourQuery(), r = S.tour.r.first;
+      return [h('p', {text: 'TPC-H Q3: the ten unshipped orders with the highest revenue, for one market segment and one date. A dashboard runs it again and again with other segments and dates, so a cached result does not help.'}),
+        h('details', {}, h('summary', {text: 'SQL'}), h('pre', {class: 'box', text: q ? q.sql.trim() : ''})),
+        r && h('div', {class: 'info plain'}, mark('open', 'answered by DuckDB, the reference engine'), h('span', {}, `${fT(r.t_reference)} for ${fN(r.rows)} rows on ${TOUR_DS} `, pv('now')),
+          h('span', {class: 'fine', text: 'There is no program for this template yet. Nothing was compiled: whether one is worth its cost is decided next.'}))]; },
+    act: ['Register the query and run it', async () => { const q = tourQuery(), when = new Date().toLocaleTimeString('en-GB');
+      await api('/api/admission', {mode: 'ski'});
+      if ((await api('/api/data')).datasets[TOUR_DS].current !== 0) { await api('/api/data/reset', {dataset: TOUR_DS}); await tourWait(async () => (await api('/api/data')).datasets[TOUR_DS].current === 0, 120000); }
+      const tpl = await api('/api/templates', {sql: `-- followed query, registered ${when}\n${q.sql.trim()}\n`, params: q.params, dataset: TOUR_DS, name: `Q3, followed since ${when}`});
+      S.tour = {tid: tpl.id, step: 0, r: {first: await api('/api/query', {template_id: tpl.id, dataset: TOUR_DS})}, log: null, pos: 0, busy: ''}; }],
+    ready: () => !!S.tour.r.first},
+  {title: 'Has it earned a program?', body: () => { const tp = tourT(), a = tp && tp.admission, pol = S.state.config.admission;
+      if (!a || !a.stage) return [h('p', {text: 'This template already has its program.'})];
+      const est = pol.estimate[a.stage], pct = a.need_usd ? Math.min(1, a.spent_usd / a.need_usd) : 0;
+      return [h('p', {text: `Generating a program costs dollars before it saves any. The runtime adds up what DuckDB's answers to this template cost at $${+pol.usd_per_hour} per machine-hour, and requests a program when the time a program would have saved so far is worth its generation.`}),
+        h('div', {class: 'admit'}, h('div', {class: 'row'}, h('b', {text: a.admitted ? 'Admission: requested' : 'Admission: not yet worth a program'}), pv('now')),
+          h('span', {text: `DuckDB has spent ${fU(a.spent_usd)} on ${fN(a.executions)} run${a.executions === 1 ? '' : 's'}. A program is requested at ${fU(a.need_usd)} of engine time: $${est.usd} ÷ (1 − 1/${est.speedup}), the median cost and speed-up of earlier generations.` + (a.executions_to_go ? ` At ${fT(a.median_run_s)} per run that is about ${big(a.executions_to_go)} runs away.` : '')}),
+          h('div', {class: 'meter'}, h('i', {style: `width:${(pct * 100).toFixed(3)}%`}))),
+        h('p', {class: 'fine', text: 'No template earns its program within a visit. The next step requests it against the rule.'})]; },
+    act: ['Run it 10 more times', async () => { await api('/api/query', {template_id: S.tour.tid, dataset: TOUR_DS, count: 10}); S.tour.r.more = true; }],
+    ready: () => !!S.tour.r.more},
+  {title: 'An agent writes the program', body: () => { const tp = tourT(), q = tourQuery(), st = S.state, j = tp && tp.job, rp = j && j.replay, L = S.tour.log, live = st.backend !== 'fake';
+      const what = live ? `A live agent session writes the program now (limits: $${st.config.budget_usd} and ${fT(st.config.timeout_s)}).`
+        : q.session ? `This is a replay. The session was recorded on ${fD(q.session.recorded)}: ${fT(q.session.stages.quick.seconds)} of agent work for ${fU(q.session.stages.quick.cost_usd)}. No agent is running now.`
+        : 'This is a replay. The program an agent wrote earlier is installed after a summary of the usual steps; the log of that session was not kept, and no agent is running now.';
+      const from = L ? Math.max(0, S.tour.pos - 6) : 0;
+      return [h('p', {}, what, ' ', live ? pv('now') : q.session ? pv('rec', q.session.recorded, `recorded ${fD(q.session.recorded)}`) : pv('rec', 0, 'recorded program, scripted log')),
+        h('p', {class: 'fine', text: 'The agent gets the template, the catalog of recorded facts, a reader for the store, a development store and reference answers. It sees no other agent\'s code.'}),
+        tp && tp.status.startsWith('compiling') && h('div', {class: 'info'}, mark('prog', `${TSTAT[tp.status][1]}${rp ? `, replayed at ${rp.speed || '?'}×` : ''}`), h('span', {text: 'DuckDB keeps answering every run of this template meanwhile.'})),
+        L && h('div', {class: 'col', id: 'u-log'}, h('pre', {class: 'box', text: L.slice(from, S.tour.pos).map(x => x.text).join('\n')}),
+          h('div', {class: 'btns'}, h('button', {class: 'b', text: '← Earlier', disabled: S.tour.pos <= 6, onclick: () => { S.tour.pos = Math.max(6, S.tour.pos - 6); renderTour(true); }}),
+            h('button', {class: 'b', id: 'u-log-next', text: 'Later →', disabled: S.tour.pos >= L.length, onclick: () => { S.tour.pos = Math.min(L.length, S.tour.pos + 6); renderTour(true); }}),
+            h('span', {class: 'fine', text: `lines ${from + 1}–${S.tour.pos} of ${L.length} of the session's log: the agent's text and its tool calls`})))]; },
+    act: ['Request the program, against the rule', async () => { const a = await api(`/api/templates/${S.tour.tid}/admit`, {});
+      if (!a.queued && a.replayable === false) throw new Error('Replay mode has no recorded session for this SQL.');
+      await poll(); renderTour(true);
+      await tourWait(async () => { await poll(); const s = tourT().status; return s === 'quick' || s === 'optimized' || s === 'failed'; }, 900000);
+      const jobs = S.state.jobs.filter(x => x.template_id === S.tour.tid && x.stage === 'quick'), lg = jobs.length ? await api(`/api/jobs/${jobs[0].id}/log`) : {lines: []};
+      S.tour.log = lg.lines.filter(x => !x.text.startsWith('[runtime]')); S.tour.pos = Math.min(6, S.tour.log.length); }],
+    ready: () => { const tp = tourT(); return !!tp && (tp.status === 'quick' || tp.status === 'optimized'); }},
+  {title: 'Validation and the speed gate', body: () => { const e = tourEntry(), rep = e && e.report;
+      if (!rep) return [h('p', {text: 'No validated program yet.'})];
+      const n = Object.entries(rep.counts).map(([k, c]) => `${c} ${k}`).join(', ');
+      return [h('p', {}, `Before the program may answer, the runtime ran it for the default parameters and ${S.state.config.validation_sets} generated parameter sets, among them empty and all-selecting ones, at ${S.state.config.validation_threads.join(' and ')} threads on the development store, and compared every result with DuckDB's: ${n} in ${fT(rep.seconds)}. `, pv('now')),
+        h('p', {text: 'This is differential testing. It checks these inputs on this store and proves nothing beyond them: a program that is wrong for other parameters or other data passes.'}),
+        h('div', {class: 'info plain'}, mark(e.faster === false ? 'open' : 'done', e.faster === false ? 'speed gate: not faster, DuckDB keeps answering' : 'speed gate: passed, the program may answer'),
+          h('span', {}, e.dev_speedup ? `On those runs the program was ${fX(e.dev_speedup)} as fast as DuckDB. ` : '', pv('now')),
+          h('span', {class: 'fine', text: `Afterwards one run in ${S.state.config.race_every || 20} is still compared with DuckDB: a different answer removes the program, and the side that was faster in the last ${S.state.config.race_window || 5} comparisons answers.`}))]; },
+    ready: () => true},
+  {title: 'The handover', body: () => { const ex = S.tour.r.after, z = ex && tourStats(ex);
+      if (!z) return [h('p', {text: 'The next runs go to the program. Run it to see both times and when the generation is repaid.'})];
+      const g = tourGen(ex, 'quick'), pm = S.price.m / 3600, dt = z.ref - z.prog, beT = g && dt > 0 ? g.s / dt : null, beU = g && dt > 0 ? g.usd / (dt * pm) : null;
+      const k3 = 'grid-template-columns:repeat(3,minmax(0,1fr))';
+      return [h('div', {class: 'kpis', id: 'u-kpis', style: k3}, kpi('program, per run', fT(z.prog), null, pv('now')), kpi('DuckDB, per run', fT(z.ref), null, pv('now')),
+          kpi('answers', z.equal ? 'equal' : 'DIFFERENT', null, pv('now')),
+          g && kpi('generation', fU(g.usd), null, pv('rec', null, 'recorded')), g && kpi('repaid in dollars', beU ? 'run ' + big(beU) : 'never', null, pv('proj')),
+          g && kpi('repaid in time', beT ? 'run ' + big(beT) : 'never', null, pv('proj'))),
+        h('p', {id: 'u-how', text: `Medians of ${z.n} runs, the program as a whole process and DuckDB in process: the program is ${fX(z.ref / z.prog)} as fast.`
+          + (g ? ` The generation${g.recorded ? ' was recorded on ' + fD(g.recorded) : ''}: ${fU(g.usd)} and ${fT(g.s)} of agent work. Repaid in dollars: ${fU(g.usd)} ÷ (${fT(dt)} saved per run at $${S.price.m} per machine-hour). Repaid in time: ${fT(g.s)} ÷ ${fT(dt)}.` + (g.est ? ' The cost of this generation was not recorded: its time is priced at the agent price.' : '') : '')}),
+        h('p', {class: 'fine', text: 'The latencies are measured now. The break-even runs are projections from them. They count the generation and the runs. They leave out what AgentDB pays for keeping a second copy of the data (its own store next to the database of DuckDB), the storage agent, and the runs compared in production. Data updates are the next step.'})]; },
+    act: ['Run it 5 times and compare', async () => { await api('/api/query', {template_id: S.tour.tid, dataset: TOUR_DS, race: true, count: 5}); S.tour.r.after = await api('/api/executions?template_id=' + S.tour.tid); }],
+    ready: () => !!S.tour.r.after},
+  {title: 'The data change', body: () => { const u = S.tour.r.upd;
+      if (!u) return [h('p', {text: 'The loader recorded that every line item ships 1 to 121 days after its order, and this program uses that bound to skip orders too old to have unshipped items. The batch adds one order whose items ship 200 days late.'})];
+      const V = u.data.datasets[TOUR_DS].versions.slice(-1)[0], fact = V && V.changes.find(c => c.kind === 'fact' && c.name.startsWith('spread.l_shipdate')), sec = p => V ? (V.steps.find(x => x.name.startsWith(p)) || {}).seconds || 0 : 0;
+      const ref = sec('reference: apply'), store = sec('store: the agent-written program applies'), a = tourStats(u.ex, 0), b = V && tourStats(u.ex, V.version), g = tourGen(u.ex, b ? b.tier : 'quick'), pm = S.price.m / 3600;
+      if (!V || !a || !b) return [h('p', {text: 'The batch was not applied: ' + ((u.data.job && u.data.job.error) || 'see the store panel')})];
+      const dt = b.ref - b.prog, k = store / dt, be = every => !g || dt <= 0 ? null : every == null ? g.usd / (dt * pm) : dt - store / every > 0 ? g.usd / ((dt - store / every) * pm) : null, bt = v => v ? '≈ run ' + big(v) : 'never';
+      return [h('div', {class: 'tw'}, h('table', {id: 'u-upd'}, h('thead', {}, h('tr', {}, ['', 'before the batch', 'after the batch'].map(x => h('th', {text: x})))), h('tbody', {},
+          h('tr', {}, h('td', {text: 'recorded fact: order to shipment'}), h('td', {text: fact ? factText(fact, fact.before) : '–'}), h('td', {}, h('b', {text: fact ? factText(fact, fact.after) : 'unchanged'}))),
+          h('tr', {}, h('td', {text: 'order dates the program scans'}), h('td', {text: fact ? `${+fact.before.split(',')[1] - 1} days` : '–'}), h('td', {text: fact ? `${+fact.after.split(',')[1] - 1} days` : '–'})),
+          h('tr', {}, h('td', {text: 'program, per run'}), h('td', {text: fT(a.prog)}), h('td', {text: fT(b.prog)})),
+          h('tr', {}, h('td', {text: 'DuckDB, per run'}), h('td', {text: fT(a.ref)}), h('td', {text: fT(b.ref)})),
+          h('tr', {}, h('td', {text: 'answers'}), h('td', {text: a.equal ? 'equal' : 'DIFFERENT'}), h('td', {text: b.equal ? 'equal, not recompiled' : 'DIFFERENT'}))))),
+        h('p', {class: 'fine'}, pv('now'), ' the fact, the times and the answers. The scanned range follows from the fact.'),
+        h('p', {}, `The batch reached DuckDB's copy in ${fT(ref)} and the agent's store in ${fT(store)}. AgentDB keeps both, so it pays both; DuckDB alone pays the first. The store's part costs what ${big(k)} runs of this program save. `, pv('now')),
+        h('div', {class: 'tw'}, h('table', {id: 'u-be'}, h('thead', {}, h('tr', {}, h('th', {text: 'if such a batch arrives'}), h('th', {}, 'generation repaid in dollars ', pv('proj')))),
+          h('tbody', {}, [['never again', be(null)], ['every 10,000 runs', be(10000)], ['every 1,000 runs', be(1000)], [`every ${big(Math.max(1, Math.floor(k)))} runs or more often`, null]].map(([w, v]) =>
+            h('tr', {}, h('td', {text: w}), h('td', {}, v ? bt(v) : h('b', {text: 'never'}))))))),
+        h('p', {class: 'fine', text: 'The program was not recompiled. It reads the bound from the store it opens, so on the new version it scans a wider range of orders and its answer contains the late order. Had it kept the old bound, it would have skipped that order.'})]; },
+    act: ['Apply the batch: one order that ships 200 days late', async () => { let d = await api('/api/data');
+      if (d.datasets[TOUR_DS].current !== 0) { await api('/api/data/reset', {dataset: TOUR_DS}); await tourWait(async () => (await api('/api/data')).datasets[TOUR_DS].current === 0, 120000); }
+      await api('/api/query', {template_id: S.tour.tid, dataset: TOUR_DS, race: true, count: 5});
+      await api('/api/data/apply', {dataset: TOUR_DS, batch: 'late_shipment'});
+      d = await tourWait(async () => { const x = await api('/api/data'); return !x.busy && ['done', 'error'].includes(x.job.phase) ? x : null; }, 900000, 700);
+      await api('/api/query', {template_id: S.tour.tid, dataset: TOUR_DS, race: true, count: 5});
+      S.data = d; S.tour.r.upd = {data: d, ex: await api('/api/executions?template_id=' + S.tour.tid)}; }],
+    ready: () => !!S.tour.r.upd},
+  {title: 'A recorded fact is missing', body: () => { const m = S.tour.r.miss, c = S.tour.r.crash, w = n => (S.state.datasets[n] || {}).withdrawn;
+      const show = (r, who) => r && h('div', {class: 'info' + (r.path === 'program_error' ? ' bad' : r.path === 'guard_fallback' ? '' : ' plain')}, mark(...PATH[r.path]),
+        h('span', {}, r.path === 'guard_fallback' ? `${who} refused after ${fT(r.t_program)}: ` : r.path === 'program_error' ? `${who} failed after ${fT(r.t_program)} (${r.note}). ` : `${who} does not rely on this fact and answered in ${fT(r.t_program)}. `,
+          r.path === 'guard_fallback' && h('code', {text: r.note}), r.path === 'guard_fallback' || r.path === 'program_error' ? ` DuckDB answered in ${fT(r.t_reference)}: ${fN(r.rows)} rows. ` : (r.equal ? ' Equal to DuckDB. ' : ''), pv('now')));
+      return [h('p', {text: 'A program may rely only on facts it reads from the store it opens. Here a fact is withdrawn from the catalog while the data stay the same, so DuckDB\'s answer is still the right one.'}),
+        w(TOUR_DS + '_nokey') && h('p', {class: 'fine', text: `Store 1: ${w(TOUR_DS + '_nokey').what}. Store 2: ${w(TOUR_DS + '_nominmax').what}.`}),
+        show(m, 'The program'), show(c, 'Q9\'s program'),
+        h('div', {class: 'btns'}, h('button', {class: 'b', id: 'u-crash', text: 'Also: Q9 without minimum and maximum', onclick: guard(async () => { const q9 = S.state.templates.find(x => x.builtin === 'q09');
+          S.tour.r.crash = await api('/api/query', {template_id: q9.id, dataset: TOUR_DS + '_nominmax', race: true}); renderTour(true); })})),
+        h('p', {text: 'The fallback fires on a refusal, a crash or a timeout. It does not fire on a wrong answer: a program that answered wrongly without refusing would be found only on a run that is also compared with DuckDB.'})]; },
+    act: ['Run the followed query without the key fact', async () => { S.tour.r.miss = await api('/api/query', {template_id: S.tour.tid, dataset: TOUR_DS + '_nokey', race: true}); }],
+    ready: () => true},
+  {title: 'Afterwards', body: () => [h('p', {text: 'That was one template. The other panels let you race any template against DuckDB, watch an agent\'s log, pull the plug under the transaction engine, and move the break-even line over the templates of a real query log.'}),
+      h('div', {class: 'btns'}, h('button', {class: 'b', text: 'Put the data back to version 0', onclick: guard(async () => { await api('/api/data/reset', {dataset: TOUR_DS}); })}),
+        h('button', {class: 'b', text: 'Follow the query again', onclick: () => { S.tour = {tid: null, step: 0, r: {}, log: null, pos: 0, busy: ''}; renderTour(true); }}))],
+    ready: () => false},
+];
+function renderTour(force) {
+  if (!S.state) return;
+  const T = S.tour, tp = tourT(), key = JSON.stringify([T.step, T.busy, T.pos, T.tid, Object.keys(T.r), tp && [tp.status, tp.admission, tp.job && tp.job.status], S.price.m]);
+  if (!force && key === renderTour.key) return; renderTour.key = key;
+  if (!tourQuery() || !S.state.datasets[TOUR_DS] || !S.state.datasets[TOUR_DS].available) return put($('#u-card'), h('p', {class: 'fine', text: 'The tour needs the TPC-H SF1 store and its Q3 template.'}));
+  const reach = i => i === 0 || TOUR.slice(0, i).every(s => s.ready());
+  put($('#u-steps'), TOUR.map((s, i) => h('li', {}, h('button', {'aria-current': i === T.step ? 'step' : 'false', disabled: !reach(i), 'data-step': i, onclick: () => { T.step = i; renderTour(true); }},
+    h('span', {class: 'n', text: String(i + 1)}), h('span', {text: s.title})))));
+  const s = TOUR[T.step], started = T.tid || T.step === 0;
+  put($('#u-card'), h('span', {class: 'eyebrow', text: `Step ${T.step + 1} of ${TOUR.length}`}), h('h3', {text: s.title}), started ? s.body() : h('p', {text: 'Start with the first step.'}),
+    h('div', {class: 'btns'}, s.act && h('button', {class: 'b primary', id: 'u-act', disabled: !!T.busy, text: T.busy || s.act[0], onclick: guard(async () => { T.busy = s.act[0] + ' …'; renderTour(true);
+        try { await s.act[1](); await poll(); } finally { S.tour.busy = ''; renderTour(true); } })}),
+      T.step > 0 && h('button', {class: 'b', text: '← Back', onclick: () => { T.step--; renderTour(true); }}),
+      T.step < TOUR.length - 1 && h('button', {class: 'b', id: 'u-next', text: 'Next →', disabled: !s.ready(), onclick: () => { T.step++; renderTour(true); }})));
+}
+
+// ---------- 2. race ----------
+const tpl = () => S.state.templates.find(t => t.id === S.tid);
+function statusBox(t) {                          // what a visitor sees while a template has no program, is compiling, or failed
+  const j = t.job, st = S.state, replay = st.backend === 'fake', e = st.cache.find(m => m.template_id === t.id && m.tier === (t.tiers.includes('optimized') ? 'optimized' : 'quick'));
+  const keeps = 'DuckDB, the reference engine, keeps answering every run of this template.';
+  if (t.status === 'failed' && j) return h('div', {class: 'info bad', id: 'r-fail'}, h('b', {}, FAIL[j.failure] || FAIL.error, ` (${j.stage} stage)`), h('pre', {text: j.error || ''}),
+    h('span', {text: 'No program entered the cache. ' + keeps}),
+    h('div', {class: 'btns'}, j.simulated && pv('proj', 0, 'simulated outcome, replay mode'), h('button', {class: 'b', text: 'Try again', onclick: guard(async () => { await api(`/api/templates/${t.id}/retry`, {}); await poll(); })}),
+      h('button', {class: 'b', text: 'Open the job', onclick: () => { S.jobId = j.id; S.logNext = 0; show('agents'); selectJob(j.id); }})));
+  if (t.status.startsWith('compiling') && j) { const r = j.replay;
+    return h('div', {class: 'info', id: 'r-compiling'}, mark('prog', `${TSTAT[t.status][1]}: running for ${fT(st.now - (j.started || st.now))}`),
+      h('span', {text: r ? `Recorded session of ${fD(r.recorded)}${r.recorded_seconds ? ` (${fT(r.recorded_seconds)} of agent work)` : ''}, replayed at ${r.speed || '?'}×. No agent is running.`
+        : replay ? 'A recorded session is about to be replayed.' : `Live agent session: limits $${j.limits.budget_usd} and ${fT(j.limits.timeout_s)} for this stage. This takes minutes.`}),
+      h('span', {text: (t.tiers.length ? 'The quick program answers meanwhile. ' : keeps + ' ') + 'A program takes over only after it passed validation.'})); }
+  const ski = (st.config.admission || {}).mode === 'ski';
+  if (t.status === 'reference-only') return [h('div', {class: 'info plain', id: 'r-refonly'}, mark('open', 'reference only: DuckDB answers'),
+    h('span', {text: t.replayable === false ? 'Replay mode has no recorded session for this SQL, so nothing will be compiled here. With live agents (--agent claude) a compilation would be queued.'
+      : ski ? 'No program yet. DuckDB answers every run; a program is requested when the admission rule below says the template has earned one.'
+      : 'No program yet. The first run queues a compilation; DuckDB answers meanwhile and afterwards whenever the program refuses.'})), admitBox(t)];
+  const rep = e && e.report, n = rep ? Object.entries(rep.counts).map(([k, c]) => `${c} ${k}`).join(', ') : '';
+  return [h('div', {class: 'meta'}, mark(...TSTAT[t.status]), rep && h('span', {text: `validation: ${n} on ${rep.dataset}`}),
+    e && (e.origin === 'claude' || e.origin === 'mini' ? pv('now', 0, 'compiled in this session') : pv('rec', e.recorded, `program recorded ${fD(e.recorded)}`))), standingBox(t), admitBox(t)];
+}
+// the admission rule's view of a template: what its runs have cost, what a generation is expected to cost, and a way past the rule
+function admitBox(t) {
+  const a = t.admission, pol = S.state.config.admission;
+  if (!a || !pol || !a.stage || pol.mode !== 'ski' || a.why === 'forced' || a.why === 'rule' || t.replayable === false) return null;
+  const first = a.stage === 'quick', est = pol.estimate[a.stage], pct = a.need_usd ? Math.min(1, a.spent_usd / a.need_usd) : 1;
+  const who = first ? 'DuckDB' : 'The first program', what = first ? 'a first program' : 'the optimizing stage';
+  return h('div', {class: 'admit', id: 'r-admit'},
+    h('div', {class: 'row'}, h('b', {text: first ? 'Admission: not yet worth a program' : 'Admission: not yet worth the optimizing stage'}), pv('now')),
+    h('span', {text: `${who} has spent ${fU(a.spent_usd)} on ${fN(a.executions)} run${a.executions === 1 ? '' : 's'} of this template. The runtime requests ${what} at ${fU(a.need_usd)} of engine time ($${est.usd} ÷ (1 − 1/${est.speedup}))`
+      + (a.executions_to_go ? `: about ${big(a.executions_to_go)} more runs at their median of ${fT(a.median_run_s)}.` : '. Run it to start counting.')}),
+    h('div', {class: 'meter', role: 'progressbar', 'aria-valuemin': '0', 'aria-valuemax': '100', 'aria-valuenow': (pct * 100).toFixed(1), 'aria-label': 'engine cost spent, as a share of the threshold'}, h('i', {style: `width:${(pct * 100).toFixed(3)}%`})),
+    h('div', {class: 'btns'}, h('button', {class: 'b', id: 'r-admit-now', text: first ? 'Compile now, against the rule' : 'Optimize now, against the rule', onclick: guard(async () => {
+      const r = await api(`/api/templates/${t.id}/admit`, {}); if (!r.queued && r.replayable === false) fail('Replay mode has no recorded session for this SQL.'); S.sbKey = ''; await poll(); })}),
+      h('details', {class: 'fine', id: 'r-admit-why'}, h('summary', {text: 'Where the threshold comes from'}),
+        h('span', {text: `${what[0].toUpperCase() + what.slice(1)} is expected to cost $${est.usd} and to run ${est.speedup}× faster than ${first ? 'DuckDB' : 'the first program'} (${pol.estimate.source}). `
+          + `It is requested when the time it would have saved on the runs so far is worth that much, with machine time at $${+pol.usd_per_hour}/h${pol.theta !== 1 ? ' and the threshold scaled by ' + pol.theta : ''}: `
+          + `$${est.usd} ÷ (1 − 1/${est.speedup}) = ${fU(a.need_usd)} of engine time. Whatever the template does next, the total is at most ${(2 - 1 / est.speedup).toFixed(1)} times the best choice made with hindsight.`}))));
+}
+// who answers on a data set where the program and DuckDB have been compared often enough
+function standingBox(t) {
+  const xs = Object.entries(t.standings || {}).filter(([, s]) => s.basis === 'sampled');
+  if (!xs.length) return null;
+  return h('div', {class: 'meta', id: 'r-standing'}, xs.map(([ds, s]) => h('span', {}, h('b', {text: ds + ': '}),
+    `${s.by === 'program' ? 'the program answers' : 'DuckDB answers'} (median of the last ${s.compared} compared runs: program ${fT(s.program_s)}, DuckDB ${fT(s.reference_s)})`)));
+}
+function policySeg() {                           // admission policy of the runtime: the rule, or compile at first sight
+  const pol = S.state.config.admission; if (!pol) return put($('#r-policy'));
+  const set = mode => guard(async () => { await api('/api/admission', {mode}); S.sbKey = ''; await poll(); });
+  put($('#r-policy'), h('span', {class: 'fine', text: 'New templates are compiled'}),
+    h('div', {class: 'seg', role: 'group', 'aria-label': 'Admission policy'},
+      h('button', {'aria-pressed': String(pol.mode === 'ski'), id: 'r-pol-ski', text: 'when they have earned it', onclick: set('ski')}),
+      h('button', {'aria-pressed': String(pol.mode === 'always'), id: 'r-pol-always', text: 'at first sight', onclick: set('always')})),
+    h('span', {class: 'fine', text: pol.mode === 'ski' ? `(ski-rental rule, machine time at $${+pol.usd_per_hour}/h)` : '(every template costs a generation)'}));
+}
+function syncRace() {
+  const st = S.state, ts = st.templates.filter(t => t.family === S.family);
+  const key = S.family + ts.map(t => t.id + t.status + (t.job ? t.job.id + t.job.status : '') + t.tiers.join('')).join() + Object.values(st.datasets).map(d => d.available).join();
+  const sb = t => t ? JSON.stringify([t.status, t.admission, t.standings, (st.config.admission || {}).mode, (st.config.admission || {}).theta]) : '';
+  if (key === S.tkey && S.shown === S.tid) {       // nothing structural changed: the elapsed time of a running compilation ticks, the admission meter moves
+    const cur = tpl(), k = sb(cur);
+    if (cur && (cur.status.startsWith('compiling') || k !== S.sbKey)) { S.sbKey = k; put($('#r-status'), statusBox(cur)); policySeg(); }
+    return; }
+  const changed = key !== S.tkey; S.tkey = key;
+  put($('#r-fam'), familySeg());
+  if (!ts.some(t => t.id === S.tid)) S.tid = ts[0] && ts[0].id;
+  put($('#r-t'), ts.map(t => h('option', {value: t.id, text: `${t.name} · ${TSTAT[t.status][1]}`})));
+  $('#r-t').value = S.tid;
+  const t = tpl();
+  if (!t) { put($('#r-params')); put($('#r-status'), h('p', {class: 'fine', text: 'This family has no templates.'})); return; }
+  if (S.shown !== S.tid) {
+    S.shown = S.tid; S.last = null;
+    put($('#r-params'), t.params.map((p, i) => h('label', {}, h('span', {}, h('code', {text: p.name}), ` ${p.type}`), h('input', {id: 'r-p' + i, class: 'mono', value: p.default, spellcheck: 'false'}), h('small', {text: p.doc}))));
+    $('#r-sql').textContent = t.sql; renderResult();
+  }
+  const names = st.families[t.family].datasets, sel = $('#r-ds').value;
+  put($('#r-ds'), names.map(n => h('option', {value: n, disabled: !st.datasets[n].available, text: n + (st.datasets[n].withdrawn ? ' (a recorded fact withdrawn)' : '') + (st.datasets[n].available ? '' : ' (unavailable)')})));
+  $('#r-ds').value = names.includes(sel) && st.datasets[sel].available ? sel : names.find(n => st.datasets[n].available) || '';
+  S.sbKey = sb(t); put($('#r-status'), statusBox(t)); policySeg();
+  if (changed || !S.exec || S.exec.tid !== S.tid) loadExec();
+}
+async function loadExec() {
+  const tid = S.tid; if (!tid) return;
+  const r = await api('/api/executions?template_id=' + tid);
+  if (tid === S.tid) { S.exec = {tid, ...r}; drawRace(); }
+}
+async function runQuery(count) {
+  const t = tpl(); if (!t || S.busy) return;
+  const base = {template_id: t.id, dataset: $('#r-ds').value, threads: +$('#r-th').value || 32, race: $('#r-race').checked}, b = $('#r-100'), label = b.textContent;
+  S.busy = true; $('#r-run').disabled = b.disabled = true;
+  try {
+    if (!count) { S.last = await api('/api/query', {...base, params: t.params.map((p, i) => $('#r-p' + i).value)}); renderResult(); }
+    else for (let done = 0; done < count && t.id === S.tid; done += 10) { b.textContent = `${done} of ${count} …`; await api('/api/query', {...base, race: true, random: true, count: 10}); await loadExec(); }
+    await loadExec(); await poll();
+  } finally { S.busy = false; $('#r-run').disabled = b.disabled = false; b.textContent = label; }
+}
+function renderResult() {
+  const r = S.last, el = $('#r-result');
+  if (!r) return el.replaceChildren();
+  const speed = r.equal && r.t_program && r.t_reference ? r.t_reference / r.t_program : null, prog = r.tier != null;
+  put(el,
+    h('div', {class: 'answer'}, h('div', {class: 'wide'}, h('h4', {}, 'ANSWERED BY ', pv('now')), mark(...PATH[r.path])),
+      h('div', {}, h('h4', {text: 'PROGRAM'}), h('span', {class: 'big', text: fT(r.t_program)})),
+      h('div', {}, h('h4', {text: 'DUCKDB'}), h('span', {class: 'big', text: fT(r.t_reference)})),
+      h('div', {}, h('h4', {text: 'ANSWERS'}), r.equal == null ? mark('open', 'not compared') : r.equal ? mark('done', 'equal' + (speed ? `, program ${fX(speed)}` : '')) : mark('no', 'DIFFERENT')),
+      prog && h('div', {class: 'wide', id: 'r-paths'}, h('h4', {text: 'PATH PER RECORDED FACT'}), badges(r.paths) || h('span', {class: 'fine', text: 'This program does not report which path it took (it prints no PATH lines).'}))),
+    r.note && h('p', {class: 'fine', text: r.note}), fallbackNote(r),
+    h('div', {class: 'tw rows'}, h('table', {}, h('thead', {}, h('tr', {}, r.columns.map(c => h('th', {text: c})))), h('tbody', {}, r.result.map(row => h('tr', {}, row.map(v => h('td', {text: v}))))))),
+    h('p', {class: 'fine', text: `${fN(r.rows)} row(s)${r.rows > r.result.length ? `, first ${r.result.length} shown` : ''} · parameters ${r.params.join(' | ') || 'none'} · ${r.dataset}, version ${r.version} of the data · ${r.threads} threads · run ${r.run} of this template. Program time is the whole process, DuckDB runs in process.`}));
+}
+// why DuckDB answered although a program exists, and what the fallback does not catch
+function fallbackNote(r) {
+  const w = (S.state.datasets[r.dataset] || {}).withdrawn, fb = r.path === 'guard_fallback' || r.path === 'program_error';
+  if (!w && !fb) return null;
+  return h('div', {class: 'info plain', id: 'r-fallback'},
+    w && h('span', {}, h('b', {text: 'A recorded fact was withdrawn from this store. '}), `${w.what}. The data are unchanged, so DuckDB's answer is still the right one. Expected: ${w.expect}.`),
+    fb && h('span', {text: r.path === 'guard_fallback' ? 'The program checked the fact it relies on, did not find it, and refused (exit 3). The runtime answered with DuckDB.'
+      : 'The program ended with an error. The runtime answered with DuckDB and counted a program error.'}),
+    h('span', {class: 'fine', text: 'The fallback fires on a refusal, a crash or a timeout. A program that returned a wrong answer without refusing would not trigger it: only a run that is also compared with DuckDB shows such an answer (every run with the box above ticked, and one run in ' + (S.state.config.race_every || 20) + ' otherwise).'}));
+}
+// what generating a tier cost: seconds as recorded (or measured in this session); dollars from the session's own cost when it was kept, otherwise priced at the agent rate
+function tierCost(tier) { const s = tier.generation_seconds || 0; return tier.cost_usd != null ? {s, usd: tier.cost_usd, est: false} : {s, usd: s / 3600 * S.price.a, est: true}; }
+function raceSeries(runs, sum, usd) {            // cumulative cost of all runs for "DuckDB only" and "AgentDB", in seconds or dollars
+  const n = runs.length, acc = {}, all = [0, 0], k = r => r.dataset + '/' + r.threads, u = s => usd ? s / 3600 * S.price.m : s;
+  for (const r of runs) if (r.t_reference != null) { const a = acc[k(r)] || (acc[k(r)] = [0, 0]); a[0] += r.t_reference; a[1]++; all[0] += r.t_reference; all[1]++; }
+  // DuckDB-only time of a run: measured when DuckDB ran, otherwise the mean of its measured runs on the same dataset
+  const ref = r => r.t_reference != null ? r.t_reference : acc[k(r)] ? acc[k(r)][0] / acc[k(r)][1] : all[1] ? all[0] / all[1] : 0;
+  const D = [0], A = [0], seen = {}, ver = {}, upd = {n: 0, ref: 0, store: 0}; let jump = 0, gen = 0, est = false;
+  const batch = r => { const V = S.data && S.data.datasets[r.dataset] && S.data.datasets[r.dataset].versions.find(x => x.version === r.version), sec = p => V ? (V.steps.find(x => x.name.startsWith(p)) || {}).seconds || 0 : 0;
+    return V ? {ref: sec('reference: apply'), store: sec('store: the agent-written program applies')} : null; };
+  runs.forEach((r, i) => { let g = 0, bd = 0, ba = 0;
+    if (ver[r.dataset] != null && r.version > ver[r.dataset]) { const b = batch(r);     // the data changed since this template's previous run on this data set
+      if (b) { bd = u(b.ref); ba = u(b.ref + b.store); upd.n++; upd.ref += b.ref; upd.store += b.store; } }
+    ver[r.dataset] = r.version;
+    if (sum.tiers[r.path] && !seen[r.path]) {      // a program answers for the first time: charge its generation (and the quick stage it grew from)
+      for (const tier of r.path === 'optimized' ? ['quick', 'optimized'] : ['quick']) if (sum.tiers[tier] && !seen[tier]) { seen[tier] = 1; const c = tierCost(sum.tiers[tier]); g += usd ? c.usd : c.s; est = est || c.est; }
+      jump = i + 1; gen += g; }
+    D.push(D[i] + bd + u(ref(r))); A.push(A[i] + ba + g + u(r.t_answer)); });
+  const best = sum.tiers.optimized ? 'optimized' : sum.tiers.quick ? 'quick' : null, mine = runs.filter(r => r.path === best);
+  // the projection uses medians: a few slow runs (e.g. DuckDB while a compile job validates on the same machine) would
+  // otherwise move the projected break-even by a factor of two
+  const mRef = n ? u(median(runs.map(ref))) : 0, mProg = mine.length ? u(median(mine.map(r => r.t_answer))) : null;
+  let be = null, xmax = n;
+  if (mProg != null) {
+    if (A[n] <= D[n]) { let i = jump; while (i < n && A[i] > D[i]) i++; be = {run: i, reached: true}; }
+    else if (mRef > mProg) { be = {run: Math.ceil(n + (A[n] - D[n]) / (mRef - mProg)), reached: false}; xmax = Math.ceil(be.run * 1.25); }
+  }
+  return {n, D, A, mRef, mProg, be, xmax, gen, est, best, upd, Dx: x => x <= n ? D[x] : D[n] + (x - n) * mRef, Ax: x => x <= n ? A[x] : A[n] + (x - n) * (mProg == null ? mRef : mProg)};
+}
+function unitSeg(el, redraw) {
+  put(el, [['time', 'Time'], ['usd', 'Dollars']].map(([k, l]) => h('button', {'aria-pressed': String(S.unit === k), 'data-unit': k, text: l, onclick: () => { S.unit = k; syncPrices(); redraw(); }})));
+}
+function syncPrices() {                          // the two panels share the unit and the prices
+  for (const id of ['r-pm', 'b-pm']) if (document.activeElement !== $('#' + id)) $('#' + id).value = S.price.m;
+  for (const id of ['r-pa', 'b-pa']) if (document.activeElement !== $('#' + id)) $('#' + id).value = S.price.a;
+  unitSeg($('#r-unit'), drawRace); unitSeg($('#b-unit'), drawBoundary);
+}
+function drawRace() {
+  const box = $('#r-chart'), ex = S.exec, runs = ex ? ex.executions : [], n = runs.length, note = $('#r-note'), usd = S.unit === 'usd', F = usd ? fU : fT;
+  box.replaceChildren(); $('#r-kpis').replaceChildren(); untip();
+  $('#r-ct').textContent = usd ? 'Cumulative cost over the runs of this template, in dollars' : 'Cumulative time over the runs of this template';
+  put($('#r-legend'), h('li', {}, h('span', {class: 'key', style: '--c:var(--s2)'}), 'DuckDB only'), h('li', {}, h('span', {class: 'key', style: '--c:var(--s1)'}), 'AgentDB'),
+    h('li', {}, pv('now', 0, 'solid: measured now')), h('li', {}, pv('proj', 0, 'dashed: projected from the median run times')));
+  if (!n) { note.textContent = 'No runs of this template yet. Press Run, or fill the chart with 100 random runs.'; return; }
+  const sum = ex.summary, Z = raceSeries(runs, sum, usd), ZT = usd ? raceSeries(runs, sum, false) : Z, ZU = usd ? Z : raceSeries(runs, sum, true);
+  const {D, A, be, xmax, best, Dx, Ax} = Z;
+  const W = Math.max(280, box.clientWidth), slim = W < 480, H = slim ? 240 : 280, L = 58, R = slim ? 14 : 92, T = 26, B = 40, ymax = Math.max(Dx(xmax), Ax(xmax)) || 1;
+  const X = x => L + x / xmax * (W - L - R), Y = y => H - B - y / ymax * (H - T - B), pts = (a) => a.map((y, i) => `${X(i).toFixed(1)},${Y(y).toFixed(1)}`).join(' ');
+  const svg = sv('svg', {viewBox: `0 0 ${W} ${H}`, height: H, role: 'img', 'aria-label': `Cumulative ${usd ? 'cost' : 'time'} after ${n} runs: DuckDB only ${F(D[n])}, AgentDB ${F(A[n])}`});
+  const [ud, un] = usd ? [1, ''] : unit(ymax);
+  for (const v of ticks(ymax / ud)) svg.append(sv('line', {class: 'grid', x1: L, x2: W - R, y1: Y(v * ud), y2: Y(v * ud)}), sv('text', {x: L - 8, y: Y(v * ud) + 4, 'text-anchor': 'end', text: !v ? '0' : usd ? fU(v) : `${+v.toPrecision(4)} ${un}`}));
+  for (const v of ticks(xmax, slim ? 3 : 5)) if (v % 1 === 0) svg.append(sv('text', {x: X(v), y: H - B + 16, 'text-anchor': 'middle', text: fC(v)}));
+  svg.append(sv('line', {class: 'axis', x1: L, x2: W - R, y1: H - B, y2: H - B}), sv('text', {x: (L + W - R) / 2, y: H - 6, 'text-anchor': 'middle', text: 'runs of this template'}));
+  if (xmax > n) { const xn = X(n), room = xn - L > 96;
+    svg.append(sv('line', {class: 'axis', x1: xn, x2: xn, y1: T - 8, y2: H - B}), sv('text', {x: xn + 6, y: T - 12, text: `projected beyond run ${fN(n)} →`}),
+      room && sv('text', {x: xn - 6, y: T - 12, 'text-anchor': 'end', text: '← measured now'})); }
+  for (const [arr, f, c] of [[D, Dx, 'var(--s2)'], [A, Ax, 'var(--s1)']]) {
+    svg.append(sv('polyline', {class: 'ln', stroke: c, points: pts(arr)}));
+    if (xmax > n) svg.append(sv('line', {class: 'ln', stroke: c, 'stroke-dasharray': '2 6', x1: X(n), y1: Y(arr[n]), x2: X(xmax), y2: Y(f(xmax))}));
+    svg.append(sv('circle', {cx: X(xmax), cy: Y(f(xmax)), r: 4, fill: c, stroke: 'var(--surface)', 'stroke-width': 2}));
+  }
+  let yd = Y(Dx(xmax)) + 4, ya = Y(Ax(xmax)) + 4;  // direct labels right of the line ends, pushed apart when the ends are close
+  if (Math.abs(yd - ya) < 15) { const m = (yd + ya) / 2, up = yd <= ya ? -8 : 8; yd = m + up; ya = m - up; }
+  if (!slim) svg.append(sv('text', {class: 'lb', x: W - R + 9, y: yd, text: 'DuckDB only'}), sv('text', {class: 'lb', x: W - R + 9, y: ya, text: 'AgentDB'}));
+  if (be) { const bx = X(be.run), by = Y(Dx(be.run)), bl = `break-even ${be.reached ? 'at' : '≈'} ${slim ? '' : 'run '}${fN(be.run)}`, left = bx - 9 - bl.length * 7.3 > L;
+    svg.append(sv('line', {class: 'base', x1: bx, x2: bx, y1: by, y2: H - B}), sv('circle', {cx: bx, cy: by, r: 5, fill: 'var(--ink)', stroke: 'var(--surface)', 'stroke-width': 2}),
+      sv('text', {class: 'vl b6', x: bx + (left ? -9 : 9), y: by + (left ? -8 : 18), 'text-anchor': left ? 'end' : 'start', text: bl})); }
+  const cross = sv('line', {class: 'axis', y1: T, y2: H - B, visibility: 'hidden'});
+  const over = sv('rect', {class: 'hit', x: L, y: T, width: W - L - R, height: H - T - B});
+  over.addEventListener('pointermove', ev => {
+    const bb = svg.getBoundingClientRect(), x = Math.max(0, Math.min(xmax, Math.round((ev.clientX - bb.left - L) / (W - L - R) * xmax)));
+    cross.setAttribute('x1', X(x)); cross.setAttribute('x2', X(x)); cross.setAttribute('visibility', 'visible');
+    const row = (c, v, l) => h('div', {class: 'tl'}, h('span', {class: 'key', style: `--c:${c}`}), h('b', {text: F(v)}), l);
+    tip(ev, h('div', {class: 'tn', text: `after run ${fN(x)}: ${x > n ? 'projected' : 'measured now'}`}), row('var(--s2)', Dx(x), 'DuckDB only'), row('var(--s1)', Ax(x), 'AgentDB'));
+  });
+  over.addEventListener('pointerleave', () => { cross.setAttribute('visibility', 'hidden'); untip(); });
+  svg.append(cross, over); box.append(svg);
+  const tier = best && sum.tiers[best], beText = z => !z.be ? 'never' : (z.be.reached ? 'reached at run ' : '≈ run ') + fN(z.be.run);
+  const per = `DuckDB ${fT(ZT.mRef)}, program ${fT(ZT.mProg)} per run`, genT = ZT.gen || (tier && tier.generation_seconds), genU = ZU.gen || (tier && tierCost(tier).usd);
+  const estNote = ZU.est ? ` The session's own cost was not recorded, so its ${fT(genT)} are priced at the agent price of $${S.price.a} per hour.` : '';
+  note.textContent = !best ? 'No validated program in the cache: DuckDB answers every run, so both lines coincide.'
+    : Z.mProg == null ? `The ${best} program has not answered a run yet. Run the template once more.`
+    : `Median over the ${n} runs made so far: ${per}. Break-even in time (generation ${fT(genT)} against time saved): ${beText(ZT)}. Break-even in dollars (generation ${fU(genU)} against machine time saved at $${S.price.m} per hour): ${beText(ZU)}.` + estNote
+      + (!Z.be ? ' The program is not faster than DuckDB on these runs, so generation is never repaid here; try the larger dataset.' : '')
+      + (ZT.upd.n ? ` ${ZT.upd.n} batch${ZT.upd.n > 1 ? 'es were' : ' was'} applied between these runs: DuckDB's copy took ${fT(ZT.upd.ref)} (charged to both lines), the agent's store ${fT(ZT.upd.store)} (charged to AgentDB).` : '')
+      + ' Included: the generation, the measured time of every run, and the batches applied between runs. Not included: keeping the second copy of the data, the storage agent, and the runs that are compared in production.';
+  const paths = Object.entries(sum.paths).map(([p, c]) => `${fN(c)} ${p.replace('_', ' ')}`).join(', ');
+  const genTag = !tier ? null : tier.origin === 'claude' ? pv('now', 0, 'measured in this session') : pv('rec', tier.recorded);
+  put($('#r-kpis'), kpi('Runs', fN(n), paths, pv('now')), kpi('DuckDB per run', fT(ZT.mRef), 'median, in process', pv('now')),
+    kpi('Program per run', fT(ZT.mProg), best ? `${best}, whole process` : 'no validated program', ZT.mProg != null && pv('now')),
+    kpi('Generation', !tier ? '–' : usd ? fU(genU) : fT(genT), !tier ? '' : (usd ? `${fT(genT)} of agent work` : fU(genU)) + (ZU.est ? ' (dollars estimated at the agent price)' : ' (cost as recorded)')
+      + (tier.replay ? `; recorded session, replayed at ${tier.replay.speed || '?'}×` : tier.origin === 'claude' ? '; live agent session' : '; the session that wrote the program'), genTag),
+    kpi('Break-even in time', ZT.be ? 'run ' + big(ZT.be.run) : best && ZT.mProg != null ? 'never' : '–', ZT.be ? `run ${fN(ZT.be.run)}: generation ${fT(genT)} ÷ ${fT(ZT.mRef - ZT.mProg)} saved per run` : '', ZT.be ? (ZT.be.reached ? pv('now', 0, 'reached, measured now') : pv('proj')) : null),
+    kpi('Break-even in dollars', ZU.be ? 'run ' + big(ZU.be.run) : best && ZU.mProg != null ? 'never' : '–', ZU.be ? `run ${fN(ZU.be.run)}: generation ${fU(genU)} ÷ ${fU(ZU.mRef - ZU.mProg)} saved per run` : '', ZU.be ? (ZU.be.reached ? pv('now', 0, 'reached, measured now') : pv('proj')) : null));
+}
+async function registerTemplate() {
+  const sql = $('#n-sql').value, defs = $('#n-def').value.split('\n').map(x => x.trim()).filter(x => x !== '');
+  const t = await api('/api/templates', {sql, params: defs.map(d => ({default: d})), dataset: $('#r-ds').value || S.state.families[S.family].dev, replay: $('#n-replay').value || undefined, name: S.recName || undefined});
+  S.recName = null;
+  const ski = (S.state.config.admission || {}).mode === 'ski';
+  $('#n-msg').textContent = `Registered as ${t.name} (id ${t.id}). It is selected now: run it. DuckDB answers at once; ${ski ? 'a compilation is queued when the admission rule says the template has earned it, or when you ask for one' : 'the first run queues the compilation'}, if there is something to compile it with.`;
+  S.tid = t.id; S.shown = null; await poll();
+}
+function fillExample(rec) {
+  const t = tpl();
+  S.recName = rec ? rec.name : null;
+  if (rec) { $('#n-sql').value = rec.sql.trim() + '\n'; $('#n-def').value = rec.params.map(p => p.default).join('\n'); return; }
+  if (!t) return;
+  $('#n-sql').value = `-- copy of ${t.name}, registered ${new Date().toLocaleTimeString('en-GB')}\n${t.sql.trim()}\n`;
+  $('#n-def').value = t.params.map(p => p.default).join('\n');
+}
+function setupRegister() {
+  const st = S.state, replay = st.backend === 'fake';
+  $('#n-replay-l').hidden = !replay;
+  put($('#n-replay'), h('option', {value: '', text: 'replay the recorded session (succeeds)'}), Object.entries(st.config.replay_outcomes).map(([k, v]) => h('option', {value: k, text: 'simulate a failure: ' + v})));
+  put($('#n-rec'), st.recordings.filter(r => replay).map(r => h('button', {class: 'b', 'data-rec': r.name, text: `Fill in ${r.name}, a session recorded ${fD(r.recorded)}`, onclick: () => { if (S.family !== r.family) setFamily(r.family); fillExample(r); }})));
+  $('#n-msg').textContent = 'A new template is answered by DuckDB at once. ' + (replay
+    ? 'In replay mode only SQL with a recorded session can be compiled: a copy of a built-in template, or a recorded session such as the one offered above. Anything else stays on DuckDB.'
+    : ((st.config.admission || {}).mode === 'ski' ? 'The admission rule decides when it enters the compile queue' : 'Its first run puts it into the compile queue') + ' (panel Watch an agent); a live session takes minutes and costs money.');
+}
+
+// ---------- 3. agents ----------
+const jobSource = j => j.backend === 'claude' ? 'live agent' : j.backend === 'mini' ? 'live agent, open harness' : j.backend === 'import' ? 'program recorded earlier' : j.replay ? `recorded session, replayed at ${j.replay.speed || '?'}×` : 'replay mode';
+function renderAgents() {
+  const jobs = S.state.jobs;
+  if (!S.jobId || !jobs.some(j => j.id === S.jobId)) { const j = jobs.find(j => !['done', 'failed'].includes(j.status)) || jobs[0]; if (j) selectJob(j.id); }
+  const key = jobs.map(j => j.id + j.status + (j.replay ? 1 : 0)).join() + S.jobId + (jobs.some(j => j.started && !j.finished) ? S.state.now : '');
+  if (key === renderAgents.key) return;
+  renderAgents.key = key;
+  put($('#a-jobs'), jobs.map(j => h('tr', {class: 'pick' + (j.id === S.jobId ? ' sel' : ''), tabindex: 0, 'data-job': j.id, onclick: () => selectJob(j.id), onkeydown: e => { if (e.key === 'Enter') selectJob(j.id); }},
+    h('td', {text: j.template}), h('td', {text: j.stage}), h('td', {}, mark(JSTAT[j.status], j.status === 'failed' && j.failure ? `failed: ${j.failure.replace('_', ' ')}` : j.status)),
+    h('td', {class: 'num', text: j.seconds != null ? fT(j.seconds) : j.started ? fT(S.state.now - j.started) : '–'}), h('td', {text: jobSource(j)}))));
+  if (!jobs.length) $('#a-jobs').append(h('tr', {}, h('td', {colspan: 5, class: 'fine', text: 'The queue is empty. Run a template that has no program yet.'})));
+}
+function selectJob(id) {
+  S.jobId = id; S.logNext = 0; S.jkey = ''; renderAgents();
+  put($('#a-detail'), h('div', {id: 'a-head', class: 'col'}), h('h3', {id: 'a-logh', text: 'Agent log (assistant text and tool calls)'}), h('pre', {class: 'box', id: 'a-log', tabindex: 0}), h('div', {id: 'a-report', class: 'col'}));
+  pollJob();
+}
+async function pollJob() {
+  if (S.tab !== 'agents' || !S.jobId || pollJob.busy) return;
+  pollJob.busy = true;
+  try {
+    const id = S.jobId, r = await api(`/api/jobs/${id}/log?since=${S.logNext}`), pre = $('#a-log');
+    if (id !== S.jobId || !pre) return;
+    const stick = pre.scrollTop + pre.clientHeight >= pre.scrollHeight - 12;
+    for (const l of r.lines) pre.append(h('div', {class: /^\[(tool|runtime|result|replay)\]/.test(l.text) ? 'sys' : '', text: l.text}));
+    S.logNext = r.next; if (stick) pre.scrollTop = pre.scrollHeight;
+    const j = r.job, t = S.state.templates.find(t => t.id === j.template_id), key = j.status + (t ? t.history.length : 0) + (j.replay ? 1 : 0);
+    if (key === S.jkey) return;
+    S.jkey = key;
+    const rp = j.replay, live = j.backend === 'claude' || j.backend === 'mini';
+    $('#a-logh').textContent = rp ? (rp.log === 'recorded' ? `Log of the recorded session, replayed at ${rp.speed || '?'}×` : 'Scripted summary (the log of this recorded session was not kept)') : live ? 'Agent log, live (assistant text and tool calls)' : 'Runtime log';
+    put($('#a-head'), h('h3', {text: `${j.template} · ${j.stage} stage`}),
+      h('div', {class: 'meta'}, mark(JSTAT[j.status], j.status), j.seconds != null && h('span', {}, h('b', {text: 'wall clock here '}), fT(j.seconds)), h('span', {}, h('b', {text: 'source '}), jobSource(j)),
+        j.tokens && h('span', {}, h('b', {text: 'tokens '}), fN(j.tokens)), j.cost_usd != null && !rp && h('span', {}, h('b', {text: 'cost '}), '$' + j.cost_usd.toFixed(2)), live ? pv('now') : null),
+      rp && h('div', {class: 'info plain', id: 'a-replay'}, h('span', {}, h('b', {text: 'Recorded session, replayed. '}), `Recorded ${fD(rp.recorded)}` + (rp.recorded_seconds ? `: ${fT(rp.recorded_seconds)} of agent work` : '') + (rp.cost_usd != null ? `, $${rp.cost_usd.toFixed(2)}` : ', cost not recorded')
+        + `. Replayed at ${rp.speed || '?'}×. No agent is running. ` + (j.simulated ? `The replay was made to end like a failed session: ${S.state.config.replay_outcomes[j.simulated] || j.simulated}.` : 'The program installed is the recorded one; its validation below is run now.')),
+        h('span', {}, pv('rec', rp.recorded), ' ', j.simulated && pv('proj', 0, 'simulated failure'))),
+      j.error && h('div', {class: 'info bad', id: 'a-fail'}, h('b', {text: FAIL[j.failure] || FAIL.error}), h('pre', {text: j.error}), h('span', {text: 'Nothing entered the program cache. The reference engine keeps answering this template.'})),
+      t && h('ol', {class: 'flow', 'aria-label': 'Timeline of this template'}, t.history.map((x, i) => h('li', {}, mark(x.status === 'failed' ? 'no' : x.status.startsWith('compiling') && i === t.history.length - 1 ? 'prog' : i ? 'done' : 'open', HIST[x.status]),
+        i && x.ts - t.history[i - 1].ts >= 0.1 ? h('span', {class: 'fine', text: 'after ' + fT(x.ts - t.history[i - 1].ts)}) : null))));
+    const rep = j.report, withPaths = rep && rep.runs.some(x => x.paths && Object.keys(x.paths).length);
+    put($('#a-report'), !rep ? [] : [h('h3', {text: 'Validation report'}),
+      h('div', {class: 'meta'}, mark(rep.validated ? 'done' : 'no', rep.validated ? 'validated' : 'rejected'), h('span', {text: `${rep.runs.length} runs on ${rep.dataset} in ${fT(rep.seconds)}: ` + Object.entries(rep.counts).map(([k, v]) => `${v} ${k}`).join(', ')}), pv('now')),
+      h('div', {class: 'tw', style: 'max-height:260px'}, h('table', {}, h('thead', {}, h('tr', {}, ['Parameters', 'Threads', 'Verdict', 'Program', 'DuckDB', 'Rows'].concat(withPaths ? ['Paths'] : []).map((x, i) => h('th', {class: (i > 2 || i === 1) && i < 6 ? 'num' : '', text: x})))),
+        h('tbody', {}, rep.runs.map(x => h('tr', {}, h('td', {}, h('code', {text: x.params.join(' | ') || '(none)'}), x.default ? ' (default)' : ''), h('td', {class: 'num', text: x.threads ?? '–'}),
+          h('td', {title: x.why || ''}, mark(x.verdict === 'EXACT' ? 'done' : x.verdict === 'REFUSED' ? 'prog' : x.verdict === 'SKIPPED' ? 'open' : 'no', x.verdict)),
+          h('td', {class: 'num', text: fT(x.seconds)}), h('td', {class: 'num', text: fT(x.reference_seconds)}), h('td', {class: 'num', text: fN(x.rows)}), withPaths && h('td', {}, badges(x.paths))))))),
+      !rep.validated && h('p', {class: 'fine', text: (rep.runs.find(x => !['EXACT', 'REFUSED', 'SKIPPED'].includes(x.verdict)) || {}).why || ''}),
+      h('p', {class: 'fine', text: 'Validated means: equal to the reference engine on every parameter set tried here (a refusal is allowed, the reference then answers). It is evidence, not a proof.'})]);
+  } catch (e) { /* the next poll retries */ } finally { pollJob.busy = false; }
+}
+
+// ---------- 4. crash ----------
+async function pollTxn(force) {
+  if (S.tab !== 'crash' && !force) return;
+  try { S.txn = await api('/api/txn/status'); renderCrash(); } catch (e) { /* retry on the next tick */ }
+}
+const txn = (action, body) => guard(async () => { S.txn = await api('/api/txn/' + action, body ? body() : {}); renderCrash(); });
+function bars(rows, unit) {                      // small horizontal bar chart: [[label, value, colour]]
+  const W = Math.max(260, $('#c-race-out').clientWidth), LW = 110, max = Math.max(...rows.map(r => r[1])), svg = sv('svg', {viewBox: `0 0 ${W} ${rows.length * 30}`, height: rows.length * 30, role: 'img', 'aria-label': rows.map(r => `${r[0]} ${fN(r[1])} ${unit}`).join(', ')});
+  rows.forEach(([label, v, c], i) => { const w = Math.max(2, v / max * (W - LW - 150)), y = i * 30 + 7;
+    svg.append(sv('text', {class: 'lb', x: LW - 10, y: y + 12, 'text-anchor': 'end', text: label}), sv('path', {class: 'bar', fill: c, d: `M${LW},${y}h${w - 4}q4,0 4,4v8q0,4 -4,4h${-(w - 4)}z`}),
+      sv('text', {class: 'vl', x: LW + w + 7, y: y + 12, text: `${fN(v)} ${unit}`})); });
+  svg.append(sv('line', {class: 'axis', x1: LW, x2: LW, y1: 0, y2: rows.length * 30}));
+  return svg;
+}
+function renderCrash() {
+  const s = S.txn; if (!s) return;
+  const run = s.run, active = run && run.alive !== undefined, live = s.phase === 'running' || s.phase === 'finished', cutting = s.busy === 'power cut', k3 = 'grid-template-columns:repeat(3,minmax(0,1fr))';
+  $('#c-prep').disabled = !!s.prepared || !!s.busy; $('#c-start').disabled = $('#c-race').disabled = !s.prepared || !!s.busy || s.phase === 'running'; $('#c-kill').disabled = !live;
+  $('#pc-go').disabled = !!s.busy || s.phase === 'running';
+  const phase = s.phase === 'error' && !cutting ? mark('no', 'error') : s.busy && !cutting ? mark('prog', `${s.busy}: ${s.phase}`) : s.phase === 'running' ? mark('prog', 'the engine is running the stream')
+    : s.phase === 'finished' ? mark('done', 'the stream ended before a kill: press Kill now to compare the final state, or start again') : s.phase === 'done' ? mark('done', 'recovered and compared') : mark('open', s.prepared ? 'ready' : 'not prepared yet');
+  put($('#c-status'), phase, s.error && !/^power cut/.test(s.error) && h('p', {class: 'err', text: s.error}),
+    h('p', {class: 'fine', text: s.prepared ? `Prepared ${fD(s.prepared.ts)}: a stream of ${fN(s.prepared.lines)} transactions (seed ${s.prepared.seed}) and pristine copies of both databases, loaded from TPC-H SF1 (` + s.prepared.steps.map(x => `${x.name} ${fT(x.seconds)}`).join(', ') + ').'
+      : 'Prepare generates the transaction stream and loads the initial data into both engines (once, about 15 s; each run then copies 2.4 GB).'}),
+    active && h('div', {class: 'kpis', style: 'grid-template-columns:repeat(2,minmax(0,1fr))'}, kpi('Results printed', fN(run.printed), `of ${fN(run.lines)} transactions${run.fsync ? ', fsync at every commit' : ''}`), kpi('Running for', fT(run.elapsed_s), run.alive ? 'process alive' : 'process ended')),
+    s.steps.length && s.phase !== 'done' && !cutting && s.busy ? steps(s.steps) : null);
+  const r = s.result;
+  put($('#c-result'), !r ? [h('p', {class: 'fine', text: 'No kill yet. Prepare, start a run and kill it: the result appears here.'})] : [
+    h('h3', {}, r.killed ? `Killed with SIGKILL after ${fT(r.elapsed_ms / 1000)} ` : `The stream had ended after ${fT(r.elapsed_ms / 1000)} (nothing to kill) `, pv('now')),
+    h('div', {class: 'kpis', style: k3}, kpi('Last committed line L', fN(r.L), `of ${fN(r.lines)}, reported after recovery`),
+      kpi('Results printed', fN(r.printed_lines), `last acknowledged write: line ${fN(r.last_acknowledged_write)}`), kpi('Acknowledged writes lost', r.no_acknowledged_write_lost ? '0' : 'SOME', 'L must reach every printed write')),
+    h('div', {class: 'answer', style: 'grid-template-columns:minmax(0,1fr)'}, mark(r.equal ? 'done' : 'no', r.equal ? `The recovered state equals SQLite's state after stream lines 1..${fN(r.L)}` : 'The recovered state DIFFERS from SQLite'),
+      h('div', {class: 'hash'}, h('span', {text: 'agent engine'}), h('code', {text: r.agent_sha256}), h('span', {text: 'SQLite'}), h('code', {text: r.sqlite_sha256})),
+      h('p', {class: 'fine', text: 'sha256 of the canonical dump of customer, orders and lineitem (about 1 GB of text each).'})),
+    h('details', {}, h('summary', {text: 'Steps and their times'}), steps(r.steps))]);
+  // power cut
+  put($('#pc-status'), cutting ? [mark('prog', `power cut: ${s.phase}`), s.steps.length ? steps(s.steps) : null] : s.error && /^power cut/.test(s.error) ? h('p', {class: 'err', text: s.error}) : null);
+  const p = s.powercut;
+  put($('#pc-result'), !p ? [h('p', {class: 'fine', text: 'No power cut yet. Each cut draws a new state: a different commit, a different part of the unsynced pages and log sectors.'})] : [
+    h('h3', {}, `Power cut while commit ${fN(p.commit)} was being written `, pv('now'), ' ', pv('proj', 0, 'simulated cut')),
+    h('div', {class: 'kpis', id: 'pc-kpis'}, kpi('Cut point', `commit ${fN(p.commit)}`, `stream line ${fN(p.L_n)} of ${fN(p.stream_lines)}; the engine was stopped as the log sync of this commit returned`),
+      kpi('Data pages that survived', `${fN(p.data_pages.survived)} of ${fN(p.data_pages.modified)}`, `4 KB pages modified since loading, in ${p.data_pages.files} files; none of them had been synced`),
+      kpi('Log sectors that survived', `${p.log_sectors.survived} of ${p.log_sectors.of_record}`, `512-byte sectors of the log record of commit ${fN(p.commit)}; the log up to commit ${fN(p.commit - 1)} was synced`),
+      kpi('Recovered to', p.recovered_commit != null ? `commit ${fN(p.recovered_commit)}` : 'unexpected', p.recovered_to === 'N' ? `stream line ${fN(p.L)}: the record of the last commit was complete` : p.recovered_to === 'N-1' ? `stream line ${fN(p.L)}: the incomplete record of commit ${fN(p.commit)} was discarded` : `stream line ${fN(p.L)}: neither commit ${fN(p.commit - 1)} nor ${fN(p.commit)}`)),
+    h('div', {class: 'answer', style: 'grid-template-columns:minmax(0,1fr)'}, mark(p.equal ? 'done' : 'no', p.equal ? `The recovered state equals SQLite's state after stream lines 1..${fN(p.L)}` : 'The recovered state DIFFERS from SQLite'),
+      h('div', {class: 'hash'}, h('span', {text: 'agent engine'}), h('code', {text: p.agent_sha256}), h('span', {text: 'SQLite'}), h('code', {text: p.sqlite_sha256})),
+      mark(p.continues ? 'done' : 'no', p.continues ? `The engine then ran the next ${p.continue_lines} stream lines and printed the same results as SQLite` : 'Continuing after recovery gave different results'),
+      h('p', {class: 'fine', text: `What reached the disk: ${p.survive_text} (random seed ${p.seed}). Inputs: ${fN(p.inputs.customers)} customers, ${fN(p.inputs.orders)} orders, ${fN(p.inputs.lineitems)} line items from TPC-H SF1 and a stream of ${fN(p.stream_lines)} transactions with ${fN(p.commits_in_stream)} commits. sha256 of the canonical dump of the three tables. The scratch files were in memory and are deleted.`})),
+    h('details', {}, h('summary', {text: 'Steps and their times'}), steps(p.steps))]);
+  const c = s.race, out = $('#c-race-out');
+  if (!c) return put(out, h('p', {class: 'fine', text: 'Both engines run the whole stream on a fresh copy, one commit per transaction. Needs Prepare.'}));
+  put(out, bars([['Agent engine', c.agent.tps, 'var(--s1)'], ['SQLite', c.sqlite.tps, 'var(--s2)']], 'txn/s'),
+    h('div', {class: 'meta'}, h('span', {}, h('b', {text: `${fX(c.speedup)} `}), `the throughput of SQLite (${fT(c.agent.seconds)} against ${fT(c.sqlite.seconds)} for ${fN(c.lines)} transactions)`), mark(c.results_equal ? 'done' : 'no', c.results_equal ? 'all result lines identical' : 'result lines differ'), pv('now')),
+    h('p', {class: 'fine', text: `SQLite: ${c.sqlite_mode}. Whole processes on this machine.`}));
+}
+
+// ---------- 5. boundary ----------
+function boundaryRows(N, u, g) {                 // per scenario: engine seconds, and the agents' generation / run / update seconds
+  const B = S.boundary, U = B.update, rows = [], pm = S.price.m / 3600, pa = S.price.a / 3600;
+  const genUSD = t => t.generation_usd != null ? g * t.generation_usd : g * t.generation_seconds * pa;   // recorded cost when the session kept it
+  for (const G of B.groups) for (const tier of ['optimized', 'quick']) {
+    const qs = G.queries.filter(x => x[tier]); if (!qs.length) continue;
+    const nq = qs.length, upd = G.updates ? u : 0;
+    rows.push({group: `${G.name}, ${tier} programs (${G.dataset}, ${G.threads} threads)`});
+    const tot = {label: `all ${nq} together`, eng: 0, gen: 0, genU: 0, run: 0, upd: 0, bold: true};
+    for (const x of qs) { const t = x[tier], r = {label: x.label, eng: N * t.t_reference + N * upd * U.engine_update_s / nq, gen: g * t.generation_seconds, genU: genUSD(t),
+                                                  run: N * t.t_program, upd: N * upd * U.agent_update_s / nq};
+      rows.push(r); for (const k of ['eng', 'gen', 'genU', 'run', 'upd']) tot[k] += r[k]; }
+    if (nq > 1) rows.push(tot);
+  }
+  rows.push({group: 'Transactions (SQLite against the generated engine)'});
+  for (const [k, label] of [['crash_safe', 'commit survives a crash'], ['fsync_nvme', 'fsync at every commit, NVMe'], ['fsync_hdd', 'fsync at every commit, hard disk']])
+    if (B.txn[k]) rows.push({label, eng: N / B.txn[k].engine_tps, gen: g * B.txn.generation_seconds, genU: g * B.txn.generation_seconds * pa, run: N / B.txn[k].agent_tps, upd: 0});
+  rows.push({group: 'Change (TPC-H SF10, does not depend on the run count)'},
+    {label: 'one 0.1% update, in memory', eng: U.engine_update_s, gen: 0, genU: 0, run: 0, upd: U.agent_update_s},
+    {label: 'one 0.1% update, durable', eng: U.engine_update_durable_s, gen: 0, genU: 0, run: 0, upd: U.agent_update_durable_s});
+  const qk = B.queries.filter(x => x.quick), gm = f => Math.exp(avg(qk.map(x => Math.log(f(x)))));
+  if (qk.length) rows.push({label: 'new query, first answer', eng: gm(x => x.quick.t_reference), gen: gm(x => g * x.quick.generation_seconds), genU: gm(x => genUSD(x.quick)), run: 0, upd: 0});
+  for (const r of rows) if (!r.group) { r.agT = r.gen + r.run + r.upd; r.engU = r.eng * pm; r.agU = r.genU + (r.run + r.upd) * pm; }
+  return rows;
+}
+function drawBoundary() {
+  const B = S.boundary, box = $('#b-chart'); if (!B) return;
+  const usd = S.unit === 'usd', F = usd ? fU : fT;
+  const N = Math.round(10 ** +$('#b-n').value), uv = +$('#b-u').value, u = uv <= -5 ? 0 : 10 ** uv, g = 10 ** +$('#b-g').value;
+  $('#b-n-o').textContent = fN(N); $('#b-u-o').textContent = u ? (u >= 1 ? 'one after every run' : `one every ${fN(1 / u)} runs`) : 'none: the data never changes';
+  $('#b-g-o').textContent = Math.abs(g - 1) < 0.03 ? '1× (as measured)' : g < 1 ? `${+g.toPrecision(2)}× (agents ${+(1 / g).toPrecision(2)} times faster)` : `${+g.toPrecision(2)}× (slower agents)`;
+  $('#b-ct').textContent = usd ? 'Engine cost ÷ agent cost per scenario, in dollars' : 'Engine time ÷ agent time per scenario';
+  $('#b-l1').textContent = usd ? 'agents cheaper' : 'agents faster'; $('#b-l2').textContent = usd ? 'engine cheaper' : 'engine faster';
+  const rows = boundaryRows(N, u, g), W = Math.max(280, box.clientWidth), slim = W < 520, LW = slim ? 158 : 196, RH = 21, top = 24, lo = -3, hi = 3, H = top + rows.length * RH + 26;
+  const X = e => LW + (e - lo) / (hi - lo) * (W - LW - (slim ? 42 : 58)), x1 = X(0);
+  const svg = sv('svg', {viewBox: `0 0 ${W} ${H}`, height: H, role: 'img', 'aria-label': `Engine ${usd ? 'cost' : 'time'} divided by agent ${usd ? 'cost' : 'time'} per scenario, log scale`});
+  for (const [e, l] of [[-3, '≤ 1/1000'], [-2, '1/100'], [-1, '1/10'], [0, '1'], [1, '10'], [2, '100'], [3, '≥ 1000']])
+    svg.append(sv('g', {}, sv('line', {class: e ? 'grid' : 'base', x1: X(e), x2: X(e), y1: top - 4, y2: H - 22}), (!slim || e % 3 === 0) && sv('text', {x: X(e), y: H - 6, 'text-anchor': 'middle', text: l})));
+  svg.append(sv('text', {x: x1 - 8, y: 11, 'text-anchor': 'end', text: slim ? '← engine' : usd ? '← engine cheaper' : '← engine faster'}), sv('text', {x: x1 + 8, y: 11, text: slim ? 'agents →' : usd ? 'agents cheaper →' : 'agents faster →'}));
+  rows.forEach((r, i) => {
+    const y = top + i * RH - 2;
+    if (r.group) return svg.append(sv('text', {class: 'b6', x: 0, y: y + 16, text: slim ? r.group.split(' (')[0] : r.group}));
+    const en = usd ? r.engU : r.eng, ag = usd ? r.agU : r.agT, ratio = en / ag, e = Math.max(lo, Math.min(hi, Math.log10(ratio))), x2 = X(e), win = ratio > 1.15, lose = ratio < 1 / 1.15, w = Math.abs(x2 - x1), d = x2 >= x1 ? 1 : -1;
+    const q = Math.abs(Math.log10(ratio)) > hi ? 0 : Math.min(4, w / 2);                       // a bar cut off at the axis end is drawn square
+    const label = fX(ratio), lw = label.length * 7.4 + 8, inside = d < 0 && x2 - lw < LW;       // no room left of a long losing bar: label right of the 1 line
+    const grp = sv('g', {class: 'row'},
+      sv('text', {class: 'lb' + (r.bold ? ' b6' : ''), x: LW - 10, y: y + 15, 'text-anchor': 'end', text: r.label}),
+      w >= 1 && sv('path', {class: 'bar', fill: win ? 'var(--s1)' : lose ? 'var(--s2)' : 'var(--idle)', d: `M${x1},${y + 4}h${d * (w - q)}q${d * q},0 ${d * q},${q}v${14 - 2 * q}q0,${q} ${-d * q},${q}h${-d * (w - q)}z`}),
+      sv('text', {class: 'vl', x: inside ? x1 + 7 : x2 + d * 7, y: y + 15, 'text-anchor': inside || d > 0 ? 'start' : 'end', text: label}),
+      sv('rect', {class: 'hit', x: 0, y, width: W, height: RH, tabindex: 0, 'aria-label': `${r.label}: ${label}, engine ${F(en)}, agents ${F(ag)}`}));
+    const over = ev => tip(ev, h('div', {class: 'tn', text: r.label + ' (projected)'}), h('div', {class: 'tv', text: `${label} ${win ? 'agents ahead' : lose ? 'engine ahead' : 'about equal'}`}),
+      h('div', {class: 'tl'}, h('span', {class: 'key', style: '--c:var(--s2)'}), h('b', {text: `${fT(r.eng)} · ${fU(r.engU)}`}), 'engine'), h('div', {class: 'tl'}, h('span', {class: 'key', style: '--c:var(--s1)'}), h('b', {text: `${fT(r.agT)} · ${fU(r.agU)}`}), 'agents'),
+      h('div', {class: 'tn', text: `agents: generation ${fT(r.gen)} + runs ${fT(r.run)} + rebuilds ${fT(r.upd)}`}));
+    grp.addEventListener('pointermove', over); grp.addEventListener('pointerleave', untip); grp.lastChild.addEventListener('focus', over); grp.lastChild.addEventListener('blur', untip);
+    svg.append(grp);
+  });
+  box.replaceChildren(svg);
+  // payoff: what the agents save (or lose) against the engine at these settings, in both units
+  const sign = (v, f) => v === 0 ? f(0) : (v > 0 ? '+' : '−') + f(Math.abs(v)), c = (v, cls) => h('td', {class: cls === undefined ? 'num' : cls, text: v});
+  put($('#b-pay'), h('thead', {}, h('tr', {}, ['Scenario', 'Engine time', 'Agent time', 'Time saved', 'Engine cost', 'Agent cost', 'Dollars saved'].map((x, i) => h('th', {class: i ? 'num' : '', text: x})))),
+    h('tbody', {}, rows.map(r => r.group ? h('tr', {}, h('td', {colspan: 7, style: 'font-weight:650', text: r.group.split(' (')[0]}))
+      : h('tr', {}, c(r.label, ''), c(fT(r.eng)), c(fT(r.agT)), h('td', {class: 'num'}, mark(r.eng >= r.agT ? 'done' : 'no', sign(r.eng - r.agT, fT))), c(fU(r.engU)), c(fU(r.agU)), h('td', {class: 'num'}, mark(r.engU >= r.agU ? 'done' : 'no', sign(r.engU - r.agU, fU)))))));
+}
+// The line on a real query log. A template pays for a program in dollars when n * t * (1 - 1/s) * p >= c, that is when
+// the engine time it accumulates reaches h* = c / (p (1 - 1/s)): a straight line on the plane of time per execution
+// against executions. Shares and policy costs come from the log's distribution of accumulated time per template
+// (ProbeExp/redset/analyze.py); the generation delay is left out here, the replay behind the paper's numbers has it.
+function lineShares(T, h) {                      // share of templates and of select time in templates with at least h engine hours
+  const e = T.at_least.find(x => x[0] >= h * 0.999); return e ? {n: e[1], t: e[2]} : {n: 0, t: 0};
+}
+function drawLine() {
+  const B = S.boundary, RS = B && B.redset, box = $('#m-chart'); if (!RS || !Object.keys(RS.sets).length) return;
+  $('#m-block').hidden = false;
+  const names = Object.keys(RS.sets); if (!names.includes(S.mset)) S.mset = names[0];
+  if (!drawLine.init && RS.settings.first) { drawLine.init = true; $('#m-c').value = Math.log10(RS.settings.first.c); $('#m-s').value = Math.log10(RS.settings.first.s); }
+  const D = RS.sets[S.mset], c = 10 ** +$('#m-c').value, s = 10 ** +$('#m-s').value, p = S.price.m, hp = c / (p * (1 - 1 / s));
+  put($('#m-set'), names.map(n => h('button', {'aria-pressed': String(n === S.mset), 'data-set': n, text: `${n} instances`, onclick: () => { S.mset = n; drawLine(); }})));
+  $('#m-c-o').textContent = fU(c); $('#m-s-o').textContent = s.toFixed(s < 3 ? 2 : 1) + '×';
+  put($('#m-presets'), Object.entries(RS.settings).map(([k, g]) => h('button', {class: 'b', 'data-preset': k, text: g.label, title: `$${g.c.toFixed(2)}, ${g.s.toFixed(2)}×, as measured on the unseen workload`,
+    onclick: () => { $('#m-c').value = Math.log10(g.c); $('#m-s').value = Math.log10(g.s); drawLine(); }})));
+  $('#m-cs').textContent = `Each cell holds select templates of ${fN(D.scope.instances)} ${S.mset} Amazon Redshift instances over three months (Redset): ${big(D.totals.templates)} templates, ${fN(D.totals.hours)} engine hours. A template above the line would repay a generated program.`;
+  const W = Math.max(280, box.clientWidth), H = Math.round(Math.min(420, W * 0.66)), L = 46, Rm = 12, Tm = 10, Bm = 34, x0 = -3, x1 = 4, y0 = 0, y1 = 7;
+  const X = v => L + (v - x0) / (x1 - x0) * (W - L - Rm), Y = v => H - Bm - (v - y0) / (y1 - y0) * (H - Tm - Bm), cw = (W - L - Rm) / ((x1 - x0) * 10), ch = (H - Tm - Bm) / ((y1 - y0) * 10);
+  const svg = sv('svg', {viewBox: `0 0 ${W} ${H}`, height: H, role: 'img', 'aria-label': 'Templates of the query log by engine time per execution and number of executions, with the break-even line'});
+  for (let v = x0; v <= x1; v++) svg.append(sv('line', {class: 'grid', x1: X(v), x2: X(v), y1: Tm, y2: H - Bm}), sv('text', {x: X(v), y: H - Bm + 14, 'text-anchor': 'middle', text: ['1 ms', '10 ms', '0.1 s', '1 s', '10 s', '100 s', '1,000 s', ''][v - x0]}));
+  for (let v = y0; v <= y1; v++) svg.append(sv('line', {class: 'grid', x1: L, x2: W - Rm, y1: Y(v), y2: Y(v)}), sv('text', {x: L - 6, y: Y(v) + 4, 'text-anchor': 'end', text: ['1', '10', '100', '1k', '10k', '100k', '1M', '10M'][v - y0]}));
+  svg.append(sv('text', {x: (L + W - Rm) / 2, y: H - 4, 'text-anchor': 'middle', text: 'engine time per execution'}), sv('text', {x: 12, y: (Tm + H - Bm) / 2, 'text-anchor': 'middle', transform: `rotate(-90 12 ${(Tm + H - Bm) / 2})`, text: 'executions of a template'}));
+  const cells = new Map();                        // executions in fifths of a decade: 2, 3, 4 ... would leave tenths empty
+  for (const [a, b, n] of D.map) { const k = a + ',' + Math.floor(b / 2); cells.set(k, (cells.get(k) || 0) + n); }
+  const vmax = Math.log10(Math.max(...cells.values()) + 1), g = sv('g', {});
+  for (const [k, n] of cells) { const [a, b] = k.split(',').map(Number); if (a < x0 * 10 || a >= x1 * 10 || b < y0 * 5 || b >= y1 * 5) continue;
+    g.append(sv('rect', {x: X(a / 10), y: Y((b + 1) / 5), width: cw + 0.4, height: 2 * ch + 0.4, fill: 'var(--ink-2)', 'fill-opacity': (0.10 + 0.85 * Math.log10(n + 1) / vmax).toFixed(3)})); }
+  svg.append(g);
+  const k = Math.log10(hp * 3600), pts = [[x0, k - x0], [x1, k - x1]].map(([a, b]) => b > y1 ? [k - y1, y1] : b < y0 ? [k - y0, y0] : [a, b]);   // log10 n = k - log10 t, clipped to the frame
+  if (pts[0][0] < pts[1][0]) svg.append(sv('line', {x1: X(pts[0][0]), y1: Y(pts[0][1]), x2: X(pts[1][0]), y2: Y(pts[1][1]), stroke: 'var(--s1)', 'stroke-width': 2.4, id: 'm-line'}));
+  svg.append(sv('text', {x: W - Rm - 6, y: Tm + 14, 'text-anchor': 'end', class: 'b6 halo', text: 'a program repays its dollars'}), sv('text', {x: L + 8, y: H - Bm - 8, class: 'b6 halo', text: 'the engine stays cheaper'}));
+  for (const G of B.groups) for (const q of G.queries) { const tq = q.quick; if (!tq || tq.generation_usd == null || !(tq.t_reference > tq.t_program)) continue;
+    const n = tq.generation_usd / ((tq.t_reference - tq.t_program) * p / 3600), px = Math.log10(tq.t_reference), py = Math.log10(n);
+    if (px < x0 || px > x1 || py < y0 || py > y1) continue;
+    const dot = sv('circle', {cx: X(px), cy: Y(py), r: 4, fill: 'var(--ink)', stroke: 'var(--surface)', 'stroke-width': 1.2, tabindex: 0, 'aria-label': `${q.label}: DuckDB ${fT(tq.t_reference)}, first program pays after ${big(n)} runs`});
+    const over = ev => tip(ev, h('div', {class: 'tn', text: `${q.label} (${G.name.toLowerCase()})`}), h('div', {class: 'tv', text: `pays after ${big(n)} runs`}), h('div', {class: 'tn', text: `DuckDB ${fT(tq.t_reference)}, first program ${fT(tq.t_program)}, generated for ${fU(tq.generation_usd)}; at its own recorded cost and speed`}));
+    dot.addEventListener('pointermove', over); dot.addEventListener('pointerleave', untip); dot.addEventListener('focus', over); dot.addEventListener('blur', untip); svg.append(dot); }
+  box.replaceChildren(svg);
+  const T = D.totals, pay = lineShares(T, hp), Hp = T.hours * p, gen = c * T.templates, save = 1 - 1 / s;
+  const always = 1 / s + gen / Hp, oracle = 1 - save * pay.t + gen * pay.n / Hp, rule = 1 - save * pay.t + 2 * gen * pay.n / Hp, pc = v => (v * 100 >= 10 ? (v * 100).toFixed(0) : (v * 100).toPrecision(2)) + '%';
+  const rel = v => v >= 2 ? fX(v) : (v >= 1 ? '+' : '−') + (Math.abs(v - 1) * 100).toFixed(1) + '%';      // a bill against the engine-only bill
+  put($('#m-kpis'), kpi('templates beyond the line', pc(pay.n), `${big(pay.n * T.templates)} of ${big(T.templates)}; a template needs ${hp >= 1 ? hp.toFixed(1) + ' h' : fT(hp * 3600)} of engine time`, pv('proj')),
+    kpi('select time they carry', pc(pay.t), `of ${fN(T.hours)} engine hours`, pv('proj')),
+    kpi('bill if every template is compiled', rel(always), `against the engine alone; ${big(T.templates)} generations at ${fU(c)}`, pv('proj')),
+    kpi('bill under the admission rule', rel(rule), `against the engine alone; ${big(pay.n * T.templates)} generations. With hindsight: ${rel(oracle)}`, pv('proj')));
+  put($('#m-pv'), pv('rec', RS.recorded, `log analysed ${fD(RS.recorded)}`));
+  const near = Object.entries(RS.settings).find(([, g]) => Math.abs(Math.log10(g.c / c)) < 0.012 && Math.abs(Math.log10(g.s / s)) < 0.012), rp = near && D.replay[near[0]];
+  put($('#m-replay'), rp ? [pv('rec', RS.recorded, 'replayed over the log'), h('span', {text: ` ${near[1].label}, with its ${fT(near[1].T)} of generation during which the engine keeps answering, at $${RS.price_usd_per_hour}/h: `
+      + `${pc(rp.pooled.share_templates_paying)} of the templates pay and carry ${pc(rp.pooled.share_time_in_paying)} of the select time, on ${rp.per_instance.instances_with_a_paying_template} of ${rp.per_instance.instances} instances. `
+      + `Compiling every template: ${rel(rp.pooled.always_over_never)} of the engine-only bill; the admission rule: ${rel(rp.pooled.ski[String(rp.rule_theta)].over_never)}; with hindsight: ${rel(rp.pooled.oracle_over_never)}.`})]
+    : h('span', {class: 'fine', text: 'Choose a measured setting above to see the same numbers replayed over the log query by query, generation delay included.'}));
+  cancelAnimationFrame(playTrace.raf); drawTrace();
+  $('#m-note').textContent = `Dollars: engine seconds at the machine price ($${+p}/h, set below), every template sped up by the same factor. The log's fingerprint groups queries that differ in more than their literals, so repetition is overestimated; cache hits and queries on external or system tables are left out; Redshift's seconds are not this machine's. The log places the line on a real distribution of repetition; it does not predict Redshift. ${RS.source}`;
+}
+// Replay of one template's history from the log, in compressed time: what the engine alone, compiling at first sight
+// and the admission rule have paid by each day, at the generation cost, speed-up and machine price of the sliders.
+function traceBills(E, c, s, p, T) {             // E.points: [day, cumulative engine seconds, executions]
+  const P = E.points, usd = sec => sec / 3600 * p, need = c / (1 - 1 / s), Td = T / 86400;
+  const fire = P.findIndex(x => usd(x[1]) >= need);                      // the point at which the rule requests the program
+  const bill = (start, i) => { if (start < 0 || P[i][0] < P[start][0]) return usd(P[i][1]);          // not requested yet
+    const r = P.findIndex(x => x[0] >= P[start][0] + Td), ready = r < 0 ? P.length - 1 : r;        // ready: the generation is over
+    return c + (i <= ready ? usd(P[i][1]) : usd(P[ready][1]) + usd(P[i][1] - P[ready][1]) / s); };
+  return {fire, need, never: i => usd(P[i][1]), always: i => bill(0, i), rule: i => bill(fire, i)};
+}
+function drawTrace(upto) {
+  const B = S.boundary, RS = B && B.redset, D = RS && RS.sets[S.mset], box = $('#x-chart'); if (!D || !(D.examples || []).length) { $('#x-block').hidden = true; return; }
+  $('#x-block').hidden = false;
+  const sel = $('#x-ex'), keep = sel.value;
+  put(sel, D.examples.map(e => h('option', {value: e.key, text: `${e.label}: ${fN(e.executions)} executions, ${(e.engine_seconds / 3600).toFixed(e.engine_seconds < 36000 ? 2 : 0)} engine hours in ${e.days < 2 ? fT(e.days * 86400) : e.days.toFixed(0) + ' days'}`})));
+  sel.value = D.examples.some(e => e.key === keep) ? keep : D.examples[0].key;
+  const E = D.examples.find(e => e.key === sel.value), P = E.points, n = P.length, c = 10 ** +$('#m-c').value, s = 10 ** +$('#m-s').value, p = S.price.m;
+  const near = Object.values(RS.settings).find(g => Math.abs(Math.log10(g.c / c)) < 0.012 && Math.abs(Math.log10(g.s / s)) < 0.012), T = (near || RS.settings.first).T, X = traceBills(E, c, s, p, T);
+  const last = upto == null ? n - 1 : Math.max(0, Math.min(n - 1, upto));
+  $('#x-cs').textContent = `One select template of a ${S.mset} instance. Its executions arrive as in the log; a generation costs ${fU(c)}, takes ${fT(T)} and gives ${s.toFixed(2)}×, machine time costs $${+p}/h (the sliders above).`;
+  const W = Math.max(280, box.clientWidth), H = 250, L = 52, Rm = 14, Tm = 10, Bm = 30, xmax = P[n - 1][0] || 1, ymax = Math.max(X.never(n - 1), X.always(n - 1), X.rule(n - 1)) * 1.05 || 1;
+  const px = d => L + d / xmax * (W - L - Rm), py = v => H - Bm - v / ymax * (H - Tm - Bm);
+  const svg = sv('svg', {viewBox: `0 0 ${W} ${H}`, height: H, role: 'img', 'aria-label': 'Cumulative dollars of three admission policies over the history of one template'});
+  for (const v of ticks(ymax)) svg.append(sv('line', {class: 'grid', x1: L, x2: W - Rm, y1: py(v), y2: py(v)}), sv('text', {x: L - 6, y: py(v) + 4, 'text-anchor': 'end', text: fU(v)}));
+  const day = xmax >= 2, xt = v => day ? +v.toFixed(0) + ' d' : fT(v * 86400);
+  for (const v of ticks(xmax)) svg.append(sv('text', {x: px(v), y: H - Bm + 14, 'text-anchor': 'middle', text: xt(v)}));
+  svg.append(sv('text', {x: (L + W - Rm) / 2, y: H - 3, 'text-anchor': 'middle', text: 'time since the template was first seen'}));
+  const path = f => 'M' + P.slice(0, last + 1).map((x, i) => `${px(x[0]).toFixed(1)},${py(f(i)).toFixed(1)}`).join('L');
+  for (const [f, col, w] of [[X.always, 'var(--idle)', 1.6], [X.never, 'var(--s2)', 2], [X.rule, 'var(--s1)', 2.4]]) svg.append(sv('path', {d: path(f), fill: 'none', stroke: col, 'stroke-width': w}));
+  if (X.fire >= 0 && X.fire <= last) svg.append(sv('line', {x1: px(P[X.fire][0]), x2: px(P[X.fire][0]), y1: Tm, y2: H - Bm, stroke: 'var(--ink)', 'stroke-dasharray': '3 3'}),
+    sv('text', {x: px(P[X.fire][0]) + (px(P[X.fire][0]) > W * 0.7 ? -6 : 6), y: Tm + 12, 'text-anchor': px(P[X.fire][0]) > W * 0.7 ? 'end' : 'start', class: 'b6 halo', text: 'the rule requests a program'}));
+  box.replaceChildren(svg);
+  const spent = X.never(last), pct = Math.min(1, spent / X.need), fired = X.fire >= 0 && X.fire <= last, done = last === n - 1;
+  put($('#x-meter'), h('div', {class: 'row'}, h('b', {text: fired ? 'Admission: requested' : 'Admission: not yet worth a program'}), pv('proj'),
+      h('span', {class: 'fine', text: `${xt(P[last][0])}, ${fN(P[last][2])} executions: the engine has spent ${fU(spent)} of the ${fU(X.need)} at which the rule fires`})),
+    h('div', {class: 'meter'}, h('i', {style: `width:${(pct * 100).toFixed(2)}%`})));
+  const rel = v => (v >= 1 ? '+' : '−') + (Math.abs(v - 1) * 100).toFixed(1) + '%';
+  $('#x-out').textContent = !done ? '' : `After ${xt(xmax)}: the engine alone ${fU(X.never(n - 1))}; compiled at first sight ${fU(X.always(n - 1))} (${rel(X.always(n - 1) / X.never(n - 1))}); `
+    + (X.fire < 0 ? 'the rule never requested a program, so it paid what the engine paid.' : `the rule ${fU(X.rule(n - 1))} (${rel(X.rule(n - 1) / X.never(n - 1))}), requested after ${fN(P[X.fire][2])} executions.`);
+  put($('#x-pv'), pv('proj', 0, 'replayed from the log'));
+}
+function playTrace() {
+  const D = S.boundary.redset.sets[S.mset], E = D.examples.find(e => e.key === $('#x-ex').value) || D.examples[0], n = E.points.length, t0 = performance.now(), dur = 6000;
+  cancelAnimationFrame(playTrace.raf);
+  const step = now => { const k = Math.min(1, (now - t0) / dur); drawTrace(Math.round(k * (n - 1))); if (k < 1) playTrace.raf = requestAnimationFrame(step); };
+  playTrace.raf = requestAnimationFrame(step);
+}
+function renderBoundaryTable() {
+  const B = S.boundary, U = B.update, c = (v, cls) => h('td', {class: cls === undefined ? 'num' : cls, text: v}), tier = t => t ? [c(fT(t.t_program)), c(fT(t.generation_seconds)), c(t.break_even_runs ? fN(t.break_even_runs) : 'never')] : [c('–'), c('–'), c('–')];
+  const [r0, r1] = B.recorded_range, when = fD(r0) === fD(r1) ? fD(r0) : `${fD(r0)} to ${fD(r1)}`, rate = B.agent_usd_per_hour;
+  put($('#b-table'),
+    h('thead', {}, h('tr', {}, ['', 'DuckDB', 'Quick', 'made in', 'pays after', 'Optimized', 'made in', 'pays after'].map((x, i) => h('th', {class: i ? 'num' : '', text: x})))),
+    h('tbody', {}, B.groups.flatMap(G => [h('tr', {}, h('td', {colspan: 8, style: 'font-weight:650', text: `${G.name} (${G.dataset})`})),
+      ...G.queries.map(x => h('tr', {}, c(x.id.toUpperCase().replace('Q0', 'Q'), ''), c(fT(x.t_reference)), ...tier(x.quick), ...tier(x.optimized)))])));
+  const tx = B.txn, f = k => tx[k] ? `${fN(tx[k].agent_tps)} against ${fN(tx[k].engine_tps)}` : '–';
+  put($('#b-extra'), h('span', {text: `Data update of 0.1% (TPC-H SF10): DuckDB ${fT(U.engine_update_s)} in place, the agent-written incremental program ${fT(U.agent_update_s)}; durably on a hard disk ${fT(U.engine_update_durable_s)} against ${fT(U.agent_update_durable_s)}. The unseen workload has no update program, so the update slider does not apply to it.`}),
+    tx.crash_safe && h('span', {text: `Transactions per second, generated engine against SQLite: ${f('crash_safe')} without sync; with an fsync at every commit ${f('fsync_nvme')} on NVMe and ${f('fsync_hdd')} on the hard disk; engine generated in ${fT(tx.generation_seconds)}.`}));
+  put($('#b-tab-pv'), pv('rec', 0, `recorded ${when}`)); put($('#b-pv'), pv('proj', 0, `projected from measurements recorded ${when}`)); put($('#b-pay-pv'), pv('proj'));
+  $('#b-price').textContent = (rate ? `Default agent price: $${rate.usd_per_hour} per hour of agent work, the rate of the recorded ${rate.sessions.join(', ')} session${rate.sessions.length > 1 ? 's' : ''} (${fD(rate.recorded)}: $${rate.usd} for ${fT(rate.seconds)}).`
+    : 'No recorded session kept its cost: the agent price is an assumption.') + ' The unseen-workload sessions and the live Q12 session recorded their cost, which is used as it is; the sessions that wrote the other TPC-H programs did not, so their dollars are a projection at this price.';
+  $('#b-src').textContent = `"Pays after" is the break-even run count in time, ${B.formula.split(' = ')[1]}. Reference: DuckDB ${B.duckdb}, ${B.threads} threads; quick: median of the first programs of independent runs. Read from ${B.sources.join(', ')}.`;
+}
+
+// ---------- boot ----------
+put($('#rail'), TABS.map(([id, short, long], i) => h('button', {id: 't-' + id, role: 'tab', 'aria-controls': 'p-' + id, onclick: () => show(id)},
+  h('span', {class: 'code', text: '0' + (i + 1)}), h('span', {class: 'name'}, h('span', {class: 'long', text: long}), h('span', {class: 'short', text: short})), h('span', {class: 'note'}))));
+$('#r-t').addEventListener('change', e => { S.tid = e.target.value; S.exec = null; syncRace(); });
+$('#r-run').addEventListener('click', guard(() => runQuery(0)));
+$('#r-100').addEventListener('click', guard(() => runQuery(100)));
+$('#n-go').addEventListener('click', guard(registerTemplate));
+$('#n-ex').addEventListener('click', () => fillExample());
+$('#c-prep').addEventListener('click', txn('prepare'));
+$('#c-start').addEventListener('click', txn('start', () => ({kill_after_lines: +$('#c-lines').value || null, fsync: $('#c-fsync').checked})));
+$('#c-kill').addEventListener('click', txn('kill'));
+$('#c-race').addEventListener('click', txn('race'));
+$('#pc-go').addEventListener('click', txn('powercut', () => ({survive: $('#pc-survive').value, commit: +$('#pc-commit').value || null})));
+for (const id of ['b-n', 'b-u', 'b-g']) $('#' + id).addEventListener('input', drawBoundary);
+for (const id of ['m-c', 'm-s']) $('#' + id).addEventListener('input', drawLine);
+$('#x-ex').addEventListener('change', () => { cancelAnimationFrame(playTrace.raf); drawTrace(); });
+$('#x-play').addEventListener('click', playTrace);
+for (const [id, k] of [['r-pm', 'm'], ['b-pm', 'm'], ['r-pa', 'a'], ['b-pa', 'a']]) $('#' + id).addEventListener('input', e => {
+  const v = +e.target.value; if (!(v >= 0) || e.target.value === '') return;
+  S.price[k] = v; syncPrices(); if (S.tab === 'race' && S.exec) drawRace(); if (S.tab === 'boundary') { drawBoundary(); drawLine(); } });
+addEventListener('hashchange', () => show(location.hash.slice(1)));
+addEventListener('resize', () => { clearTimeout(S.rz); S.rz = setTimeout(() => { if (S.tab === 'race' && S.exec) drawRace(); if (S.tab === 'boundary') { drawBoundary(); drawLine(); } if (S.tab === 'crash') renderCrash(); }, 150); });
+(async () => {
+  try {
+    S.full = S.state = await api('/api/state');
+    S.family = Object.keys(S.state.families)[0]; S.ds = S.state.families[S.family].dev || Object.keys(S.full.datasets)[0];
+    S.price.m = S.state.config.machine_usd_per_hour; if (S.state.config.agent_usd_per_hour) S.price.a = S.state.config.agent_usd_per_hour.usd_per_hour;
+    syncPrices(); setupRegister(); renderStore();
+    S.boundary = await api('/api/boundary'); renderBoundaryTable();
+  } catch (e) { fail(e); }
+  show(location.hash.slice(1) || 'store');
+  setInterval(poll, 1000); setInterval(pollJob, 700); setInterval(() => pollTxn(), 400); setInterval(() => pollData(), 700); pollTxn(true); pollData(true);
+})();
+</script>
+</body>
+</html>

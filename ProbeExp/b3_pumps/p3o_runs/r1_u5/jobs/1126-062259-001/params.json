@@ -1,0 +1,50 @@
+{
+ "default": [
+  "sensor",
+  "2025-01-01"
+ ],
+ "doc": "readings whose note contains a text, since a day, by firmware major version",
+ "params": [
+  {
+   "name": "$1",
+   "type": "string",
+   "default": "sensor",
+   "doc": "text searched in r_note: byte-wise substring, case-sensitive, any UTF-8 text; empty matches every note",
+   "values": [
+    "sensor",
+    "spike",
+    "manual",
+    "valve 3",
+    "low",
+    "outage",
+    "clog",
+    "tariff",
+    "\u00fcber",
+    "manuel",
+    "vibration",
+    "ok",
+    "o",
+    " "
+   ],
+   "edges": [
+    "zzz",
+    ""
+   ]
+  },
+  {
+   "name": "$2",
+   "type": "date",
+   "default": "2025-01-01",
+   "doc": "since this day (inclusive)",
+   "range": [
+    "2024-01-01",
+    "2025-12-31"
+   ],
+   "edges": [
+    "1900-01-01",
+    "2100-12-31"
+   ]
+  }
+ ],
+ "family": "pumps"
+}

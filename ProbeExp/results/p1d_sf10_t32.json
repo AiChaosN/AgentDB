@@ -1,0 +1,811 @@
+{
+ "dataset": "sf10",
+ "threads": 32,
+ "loadavg_start": [
+  6.5166015625,
+  7.1494140625,
+  10.38037109375
+ ],
+ "started": "2026-11-23 04:44:15",
+ "runs": {
+  "q01": [
+   {
+    "params": [
+     "1998-09-02"
+    ],
+    "default": true,
+    "t": {
+     "duck_native": 0.03298961801920086,
+     "agent_param": 0.011503749992698431,
+     "agent_m2": 0.010366570961195976,
+     "duck_wide": 0.024813117983285338
+    },
+    "ok": {
+     "duck_native": true,
+     "agent_param": true,
+     "agent_m2": true,
+     "duck_wide": true
+    }
+   },
+   {
+    "params": [
+     "1998-08-03"
+    ],
+    "default": false,
+    "t": {
+     "duck_native": 0.03260704904096201,
+     "agent_param": 0.010686211986467242,
+     "agent_m2": 0.01057875098194927
+    },
+    "ok": {
+     "duck_native": true,
+     "agent_param": true,
+     "agent_m2": true
+    }
+   },
+   {
+    "params": [
+     "1998-08-30"
+    ],
+    "default": false,
+    "t": {
+     "duck_native": 0.03218006598763168,
+     "agent_param": 0.010450207977555692,
+     "agent_m2": 0.010249191022012383
+    },
+    "ok": {
+     "duck_native": true,
+     "agent_param": true,
+     "agent_m2": true
+    }
+   },
+   {
+    "params": [
+     "1998-09-21"
+    ],
+    "default": false,
+    "t": {
+     "duck_native": 0.03198725200491026,
+     "agent_param": 0.010733931965660304,
+     "agent_m2": 0.010160253033973277
+    },
+    "ok": {
+     "duck_native": true,
+     "agent_param": true,
+     "agent_m2": true
+    }
+   },
+   {
+    "params": [
+     "1998-09-15"
+    ],
+    "default": false,
+    "t": {
+     "duck_native": 0.032406250946223736,
+     "agent_param": 0.010467099957168102,
+     "agent_m2": 0.010234913032036275
+    },
+    "ok": {
+     "duck_native": true,
+     "agent_param": true,
+     "agent_m2": true
+    }
+   },
+   {
+    "params": [
+     "1998-09-10"
+    ],
+    "default": false,
+    "t": {
+     "duck_native": 0.03233496699249372,
+     "agent_param": 0.011269018985331059,
+     "agent_m2": 0.010291099024470896
+    },
+    "ok": {
+     "duck_native": true,
+     "agent_param": true,
+     "agent_m2": true
+    }
+   },
+   {
+    "params": [
+     "1998-08-13"
+    ],
+    "default": false,
+    "t": {
+     "duck_native": 0.031760386016685516,
+     "agent_param": 0.01077332702698186,
+     "agent_m2": 0.010736636992078274
+    },
+    "ok": {
+     "duck_native": true,
+     "agent_param": true,
+     "agent_m2": true
+    }
+   },
+   {
+    "params": [
+     "1998-08-25"
+    ],
+    "default": false,
+    "t": {
+     "duck_native": 0.03196642402326688,
+     "agent_param": 0.010897931002546102,
+     "agent_m2": 0.010562129027675837
+    },
+    "ok": {
+     "duck_native": true,
+     "agent_param": true,
+     "agent_m2": true
+    }
+   },
+   {
+    "params": [
+     "1998-09-27"
+    ],
+    "default": false,
+    "t": {
+     "duck_native": 0.032612219045404345,
+     "agent_param": 0.010659151012077928,
+     "agent_m2": 0.010332366975490004
+    },
+    "ok": {
+     "duck_native": true,
+     "agent_param": true,
+     "agent_m2": true
+    }
+   }
+  ],
+  "q06": [
+   {
+    "params": [
+     "1994-01-01",
+     "1995-01-01",
+     "0.05",
+     "0.07",
+     "24"
+    ],
+    "default": true,
+    "t": {
+     "duck_native": 0.009554132993798703,
+     "agent_param": 0.0012960979947820306,
+     "agent_m2": 0.001015429967083037,
+     "duck_wide": 0.0030895519885234535
+    },
+    "ok": {
+     "duck_native": true,
+     "agent_param": true,
+     "agent_m2": true,
+     "duck_wide": true
+    }
+   },
+   {
+    "params": [
+     "1995-01-01",
+     "1996-01-01",
+     "0.02",
+     "0.04",
+     "24"
+    ],
+    "default": false,
+    "t": {
+     "duck_native": 0.009679659036919475,
+     "agent_param": 0.001723362016491592,
+     "agent_m2": 0.001155194011516869
+    },
+    "ok": {
+     "duck_native": true,
+     "agent_param": true,
+     "agent_m2": true
+    }
+   },
+   {
+    "params": [
+     "1994-01-01",
+     "1995-01-01",
+     "0.03",
+     "0.05",
+     "25"
+    ],
+    "default": false,
+    "t": {
+     "duck_native": 0.00946227996610105,
+     "agent_param": 0.001212760980706662,
+     "agent_m2": 0.000953372975345701
+    },
+    "ok": {
+     "duck_native": true,
+     "agent_param": true,
+     "agent_m2": true
+    }
+   },
+   {
+    "params": [
+     "1995-01-01",
+     "1996-01-01",
+     "0.03",
+     "0.05",
+     "24"
+    ],
+    "default": false,
+    "t": {
+     "duck_native": 0.00974004197632894,
+     "agent_param": 0.0013809179654344916,
+     "agent_m2": 0.0010626789880916476
+    },
+    "ok": {
+     "duck_native": true,
+     "agent_param": true,
+     "agent_m2": true
+    }
+   },
+   {
+    "params": [
+     "1997-01-01",
+     "1998-01-01",
+     "0.06",
+     "0.08",
+     "25"
+    ],
+    "default": false,
+    "t": {
+     "duck_native": 0.009553331008646637,
+     "agent_param": 0.0015952709945850074,
+     "agent_m2": 0.0009774179779924452
+    },
+    "ok": {
+     "duck_native": true,
+     "agent_param": true,
+     "agent_m2": true
+    }
+   },
+   {
+    "params": [
+     "1995-01-01",
+     "1996-01-01",
+     "0.06",
+     "0.08",
+     "24"
+    ],
+    "default": false,
+    "t": {
+     "duck_native": 0.009777272993233055,
+     "agent_param": 0.0015308900037780404,
+     "agent_m2": 0.0011075729853473604
+    },
+    "ok": {
+     "duck_native": true,
+     "agent_param": true,
+     "agent_m2": true
+    }
+   },
+   {
+    "params": [
+     "1994-01-01",
+     "1995-01-01",
+     "0.07",
+     "0.09",
+     "24"
+    ],
+    "default": false,
+    "t": {
+     "duck_native": 0.0096270099747926,
+     "agent_param": 0.0015765760326758027,
+     "agent_m2": 0.0011276809964329004
+    },
+    "ok": {
+     "duck_native": true,
+     "agent_param": true,
+     "agent_m2": true
+    }
+   },
+   {
+    "params": [
+     "1996-01-01",
+     "1997-01-01",
+     "0.02",
+     "0.04",
+     "25"
+    ],
+    "default": false,
+    "t": {
+     "duck_native": 0.009722549992147833,
+     "agent_param": 0.001741305983159691,
+     "agent_m2": 0.0013446799712255597
+    },
+    "ok": {
+     "duck_native": true,
+     "agent_param": true,
+     "agent_m2": true
+    }
+   },
+   {
+    "params": [
+     "1994-01-01",
+     "1995-01-01",
+     "0.02",
+     "0.04",
+     "24"
+    ],
+    "default": false,
+    "t": {
+     "duck_native": 0.00937949400395155,
+     "agent_param": 0.0012104070046916604,
+     "agent_m2": 0.0009697740315459669
+    },
+    "ok": {
+     "duck_native": true,
+     "agent_param": true,
+     "agent_m2": true
+    }
+   }
+  ],
+  "q03": [
+   {
+    "params": [
+     "BUILDING",
+     "1995-03-15",
+     "1995-03-15"
+    ],
+    "default": true,
+    "t": {
+     "duck_native": 0.04075003700563684,
+     "agent_param": 0.0008744749939069152,
+     "agent_m2": 0.0006064510089345276,
+     "duck_wide": 0.003456943028140813
+    },
+    "ok": {
+     "duck_native": true,
+     "agent_param": true,
+     "agent_m2": true,
+     "duck_wide": true
+    }
+   },
+   {
+    "params": [
+     "BUILDING",
+     "1995-03-22",
+     "1995-03-22"
+    ],
+    "default": false,
+    "t": {
+     "duck_native": 0.03788971703033894,
+     "agent_param": 0.0010452659917064011,
+     "agent_m2": 0.0004568590084090829
+    },
+    "ok": {
+     "duck_native": true,
+     "agent_param": true,
+     "agent_m2": true
+    }
+   },
+   {
+    "params": [
+     "AUTOMOBILE",
+     "1995-03-12",
+     "1995-03-12"
+    ],
+    "default": false,
+    "t": {
+     "duck_native": 0.03817716700723395,
+     "agent_param": 0.0009854439995251596,
+     "agent_m2": 0.0006465569604188204
+    },
+    "ok": {
+     "duck_native": true,
+     "agent_param": true,
+     "agent_m2": true
+    }
+   },
+   {
+    "params": [
+     "FURNITURE",
+     "1995-03-30",
+     "1995-03-30"
+    ],
+    "default": false,
+    "t": {
+     "duck_native": 0.03740896197268739,
+     "agent_param": 0.0008360929787158966,
+     "agent_m2": 0.0004515000036917627
+    },
+    "ok": {
+     "duck_native": true,
+     "agent_param": true,
+     "agent_m2": true
+    }
+   },
+   {
+    "params": [
+     "MACHINERY",
+     "1995-03-17",
+     "1995-03-17"
+    ],
+    "default": false,
+    "t": {
+     "duck_native": 0.03593984799226746,
+     "agent_param": 0.000963623053394258,
+     "agent_m2": 0.00045254104770720005
+    },
+    "ok": {
+     "duck_native": true,
+     "agent_param": true,
+     "agent_m2": true
+    }
+   },
+   {
+    "params": [
+     "BUILDING",
+     "1995-03-01",
+     "1995-03-01"
+    ],
+    "default": false,
+    "t": {
+     "duck_native": 0.03710922796744853,
+     "agent_param": 0.0012983420165255666,
+     "agent_m2": 0.0005541130085475743
+    },
+    "ok": {
+     "duck_native": true,
+     "agent_param": true,
+     "agent_m2": true
+    }
+   },
+   {
+    "params": [
+     "HOUSEHOLD",
+     "1995-03-07",
+     "1995-03-07"
+    ],
+    "default": false,
+    "t": {
+     "duck_native": 0.035434217017609626,
+     "agent_param": 0.0011263279593549669,
+     "agent_m2": 0.0005089270416647196
+    },
+    "ok": {
+     "duck_native": true,
+     "agent_param": true,
+     "agent_m2": true
+    }
+   },
+   {
+    "params": [
+     "BUILDING",
+     "1995-03-06",
+     "1995-03-06"
+    ],
+    "default": false,
+    "t": {
+     "duck_native": 0.03667272697202861,
+     "agent_param": 0.0009508489747531712,
+     "agent_m2": 0.000531299039721489
+    },
+    "ok": {
+     "duck_native": true,
+     "agent_param": true,
+     "agent_m2": true
+    }
+   },
+   {
+    "params": [
+     "HOUSEHOLD",
+     "1995-03-09",
+     "1995-03-09"
+    ],
+    "default": false,
+    "t": {
+     "duck_native": 0.03633387899026275,
+     "agent_param": 0.0010586819844320416,
+     "agent_m2": 0.00045057799434289336
+    },
+    "ok": {
+     "duck_native": true,
+     "agent_param": true,
+     "agent_m2": true
+    }
+   }
+  ],
+  "q09": [
+   {
+    "params": [
+     "green"
+    ],
+    "default": true,
+    "t": {
+     "duck_native": 0.15637034602696076,
+     "agent_param": 0.0184682120452635,
+     "agent_m2": 0.019802792055997998,
+     "duck_wide": 0.10427720099687576
+    },
+    "ok": {
+     "duck_native": true,
+     "agent_param": true,
+     "agent_m2": true,
+     "duck_wide": true
+    }
+   },
+   {
+    "params": [
+     "snow"
+    ],
+    "default": false,
+    "t": {
+     "duck_native": 0.15076424001017585,
+     "agent_param": 0.017554302990902215,
+     "agent_m2": 0.01840205700136721
+    },
+    "ok": {
+     "duck_native": true,
+     "agent_param": true,
+     "agent_m2": true
+    }
+   },
+   {
+    "params": [
+     "medium"
+    ],
+    "default": false,
+    "t": {
+     "duck_native": 0.1507955399574712,
+     "agent_param": 0.017047628993168473,
+     "agent_m2": 0.018392509024124593
+    },
+    "ok": {
+     "duck_native": true,
+     "agent_param": true,
+     "agent_m2": true
+    }
+   },
+   {
+    "params": [
+     "medium"
+    ],
+    "default": false,
+    "t": {
+     "duck_native": 0.14567374397302046,
+     "agent_param": 0.01690934901125729,
+     "agent_m2": 0.01834036101354286
+    },
+    "ok": {
+     "duck_native": true,
+     "agent_param": true,
+     "agent_m2": true
+    }
+   },
+   {
+    "params": [
+     "midnight"
+    ],
+    "default": false,
+    "t": {
+     "duck_native": 0.1443189060082659,
+     "agent_param": 0.016906164004467428,
+     "agent_m2": 0.0178740739938803
+    },
+    "ok": {
+     "duck_native": true,
+     "agent_param": true,
+     "agent_m2": true
+    }
+   },
+   {
+    "params": [
+     "olive"
+    ],
+    "default": false,
+    "t": {
+     "duck_native": 0.1455986230284907,
+     "agent_param": 0.01678771001752466,
+     "agent_m2": 0.01771764998557046
+    },
+    "ok": {
+     "duck_native": true,
+     "agent_param": true,
+     "agent_m2": true
+    }
+   },
+   {
+    "params": [
+     "seashell"
+    ],
+    "default": false,
+    "t": {
+     "duck_native": 0.14956144796451554,
+     "agent_param": 0.01666593097615987,
+     "agent_m2": 0.018808080989401788
+    },
+    "ok": {
+     "duck_native": true,
+     "agent_param": true,
+     "agent_m2": true
+    }
+   },
+   {
+    "params": [
+     "tomato"
+    ],
+    "default": false,
+    "t": {
+     "duck_native": 0.14687372202752158,
+     "agent_param": 0.017245090974029154,
+     "agent_m2": 0.018893452011980116
+    },
+    "ok": {
+     "duck_native": true,
+     "agent_param": true,
+     "agent_m2": true
+    }
+   },
+   {
+    "params": [
+     "pale"
+    ],
+    "default": false,
+    "t": {
+     "duck_native": 0.14311624295078218,
+     "agent_param": 0.01624699297826737,
+     "agent_m2": 0.017647397005930543
+    },
+    "ok": {
+     "duck_native": true,
+     "agent_param": true,
+     "agent_m2": true
+    }
+   }
+  ],
+  "q18": [
+   {
+    "params": [
+     "300"
+    ],
+    "default": true,
+    "t": {
+     "duck_native": 0.14304718299536034,
+     "agent_param": 0.0018947540083900094,
+     "agent_m2": 0.004459079005755484,
+     "duck_wide": 0.3111865889513865
+    },
+    "ok": {
+     "duck_native": true,
+     "agent_param": true,
+     "agent_m2": true,
+     "duck_wide": true
+    }
+   },
+   {
+    "params": [
+     "315"
+    ],
+    "default": false,
+    "t": {
+     "duck_native": 0.14793149201432243,
+     "agent_param": 0.003790639981161803,
+     "agent_m2": 0.004403122991789132
+    },
+    "ok": {
+     "duck_native": true,
+     "agent_param": true,
+     "agent_m2": true
+    }
+   },
+   {
+    "params": [
+     "314"
+    ],
+    "default": false,
+    "t": {
+     "duck_native": 0.14307797100627795,
+     "agent_param": 0.00381276203552261,
+     "agent_m2": 0.004842348978854716
+    },
+    "ok": {
+     "duck_native": true,
+     "agent_param": true,
+     "agent_m2": true
+    }
+   },
+   {
+    "params": [
+     "312"
+    ],
+    "default": false,
+    "t": {
+     "duck_native": 0.14179067994700745,
+     "agent_param": 0.0037314790533855557,
+     "agent_m2": 0.004641622013878077
+    },
+    "ok": {
+     "duck_native": true,
+     "agent_param": true,
+     "agent_m2": true
+    }
+   },
+   {
+    "params": [
+     "313"
+    ],
+    "default": false,
+    "t": {
+     "duck_native": 0.14208280004095286,
+     "agent_param": 0.003763750020880252,
+     "agent_m2": 0.004363508953247219
+    },
+    "ok": {
+     "duck_native": true,
+     "agent_param": true,
+     "agent_m2": true
+    }
+   },
+   {
+    "params": [
+     "313"
+    ],
+    "default": false,
+    "t": {
+     "duck_native": 0.14057134598260745,
+     "agent_param": 0.0037023050244897604,
+     "agent_m2": 0.0046501969918608665
+    },
+    "ok": {
+     "duck_native": true,
+     "agent_param": true,
+     "agent_m2": true
+    }
+   },
+   {
+    "params": [
+     "315"
+    ],
+    "default": false,
+    "t": {
+     "duck_native": 0.14234085497446358,
+     "agent_param": 0.003688358992803842,
+     "agent_m2": 0.004504844022449106
+    },
+    "ok": {
+     "duck_native": true,
+     "agent_param": true,
+     "agent_m2": true
+    }
+   },
+   {
+    "params": [
+     "315"
+    ],
+    "default": false,
+    "t": {
+     "duck_native": 0.14537669497076422,
+     "agent_param": 0.0037261589895933867,
+     "agent_m2": 0.0047078459756448865
+    },
+    "ok": {
+     "duck_native": true,
+     "agent_param": true,
+     "agent_m2": true
+    }
+   },
+   {
+    "params": [
+     "315"
+    ],
+    "default": false,
+    "t": {
+     "duck_native": 0.13992041198071092,
+     "agent_param": 0.003462964028585702,
+     "agent_m2": 0.004073442018125206
+    },
+    "ok": {
+     "duck_native": true,
+     "agent_param": true,
+     "agent_m2": true
+    }
+   }
+  ]
+ },
+ "loadavg_end": [
+  19.86181640625,
+  10.6572265625,
+  11.41845703125
+ ]
+}

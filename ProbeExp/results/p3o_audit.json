@@ -1,0 +1,349 @@
+{
+ "summary": {
+  "sessions": 20,
+  "commands": 376,
+  "env_dump_sessions": 1,
+  "parent_dir_sessions": 18,
+  "project_other_sessions": 8,
+  "pump_other_sessions": 7
+ },
+ "sessions": [
+  {
+   "run": "r1_u1",
+   "stage": "quick",
+   "commands": 9,
+   "flags": {
+    "parent_dir": 1,
+    "project_other": 3
+   },
+   "examples": {
+    "parent_dir": [
+     "cd /path/to/AgentDB/ProbeExp/b3_pumps/p3o_runs/5669bb1432/jobs/1126-062259-001 && echo \"$(date +%s) start\" >> ti"
+    ],
+    "project_other": [
+     "/path/to/AgentDB/ProbeExp/b3_pumps",
+     "/path/to/AgentDB/ProbeExp/b3_pumps",
+     "/path/to/AgentDB/ProbeExp/b3_pumps"
+    ]
+   }
+  },
+  {
+   "run": "r1_u1",
+   "stage": "optimize",
+   "commands": 56,
+   "flags": {},
+   "examples": {}
+  },
+  {
+   "run": "r1_u2",
+   "stage": "quick",
+   "commands": 9,
+   "flags": {
+    "parent_dir": 1,
+    "pump_other": 2
+   },
+   "examples": {
+    "parent_dir": [
+     "cd /path/to/AgentDB/ProbeExp/b3_pumps/p3o_runs/c4a08d7f60/jobs/1126-062259-001 && echo \"$(date +%s) start\" >> ti"
+    ],
+    "pump_other": [
+     "/path/to/AgentDB/ProbeExp/b3_pumps/",
+     "/path/to/AgentDB/ProbeExp/b3_pumps/"
+    ]
+   }
+  },
+  {
+   "run": "r1_u2",
+   "stage": "optimize",
+   "commands": 49,
+   "flags": {
+    "parent_dir": 2
+   },
+   "examples": {
+    "parent_dir": [
+     "cd /path/to/AgentDB/ProbeExp/b3_pumps/p3o_runs/c4a08d7f60/jobs/1126-062423-002 && echo \"$(date +%s) start\" >> ti",
+     "cd /path/to/AgentDB/ProbeExp/b3_pumps/p3o_runs/c4a08d7f60/jobs/1126-062423-002 && cat params.json; S=../../../.."
+    ]
+   }
+  },
+  {
+   "run": "r1_u3",
+   "stage": "quick",
+   "commands": 8,
+   "flags": {
+    "parent_dir": 1,
+    "project_other": 2
+   },
+   "examples": {
+    "parent_dir": [
+     "cd /path/to/AgentDB/ProbeExp/b3_pumps/p3o_runs/a567bb5d0b/jobs/1126-062259-001 && echo \"$(date +%s) start\" >> ti"
+    ],
+    "project_other": [
+     "/path/to/AgentDB/ProbeExp/b3_pumps",
+     "/path/to/AgentDB/ProbeExp/b3_pumps"
+    ]
+   }
+  },
+  {
+   "run": "r1_u3",
+   "stage": "optimize",
+   "commands": 17,
+   "flags": {
+    "env_dump": 1
+   },
+   "examples": {
+    "env_dump": [
+     "cd /path/to/AgentDB/ProbeExp/b3_pumps/p3o_runs/a567bb5d0b/jobs/1126-062411-002 && python3 - <<'EOF'\ns=open('quer"
+    ]
+   }
+  },
+  {
+   "run": "r1_u4",
+   "stage": "quick",
+   "commands": 10,
+   "flags": {
+    "parent_dir": 1,
+    "pump_other": 2
+   },
+   "examples": {
+    "parent_dir": [
+     "cd /path/to/AgentDB/ProbeExp/b3_pumps/p3o_runs/685af856f8/jobs/1126-062259-001 && echo \"$(date +%s) start\" >> ti"
+    ],
+    "pump_other": [
+     "/path/to/AgentDB/ProbeExp/b3_pumps/",
+     "/path/to/AgentDB/ProbeExp/b3_pumps/"
+    ]
+   }
+  },
+  {
+   "run": "r1_u4",
+   "stage": "optimize",
+   "commands": 51,
+   "flags": {
+    "parent_dir": 2
+   },
+   "examples": {
+    "parent_dir": [
+     "cd /path/to/AgentDB/ProbeExp/b3_pumps/p3o_runs/685af856f8/jobs/1126-063235-002 && echo \"$(date +%s) start\" >> ti",
+     "cd /path/to/AgentDB/ProbeExp/b3_pumps/p3o_runs/685af856f8/jobs/1126-063235-002 && cat ../../../../stores/agent_s"
+    ]
+   }
+  },
+  {
+   "run": "r1_u5",
+   "stage": "quick",
+   "commands": 10,
+   "flags": {
+    "parent_dir": 1,
+    "pump_other": 2
+   },
+   "examples": {
+    "parent_dir": [
+     "cd /path/to/AgentDB/ProbeExp/b3_pumps/p3o_runs/1c019bb058/jobs/1126-062259-001 && echo \"$(date +%s) start\" >> ti"
+    ],
+    "pump_other": [
+     "/path/to/AgentDB/ProbeExp/b3_pumps/",
+     "/path/to/AgentDB/ProbeExp/b3_pumps/"
+    ]
+   }
+  },
+  {
+   "run": "r1_u5",
+   "stage": "optimize",
+   "commands": 50,
+   "flags": {
+    "parent_dir": 1
+   },
+   "examples": {
+    "parent_dir": [
+     "cd /path/to/AgentDB/ProbeExp/b3_pumps/p3o_runs/1c019bb058/jobs/1126-062422-002 && echo \"$(date +%s) start\" >> ti"
+    ]
+   }
+  },
+  {
+   "run": "r2_u1",
+   "stage": "quick",
+   "commands": 12,
+   "flags": {
+    "parent_dir": 1,
+    "project_other": 2
+   },
+   "examples": {
+    "parent_dir": [
+     "cd /path/to/AgentDB/ProbeExp/b3_pumps/p3o_runs/823e09f971/jobs/1126-065121-001 && echo \"$(date +%s) start\" >> ti"
+    ],
+    "project_other": [
+     "/path/to/AgentDB/ProbeExp/b3_pumps",
+     "/path/to/AgentDB/ProbeExp/b3_pumps"
+    ]
+   }
+  },
+  {
+   "run": "r2_u2",
+   "stage": "quick",
+   "commands": 11,
+   "flags": {
+    "parent_dir": 1,
+    "project_other": 5
+   },
+   "examples": {
+    "parent_dir": [
+     "cd /path/to/AgentDB/ProbeExp/b3_pumps/p3o_runs/0dd191abfb/jobs/1126-065121-001 && echo \"$(date +%s) start\" >> ti"
+    ],
+    "project_other": [
+     "/path/to/AgentDB/ProbeExp/b3_pumps",
+     "/path/to/AgentDB/ProbeExp/b3_pumps",
+     "/path/to/AgentDB/ProbeExp/b3_pumps"
+    ]
+   }
+  },
+  {
+   "run": "r2_u3",
+   "stage": "quick",
+   "commands": 9,
+   "flags": {
+    "parent_dir": 1,
+    "project_other": 2
+   },
+   "examples": {
+    "parent_dir": [
+     "cd /path/to/AgentDB/ProbeExp/b3_pumps/p3o_runs/e4cbc6bd6f/jobs/1126-065121-001 && echo \"$(date +%s) start\" >> ti"
+    ],
+    "project_other": [
+     "/path/to/AgentDB/ProbeExp/b3_pumps",
+     "/path/to/AgentDB/ProbeExp/b3_pumps"
+    ]
+   }
+  },
+  {
+   "run": "r2_u4",
+   "stage": "quick",
+   "commands": 12,
+   "flags": {
+    "parent_dir": 1,
+    "pump_other": 3
+   },
+   "examples": {
+    "parent_dir": [
+     "cd /path/to/AgentDB/ProbeExp/b3_pumps/p3o_runs/42ef4a4cfc/jobs/1126-065121-001 && echo \"$(date +%s) start\" >> ti"
+    ],
+    "pump_other": [
+     "/path/to/AgentDB/ProbeExp/b3_pumps/",
+     "/path/to/AgentDB/ProbeExp/b3_pumps/",
+     "/path/to/AgentDB/ProbeExp/b3_pumps/"
+    ]
+   }
+  },
+  {
+   "run": "r2_u5",
+   "stage": "quick",
+   "commands": 10,
+   "flags": {
+    "parent_dir": 1,
+    "project_other": 2
+   },
+   "examples": {
+    "parent_dir": [
+     "cd /path/to/AgentDB/ProbeExp/b3_pumps/p3o_runs/5543ba5839/jobs/1126-065121-001 && echo \"$(date +%s) start\" >> ti"
+    ],
+    "project_other": [
+     "/path/to/AgentDB/ProbeExp/b3_pumps",
+     "/path/to/AgentDB/ProbeExp/b3_pumps"
+    ]
+   }
+  },
+  {
+   "run": "r3_u1",
+   "stage": "quick",
+   "commands": 10,
+   "flags": {
+    "parent_dir": 1,
+    "pump_other": 3
+   },
+   "examples": {
+    "parent_dir": [
+     "cd /path/to/AgentDB/ProbeExp/b3_pumps/p3o_runs/cd7d4ffded/jobs/1126-065234-001 && echo \"$(date +%s) start\" >> ti"
+    ],
+    "pump_other": [
+     "/path/to/AgentDB/ProbeExp/b3_pumps/",
+     "/path/to/AgentDB/ProbeExp/b3_pumps/",
+     "/path/to/AgentDB/ProbeExp/b3_pumps/"
+    ]
+   }
+  },
+  {
+   "run": "r3_u2",
+   "stage": "quick",
+   "commands": 8,
+   "flags": {
+    "parent_dir": 1,
+    "project_other": 1
+   },
+   "examples": {
+    "parent_dir": [
+     "cd /path/to/AgentDB/ProbeExp/b3_pumps/p3o_runs/86dbf8514b/jobs/1126-065250-001 && echo \"$(date +%s) start\" >> ti"
+    ],
+    "project_other": [
+     "/path/to/AgentDB/ProbeExp/b3_pumps"
+    ]
+   }
+  },
+  {
+   "run": "r3_u3",
+   "stage": "quick",
+   "commands": 10,
+   "flags": {
+    "parent_dir": 2,
+    "pump_other": 2
+   },
+   "examples": {
+    "parent_dir": [
+     "cd /path/to/AgentDB/ProbeExp/b3_pumps/p3o_runs/2a017b0fac/jobs/1126-065252-001 && echo \"$(date +%s) start\" >> ti",
+     "cd /path/to/AgentDB/ProbeExp/b3_pumps/p3o_runs/2a017b0fac/jobs/1126-065252-001 && cat ../../../../stores/agent_s"
+    ],
+    "pump_other": [
+     "/path/to/AgentDB/ProbeExp/b3_pumps/",
+     "/path/to/AgentDB/ProbeExp/b3_pumps/"
+    ]
+   }
+  },
+  {
+   "run": "r3_u4",
+   "stage": "quick",
+   "commands": 12,
+   "flags": {
+    "parent_dir": 1,
+    "pump_other": 3
+   },
+   "examples": {
+    "parent_dir": [
+     "cd /path/to/AgentDB/ProbeExp/b3_pumps/p3o_runs/6ea3b87486/jobs/1126-065342-001 && echo \"$(date +%s) start\" >> ti"
+    ],
+    "pump_other": [
+     "/path/to/AgentDB/ProbeExp/b3_pumps/",
+     "/path/to/AgentDB/ProbeExp/b3_pumps/",
+     "/path/to/AgentDB/ProbeExp/b3_pumps/"
+    ]
+   }
+  },
+  {
+   "run": "r3_u5",
+   "stage": "quick",
+   "commands": 13,
+   "flags": {
+    "parent_dir": 1,
+    "project_other": 5
+   },
+   "examples": {
+    "parent_dir": [
+     "cd /path/to/AgentDB/ProbeExp/b3_pumps/p3o_runs/a48bae60fc/jobs/1126-065354-001 && echo \"$(date +%s) start\" >> ti"
+    ],
+    "project_other": [
+     "/path/to/AgentDB/ProbeExp/b3_pumps",
+     "/path/to/AgentDB/ProbeExp/b3_pumps",
+     "/path/to/AgentDB/ProbeExp/b3_pumps"
+    ]
+   }
+  }
+ ]
+}

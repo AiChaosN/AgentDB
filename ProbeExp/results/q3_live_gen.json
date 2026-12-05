@@ -1,0 +1,73 @@
+{
+ "family": "tpch",
+ "template": "q03",
+ "template_id": "9e088a15a532",
+ "var": "/tmp/scratch/var_q3rec",
+ "wall_seconds": 957.1,
+ "status": "optimized",
+ "backend": "claude",
+ "model": "opus",
+ "budget_usd": 5.0,
+ "jobs": [
+  {
+   "id": "1129-082224-001",
+   "stage": "quick",
+   "status": "done",
+   "seconds": 296.865,
+   "agent_seconds": 291.979,
+   "cost_usd": 1.0225732,
+   "tokens": 519571,
+   "turns": 12,
+   "agent_result": "success",
+   "models": [
+    "claude-opus-5-5"
+   ],
+   "harness": null,
+   "error": null,
+   "dir": "/tmp/scratch/var_q3rec/jobs/1129-082224-001",
+   "started": 1795940544.350792,
+   "finished": 1795940841.2160246,
+   "validated": true,
+   "verified": true,
+   "validation_counts": {
+    "EXACT": 18
+   },
+   "verify_counts": {
+    "EXACT": 18
+   },
+   "validation_seconds": 0.09,
+   "verify_seconds": 0.09,
+   "failure": null
+  },
+  {
+   "id": "1129-082721-002",
+   "stage": "optimize",
+   "status": "done",
+   "seconds": 658.701,
+   "agent_seconds": 655.183,
+   "cost_usd": 2.8670838,
+   "tokens": 2090403,
+   "turns": 24,
+   "agent_result": "success",
+   "models": [
+    "claude-opus-5-5"
+   ],
+   "harness": null,
+   "error": null,
+   "dir": "/tmp/scratch/var_q3rec/jobs/1129-082721-002",
+   "started": 1795940841.2161312,
+   "finished": 1795941499.9172807,
+   "validated": true,
+   "verified": true,
+   "validation_counts": {
+    "EXACT": 18
+   },
+   "verify_counts": {
+    "EXACT": 18
+   },
+   "validation_seconds": 0.081,
+   "verify_seconds": 0.081,
+   "failure": null
+  }
+ ]
+}

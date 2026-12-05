@@ -1,0 +1,140 @@
+{
+ "points": {
+  "1": {
+   "exit_at_cut": 137,
+   "stream_line": 2,
+   "lost": {
+    "ok": true,
+    "L": 2,
+    "L_expected": 2,
+    "state_equal": true,
+    "continues": true
+   },
+   "partial": {
+    "ok": true,
+    "L": 2,
+    "L_expected": 2,
+    "state_equal": true,
+    "continues": true,
+    "pages_carried_over": 0
+   },
+   "torn": {
+    "ok": true,
+    "L": 0,
+    "L_expected": 0,
+    "state_equal": true,
+    "continues": true,
+    "log_bytes_of_commit": 416
+   }
+  },
+  "2": {
+   "exit_at_cut": 137,
+   "stream_line": 3,
+   "lost": {
+    "ok": true,
+    "L": 3,
+    "L_expected": 3,
+    "state_equal": true,
+    "continues": true
+   },
+   "partial": {
+    "ok": true,
+    "L": 3,
+    "L_expected": 3,
+    "state_equal": true,
+    "continues": true,
+    "pages_carried_over": 1
+   },
+   "torn": {
+    "ok": true,
+    "L": 2,
+    "L_expected": 2,
+    "state_equal": true,
+    "continues": true,
+    "log_bytes_of_commit": 23
+   }
+  },
+  "100": {
+   "exit_at_cut": 137,
+   "stream_line": 155,
+   "lost": {
+    "ok": true,
+    "L": 155,
+    "L_expected": 155,
+    "state_equal": true,
+    "continues": true
+   },
+   "partial": {
+    "ok": true,
+    "L": 155,
+    "L_expected": 155,
+    "state_equal": true,
+    "continues": true,
+    "pages_carried_over": 56
+   },
+   "torn": {
+    "ok": true,
+    "L": 154,
+    "L_expected": 154,
+    "state_equal": true,
+    "continues": true,
+    "log_bytes_of_commit": 49
+   }
+  },
+  "700": {
+   "exit_at_cut": 137,
+   "stream_line": 1062,
+   "lost": {
+    "ok": true,
+    "L": 1062,
+    "L_expected": 1062,
+    "state_equal": true,
+    "continues": true
+   },
+   "partial": {
+    "ok": true,
+    "L": 1062,
+    "L_expected": 1062,
+    "state_equal": true,
+    "continues": true,
+    "pages_carried_over": 228
+   },
+   "torn": {
+    "ok": true,
+    "L": 1061,
+    "L_expected": 1061,
+    "state_equal": true,
+    "continues": true,
+    "log_bytes_of_commit": 25
+   }
+  },
+  "1284": {
+   "exit_at_cut": 137,
+   "stream_line": 1998,
+   "lost": {
+    "ok": true,
+    "L": 1998,
+    "L_expected": 1998,
+    "state_equal": true,
+    "continues": true
+   },
+   "partial": {
+    "ok": true,
+    "L": 1998,
+    "L_expected": 1998,
+    "state_equal": true,
+    "continues": true,
+    "pages_carried_over": 407
+   },
+   "torn": {
+    "ok": true,
+    "L": 1997,
+    "L_expected": 1997,
+    "state_equal": true,
+    "continues": true,
+    "log_bytes_of_commit": 52
+   }
+  }
+ },
+ "all_ok": true
+}

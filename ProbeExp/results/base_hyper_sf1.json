@@ -1,0 +1,58 @@
+{
+ "dataset": "sf1",
+ "reps": 3,
+ "runs": {
+  "q01": {
+   "times": [
+    0.00732,
+    0.00584,
+    0.00572
+   ],
+   "median_ms": 5.84,
+   "verdict": "FAIL",
+   "why": "row 1 col 7 (DOUBLE): expected '25.522005853257337', got '25.522006'"
+  },
+  "q06": {
+   "times": [
+    0.00095,
+    0.00075,
+    0.00064
+   ],
+   "median_ms": 0.75,
+   "verdict": "EXACT",
+   "why": ""
+  },
+  "q03": {
+   "times": [
+    0.00567,
+    0.00547,
+    0.00588
+   ],
+   "median_ms": 5.67,
+   "verdict": "EXACT",
+   "why": ""
+  },
+  "q09": {
+   "times": [
+    0.01442,
+    0.0141,
+    0.01177
+   ],
+   "median_ms": 14.1,
+   "verdict": "EXACT",
+   "why": ""
+  },
+  "q18": {
+   "times": [
+    0.03582,
+    0.0337,
+    0.03138
+   ],
+   "median_ms": 33.7,
+   "verdict": "EXACT",
+   "why": ""
+  }
+ },
+ "load_s": 1.37,
+ "file_bytes": 454098944
+}

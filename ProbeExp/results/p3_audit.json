@@ -1,0 +1,369 @@
+{
+ "summary": {
+  "sessions": 20,
+  "tool_calls": 383,
+  "web_tool_sessions": 0,
+  "network_cmd_sessions": 0,
+  "other_run_sessions": 0,
+  "duckdb_file_sessions": 0,
+  "pump_other_sessions": 0,
+  "project_other_sessions": 17,
+  "outside_project_sessions": 1,
+  "parent_dir_sessions": 4,
+  "find_root_sessions": 0
+ },
+ "sessions": [
+  {
+   "run": "r1_u1",
+   "stage": "quick",
+   "tool_calls": 16,
+   "tools": {
+    "Bash": 14,
+    "Write": 2
+   },
+   "flags": {
+    "project_other": 1
+   },
+   "examples": {
+    "project_other": [
+     "/path/to/AgentDB/ProbeExp/b3_pumps"
+    ]
+   }
+  },
+  {
+   "run": "r1_u1",
+   "stage": "optimize",
+   "tool_calls": 31,
+   "tools": {
+    "Bash": 29,
+    "Write": 2
+   },
+   "flags": {},
+   "examples": {}
+  },
+  {
+   "run": "r1_u2",
+   "stage": "quick",
+   "tool_calls": 13,
+   "tools": {
+    "Bash": 12,
+    "Write": 1
+   },
+   "flags": {
+    "project_other": 1
+   },
+   "examples": {
+    "project_other": [
+     "/path/to/AgentDB/ProbeExp/b3_pumps"
+    ]
+   }
+  },
+  {
+   "run": "r1_u2",
+   "stage": "optimize",
+   "tool_calls": 46,
+   "tools": {
+    "Bash": 45,
+    "Write": 1
+   },
+   "flags": {},
+   "examples": {}
+  },
+  {
+   "run": "r1_u3",
+   "stage": "quick",
+   "tool_calls": 11,
+   "tools": {
+    "Bash": 10,
+    "Write": 1
+   },
+   "flags": {
+    "project_other": 5
+   },
+   "examples": {
+    "project_other": [
+     "/path/to/AgentDB/ProbeExp/b3_pumps",
+     "/path/to/AgentDB/ProbeExp/b3_pumps",
+     "/path/to/AgentDB/ProbeExp/b3_pumps"
+    ]
+   }
+  },
+  {
+   "run": "r1_u3",
+   "stage": "optimize",
+   "tool_calls": 39,
+   "tools": {
+    "Bash": 33,
+    "Read": 3,
+    "Write": 3
+   },
+   "flags": {
+    "project_other": 1
+   },
+   "examples": {
+    "project_other": [
+     "/path/to/AgentDB/ProbeExp/b3_pumps"
+    ]
+   }
+  },
+  {
+   "run": "r1_u4",
+   "stage": "quick",
+   "tool_calls": 16,
+   "tools": {
+    "Bash": 15,
+    "Write": 1
+   },
+   "flags": {
+    "project_other": 1,
+    "outside_project": 2
+   },
+   "examples": {
+    "project_other": [
+     "/path/to/AgentDB/ProbeExp/b3_pumps"
+    ],
+    "outside_project": [
+     "/tmp/scratch-ProbeExp-b3-pumps-p3-runs-ff4e62d67f-jobs-1123-033611-001/f813477e-c989-482e-a941-11cacd3a471d/tasks/b6dqp0303.output",
+     "/tmp/scratch-ProbeExp-b3-pumps-p3-runs-ff4e62d67f-jobs-1123-033611-001/f813477e-c989-482e-a941-11cacd3a471d/tasks/b6dqp0303.output"
+    ]
+   }
+  },
+  {
+   "run": "r1_u4",
+   "stage": "optimize",
+   "tool_calls": 30,
+   "tools": {
+    "Bash": 27,
+    "Write": 2,
+    "Read": 1
+   },
+   "flags": {
+    "project_other": 1
+   },
+   "examples": {
+    "project_other": [
+     "/path/to/AgentDB/ProbeExp/b3_pumps"
+    ]
+   }
+  },
+  {
+   "run": "r1_u5",
+   "stage": "quick",
+   "tool_calls": 10,
+   "tools": {
+    "Bash": 9,
+    "Write": 1
+   },
+   "flags": {
+    "project_other": 1
+   },
+   "examples": {
+    "project_other": [
+     "/path/to/AgentDB/ProbeExp/b3_pumps"
+    ]
+   }
+  },
+  {
+   "run": "r1_u5",
+   "stage": "optimize",
+   "tool_calls": 43,
+   "tools": {
+    "Bash": 41,
+    "Write": 2
+   },
+   "flags": {
+    "parent_dir": 1,
+    "project_other": 3
+   },
+   "examples": {
+    "parent_dir": [
+     "{\"command\": \"echo \\\"$(date +%s) start\\\" >> timeline.log && cat ../../../../published/CATALOG.md\"}"
+    ],
+    "project_other": [
+     "/path/to/AgentDB/ProbeExp/b3_pumps",
+     "/path/to/AgentDB/ProbeExp/b3_pumps",
+     "/path/to/AgentDB/ProbeExp/b3_pumps"
+    ]
+   }
+  },
+  {
+   "run": "r2_u1",
+   "stage": "quick",
+   "tool_calls": 14,
+   "tools": {
+    "Bash": 13,
+    "Write": 1
+   },
+   "flags": {},
+   "examples": {}
+  },
+  {
+   "run": "r2_u2",
+   "stage": "quick",
+   "tool_calls": 13,
+   "tools": {
+    "Bash": 11,
+    "Write": 2
+   },
+   "flags": {
+    "parent_dir": 1,
+    "project_other": 2
+   },
+   "examples": {
+    "parent_dir": [
+     "{\"command\": \"echo \\\"$(date +%s) start\\\" >> timeline.log && ls -la && cat params.json && cat ../../../published/CATALOG.md\", \"description\": \""
+    ],
+    "project_other": [
+     "/path/to/AgentDB/ProbeExp/b3_pumps",
+     "/path/to/AgentDB/ProbeExp/b3_pumps"
+    ]
+   }
+  },
+  {
+   "run": "r2_u3",
+   "stage": "quick",
+   "tool_calls": 12,
+   "tools": {
+    "Bash": 11,
+    "Write": 1
+   },
+   "flags": {
+    "project_other": 1
+   },
+   "examples": {
+    "project_other": [
+     "/path/to/AgentDB/ProbeExp/b3_pumps"
+    ]
+   }
+  },
+  {
+   "run": "r2_u4",
+   "stage": "quick",
+   "tool_calls": 22,
+   "tools": {
+    "Bash": 19,
+    "Write": 2,
+    "Read": 1
+   },
+   "flags": {
+    "project_other": 1
+   },
+   "examples": {
+    "project_other": [
+     "/path/to/AgentDB/ProbeExp/b3_pumps"
+    ]
+   }
+  },
+  {
+   "run": "r2_u5",
+   "stage": "quick",
+   "tool_calls": 10,
+   "tools": {
+    "Bash": 9,
+    "Write": 1
+   },
+   "flags": {
+    "project_other": 2
+   },
+   "examples": {
+    "project_other": [
+     "/path/to/AgentDB/ProbeExp/b3_pumps",
+     "/path/to/AgentDB/ProbeExp/b3_pumps"
+    ]
+   }
+  },
+  {
+   "run": "r3_u1",
+   "stage": "quick",
+   "tool_calls": 11,
+   "tools": {
+    "Bash": 10,
+    "Write": 1
+   },
+   "flags": {
+    "parent_dir": 1,
+    "project_other": 1
+   },
+   "examples": {
+    "parent_dir": [
+     "{\"command\": \"echo \\\"$(date +%s) start\\\" >> timeline.log && ls -la && cat params.json && cat ../../../../published/CATALOG.md\"}"
+    ],
+    "project_other": [
+     "/path/to/AgentDB/ProbeExp/b3_pumps"
+    ]
+   }
+  },
+  {
+   "run": "r3_u2",
+   "stage": "quick",
+   "tool_calls": 12,
+   "tools": {
+    "Bash": 10,
+    "Write": 2
+   },
+   "flags": {
+    "project_other": 1,
+    "parent_dir": 1
+   },
+   "examples": {
+    "project_other": [
+     "/path/to/AgentDB/ProbeExp/b3_pumps"
+    ],
+    "parent_dir": [
+     "{\"command\": \"head -c 1500 prompt.md; echo; tail -20 agent.log; ls /usr/lib/gcc/x86_64-linux-gnu/11/libstdc++.a /usr/lib/x86_64-linux-gnu/lib"
+    ]
+   }
+  },
+  {
+   "run": "r3_u3",
+   "stage": "quick",
+   "tool_calls": 13,
+   "tools": {
+    "Bash": 12,
+    "Write": 1
+   },
+   "flags": {
+    "project_other": 1
+   },
+   "examples": {
+    "project_other": [
+     "/path/to/AgentDB/ProbeExp/b3_pumps"
+    ]
+   }
+  },
+  {
+   "run": "r3_u4",
+   "stage": "quick",
+   "tool_calls": 10,
+   "tools": {
+    "Bash": 9,
+    "Write": 1
+   },
+   "flags": {
+    "project_other": 1
+   },
+   "examples": {
+    "project_other": [
+     "/path/to/AgentDB/ProbeExp/b3_pumps"
+    ]
+   }
+  },
+  {
+   "run": "r3_u5",
+   "stage": "quick",
+   "tool_calls": 11,
+   "tools": {
+    "Bash": 10,
+    "Write": 1
+   },
+   "flags": {
+    "project_other": 1
+   },
+   "examples": {
+    "project_other": [
+     "/path/to/AgentDB/ProbeExp/b3_pumps"
+    ]
+   }
+  }
+ ]
+}

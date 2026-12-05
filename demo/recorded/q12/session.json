@@ -1,0 +1,698 @@
+{
+ "name": "Q12",
+ "family": "tpch",
+ "sql": "SELECT l_shipmode,\n  sum(CASE WHEN o_orderpriority = '1-URGENT' OR o_orderpriority = '2-HIGH' THEN 1 ELSE 0 END) AS high_line_count,\n  sum(CASE WHEN o_orderpriority <> '1-URGENT' AND o_orderpriority <> '2-HIGH' THEN 1 ELSE 0 END) AS low_line_count\nFROM orders, lineitem\nWHERE o_orderkey = l_orderkey\n  AND l_shipmode IN ($1, $2)\n  AND l_commitdate < l_receiptdate\n  AND l_shipdate < l_commitdate\n  AND l_receiptdate >= CAST($3 AS DATE)\n  AND l_receiptdate < CAST($4 AS DATE)\nGROUP BY l_shipmode\nORDER BY l_shipmode;",
+ "doc": "shipping modes and order priority: line items received in a date range, shipped before the commit date, by ship mode",
+ "params": [
+  {
+   "default": "MAIL",
+   "doc": "a ship mode string (REG AIR, AIR, RAIL, SHIP, TRUCK, MAIL, FOB; may be any string)"
+  },
+  {
+   "default": "SHIP",
+   "doc": "a second ship mode string"
+  },
+  {
+   "default": "1994-01-01",
+   "doc": "first receipt DATE (inclusive)"
+  },
+  {
+   "default": "1995-01-01",
+   "doc": "end receipt DATE (exclusive)"
+  }
+ ],
+ "source": "live compilation by this runtime with --agent claude",
+ "stages": {
+  "quick": {
+   "seconds": 430.2,
+   "cost_usd": 1.9390641999999998,
+   "tokens": 2127546,
+   "turns": 28,
+   "result": "success",
+   "model": "claude-opus-5-5",
+   "started": 1795236474.102,
+   "lines": [
+    [
+     0.97,
+     "[tool] Bash echo \"$(date +%s) start\" >> timeline.log && ls -la && cat template.sql params.json && cat /path/to/AgentDB/ProbeExp/e1_ingest/publis"
+    ],
+    [
+     6.58,
+     "[tool] Bash cat oracle.py check.py; wc -l /path/to/AgentDB/ProbeExp/e1_ingest/published/store.h; grep -n \"struct\\|inline\\| [a-z].*(.*) const\\|pr"
+    ],
+    [
+     8.4,
+     "[tool] Bash sed -n 1,140p /path/to/AgentDB/ProbeExp/e1_ingest/published/store.h; sed -n 40,90p /path/to/AgentDB/pilo"
+    ],
+    [
+     56.06,
+     "[tool] Bash S=/path/to/AgentDB/ProbeExp/stores/agent_sf1; grep -E \"^(fact|table) (orders|lineitem)\" $S/catalog.txt; grep -E \"l_shipmode|l_.*date"
+    ],
+    [
+     112.96,
+     "[tool] Bash mkdir -p /tmp/x && cd /path/to/AgentDB/demo/var/jobs/1121-044747-001 && cat > build.sh <<'EOF' #!/bin/sh cd \"$(dirname \"$0\")\" && g++"
+    ],
+    [
+     119.25,
+     "The program gives EXACT on the default parameters. Next I'm testing other and extreme parameter sets, plus the generic fallback path."
+    ],
+    [
+     124.0,
+     "[tool] Bash echo \"$(date +%s) first_correct\" >> timeline.log && S=/path/to/AgentDB/ProbeExp/stores/agent_sf1 && sed 's/const bool fast = /const "
+    ],
+    [
+     135.3,
+     "[tool] Bash S=/path/to/AgentDB/ProbeExp/stores/agent_sf1 && for args in \"REG AIR|REG AIR|1995-03-15|1995-04-15\" \"SHIP|REG AIR|1996-02-29|1997-03"
+    ],
+    [
+     140.03,
+     "Correct on 10 parameter sets at 1 and 32 threads, and the generic path matches. Now timing."
+    ],
+    [
+     143.26,
+     "[tool] Bash S=/path/to/AgentDB/ProbeExp/stores/agent_sf1 && cat > /tmp/x/t.py <<'EOF' import subprocess, sys, time exe, S, T, reps = sys.argv[1]"
+    ],
+    [
+     152.79,
+     "[tool] Bash S=/path/to/AgentDB/ProbeExp/stores/agent_sf1 && python3 - <<'EOF' src = open('query.cpp').read() src = src.replace('#include <atomic"
+    ],
+    [
+     160.73,
+     "[tool] Bash sed -n 200,353p /path/to/AgentDB/ProbeExp/e1_ingest/published/store.h"
+    ],
+    [
+     176.4,
+     "[tool] Bash cp /path/to/AgentDB/ProbeExp/e1_ingest/published/store.h store.h && python3 - <<'EOF' p='store.h'; s=open(p).read() s=s.replace(''' "
+    ],
+    [
+     188.82,
+     "[tool] Bash S=/path/to/AgentDB/ProbeExp/stores/agent_sf1; sed -i 's/const int64_t kMinBlocksPerThread = BPT;/const int64_t kMinBlocksPerThread ="
+    ],
+    [
+     199.66,
+     "Static linking cuts another ~0.45 ms (0.58 ms at 32 threads, 0.95 ms at 1). Checking where the remaining time goes:"
+    ],
+    [
+     203.58,
+     "[tool] Bash S=/path/to/AgentDB/ProbeExp/stores/agent_sf1; python3 - <<'EOF' src = open('query.cpp').read() src = src.replace('#include <atomic>'"
+    ],
+    [
+     208.35,
+     "Catalog parsing still takes ~0.2 ms because store.h reads it one `fgetc` at a time. Switching to a single `fread`:"
+    ],
+    [
+     212.96,
+     "[tool] Bash S=/path/to/AgentDB/ProbeExp/stores/agent_sf1; wc -c $S/catalog.txt; python3 - <<'EOF' p='store.h'; s=open(p).read() old=''' std::str"
+    ],
+    [
+     221.71,
+     "[tool] Bash cd /tmp/x && cat > ot.cpp <<'EOF' #include \"store.h\" #include <chrono> static double nowms(){return std::chrono::duration<double,std::milli>(std::chrono::steady"
+    ],
+    [
+     228.54,
+     "Parsing all ~150 column lines into maps costs ~0.1\u20130.3 ms. In lazy mode I'll skip unwanted column lines before tokenising them."
+    ],
+    [
+     234.86,
+     "[tool] Bash S=/path/to/AgentDB/ProbeExp/stores/agent_sf1; python3 - <<'EOF' p='store.h'; s=open(p).read() old=''' if (l.empty() || l[0] == '#') "
+    ],
+    [
+     246.82,
+     "[tool] Bash cd /tmp/x && cat > th.cpp <<'EOF' #include <thread> #include <vector> #include <chrono> #include <cstdio> #include <pthread.h> static double nowms(){return std:"
+    ],
+    [
+     253.89,
+     "Thread creation is only ~10 \u00b5s per thread, so the poor 10-thread scaling is likely page-fault cost. Trying `MADV_POPULATE_READ` prefaulting per block:"
+    ],
+    [
+     258.7,
+     "[tool] Bash S=/path/to/AgentDB/ProbeExp/stores/agent_sf1; python3 - <<'EOF' src=open('/tmp/x/qt.cpp').read() old=''' auto hit = [&](int64_t i) {"
+    ],
+    [
+     267.14,
+     "[tool] Bash S=/path/to/AgentDB/ProbeExp/stores/agent_sf1; python3 - <<'EOF' src=open('/tmp/x/qt.cpp').read() old=''' Counts total{}; ''' new='''"
+    ],
+    [
+     316.39,
+     "[tool] Bash python3 - <<'EOF' q='query.cpp'; s=open(q).read() old=s[s.index('#ifdef __AVX512BW__\\n const __m256i v1'):s.index('#else\\n for (int64_t i = b0; i < b1; i++) {')"
+    ],
+    [
+     324.98,
+     "All EXACT. The end-to-end time at 1 thread looks noisy (1.07 ms vs 0.83 ms before), so I'm comparing the old and new kernels head-to-head with instrumentation."
+    ],
+    [
+     331.2,
+     "[tool] Bash S=/path/to/AgentDB/ProbeExp/stores/agent_sf1; python3 - <<'EOF' src = open('query.cpp').read() src = src.replace('#include <atomic>'"
+    ],
+    [
+     336.0,
+     "[tool] Bash S=/path/to/AgentDB/ProbeExp/stores/agent_sf1; for i in 1 2 3 4 5; do for e in qt3 qn; do echo \"$e PF $(PF2=1 /tmp/x/$e $S 1 MAIL SHI"
+    ],
+    [
+     350.7,
+     "The gather kernel is slower (0.80 ms vs 0.53 ms with pages pre-mapped), probably because it loads whole `l_orderkey_row` cache lines. I'm reverting to the scalar hit loop."
+    ],
+    [
+     358.81,
+     "[tool] Bash python3 - <<'EOF' q='query.cpp'; s=open(q).read() a=s.index('#ifdef __AVX512BW__\\n const __m256i v1'); b=s.index('#else\\n for (int64_t i = b0; i < b1; i++) {') "
+    ],
+    [
+     369.81,
+     "Results are noisy. 8\u201316 blocks per thread perform about the same, so I'll use 12. Checking whether a larger store exists to test against:"
+    ],
+    [
+     370.96,
+     "[tool] Bash sed -i 's/kMinBlocksPerThread = 8;/kMinBlocksPerThread = 12;/' query.cpp && ./build.sh && ls /path/to/AgentDB/ProbeExp/stores/"
+    ],
+    [
+     375.14,
+     "I'll run against the SF10 and shuffled SF1 stores (stores only, no DuckDB files). For SF10 I'll cross-check the fast path against the generic path; the shuffled store should match the SF1 oracle."
+    ],
+    [
+     380.0,
+     "[tool] Bash P=/path/to/AgentDB/ProbeExp/stores; sed 's/const bool fast = /const bool fast = getenv(\"GENERIC\") ? false : /' query.cpp > /tmp/x/qg"
+    ],
+    [
+     387.73,
+     "The shuffled store matches the oracle, and on SF10 the fast and generic paths agree. Final verification and timings with the current build:"
+    ],
+    [
+     390.99,
+     "[tool] Bash S=/path/to/AgentDB/ProbeExp/stores/agent_sf1; for args in \"MAIL|SHIP|1994-01-01|1995-01-01\" \"TRUCK|AIR|1992-01-01|1999-01-01\" \"REG A"
+    ],
+    [
+     395.96,
+     "Now the report and the final timeline entry."
+    ],
+    [
+     415.44,
+     "[tool] Bash cat > REPORT.md <<'EOF' # t-066b3b (Q12-style, parameterised) \u2014 query compiler report ## Verdict EXACT on the SF1 development store for the default set and 9 ot"
+    ],
+    [
+     426.72,
+     "The query program for template t-066b3b is finished and gives EXACT on the SF1 development store for the default parameters and 9 other sets, at both 1 and 32 threads. That is well past the quick stage's target of default plus three."
+    ],
+    [
+     426.72,
+     "**Correctness**"
+    ],
+    [
+     426.72,
+     "- **Sets tested:** reversed and full date ranges, `$1 = $2`, ship modes that don't exist, empty results and leap days."
+    ],
+    [
+     426.72,
+     "- **Shuffled store:** the shuffled SF1 store (`agent_sf1_shuf`) also gives EXACT."
+    ],
+    [
+     426.72,
+     "- **SF10:** the fast path and the generic fallback give identical output. There is no oracle for SF10, so this is an agreement check, not a proof."
+    ],
+    [
+     426.72,
+     "**Best times** (whole process, warm cache, minimum of 10\u201315 runs; the machine is shared and noisy)"
+    ],
+    [
+     426.72,
+     "| store, parameters | 32 threads | 1 thread |"
+    ],
+    [
+     426.72,
+     "|---|---|---|"
+    ],
+    [
+     426.72,
+     "| SF1, default (MAIL, SHIP, one year) | 0.46 ms | 0.83 ms |"
+    ],
+    [
+     426.72,
+     "| SF1, TRUCK, AIR, all dates | 1.29 ms | 4.45 ms |"
+    ],
+    [
+     426.72,
+     "| SF10, default | 2.76 ms | 10.3 ms |"
+    ],
+    [
+     426.72,
+     "My first correct version took 2.09 ms (32 threads) and 1.93 ms (1 thread) on the default set. The gains came from:"
+    ],
+    [
+     426.72,
+     "- **Static linking:** about 0.45 ms saved."
+    ],
+    [
+     426.72,
+     "- **Opening only the 6 needed columns:** store open went from about 0.6 ms to 0.1 ms. This needed a local copy of `store.h` with a column-subset open and the catalog read in one go."
+    ],
+    [
+     426.72,
+     "- **Fewer threads on small ranges:** at most one thread per 12 blocks of 16,384 rows. On a one-year range, 32 threads were slower than 8."
+    ],
+    [
+     426.72,
+     "Two attempts made it slower and were dropped: prefaulting pages before the scan, and an AVX-512 gather for the order priority (0.80 ms vs 0.53 ms for the scan)."
+    ],
+    [
+     426.72,
+     "**Store facts relied on, each checked when the program runs**"
+    ],
+    [
+     426.72,
+     "- **Column encodings:** the fast path needs `l_shipmode` and `o_orderpriority` stored as 1-byte dictionary codes, the three lineitem dates as 2-byte integers, and per-block min/max on `l_receiptdate`. If any of these differs, a slower general path runs that handles any encoding."
+    ],
+    [
+     426.72,
+     "- **Block skipping:** blocks are skipped using their min/max of `l_receiptdate`, which is valid whatever the row order. The program does not rely on row order, `spread.*`, `clustered_by_order` or `li_offsets`."
+    ],
+    [
+     426.72,
+     "- **Join through `l_orderkey_row`:** this column must exist and be 32-bit, and orders must have the recorded facts `pk=o_orderkey` and `pk_unique=1`. Otherwise it prints `ASSUMPTION VIOLATED` and exits with code 3."
+    ],
+    [
+     426.72,
+     "- **Unresolved order links:** each matching row's order index is bounds-checked, so lineitems that don't point to a real order are dropped, as the inner join requires."
+    ],
+    [
+     426.72,
+     "**Gaps in CATALOG.md**"
+    ],
+    [
+     426.72,
+     "- It doesn't say that opening a store maps every column of every table (about 150 mmaps). That is most of the open cost for a small query."
+    ],
+    [
+     426.72,
+     "- `store.h` reads `catalog.txt` one character at a time, which shows up at sub-millisecond scale."
+    ],
+    [
+     426.72,
+     "- It doesn't state whether a column marked `zone=1` always has its block min/max file."
+    ],
+    [
+     426.72,
+     "- It doesn't say how row-index links behave when the `pk_unique` or `fk_valid` facts fail."
+    ],
+    [
+     426.72,
+     "Everything is in the job directory: `query.cpp`, `store.h`, `build.sh`, `REPORT.md` and `timeline.log`."
+    ],
+    [
+     426.72,
+     "[result] success: 28 turns, 2,127,546 tokens, $1.94"
+    ]
+   ]
+  },
+  "optimize": {
+   "seconds": 1009.5,
+   "cost_usd": 4.131821600000001,
+   "tokens": 4948216,
+   "turns": 48,
+   "result": "success",
+   "model": "claude-opus-5-5",
+   "started": 1795236904.117,
+   "lines": [
+    [
+     1.25,
+     "[tool] Bash ls -la && cat build.sh && cat timeline.log 2>/dev/null; wc -l query.cpp; cat REPORT.md 2>/dev/null | head -80"
+    ],
+    [
+     4.3,
+     "[tool] Bash cat query.cpp && cat params.json && tail -30 agent.log && diff store.h /path/to/AgentDB/ProbeExp/e1_ingest/published/store.h | head "
+    ],
+    [
+     6.01,
+     "[tool] Read /path/to/AgentDB/demo/var/jobs/1121-045502-002/query.cpp"
+    ],
+    [
+     24.61,
+     "[tool] Bash echo \"$(date +%s) start\" >> timeline.log; wc -c /path/to/AgentDB/ProbeExp/e1_ingest/published/CATALOG.md; head -c 600 prompt.md; ech"
+    ],
+    [
+     26.57,
+     "[tool] Read /path/to/AgentDB/ProbeExp/e1_ingest/published/CATALOG.md"
+    ],
+    [
+     28.16,
+     "Read the catalog; now building the existing program and measuring a baseline before optimizing."
+    ],
+    [
+     30.03,
+     "[tool] Bash ./build.sh && S=/path/to/AgentDB/ProbeExp/stores/agent_sf1; ls /path/to/AgentDB/ProbeExp/stores/; ./quer"
+    ],
+    [
+     40.81,
+     "[tool] Bash cat > bench.c <<'EOF' // bench: run argv[2..] N=argv[1] times, print min and median wall time in ms (stdout of child -> /dev/null) #include <spawn.h> #include <"
+    ],
+    [
+     62.56,
+     "[tool] Bash cat /sys/kernel/mm/transparent_hugepage/enabled /sys/kernel/mm/transparent_hugepage/shmem_enabled 2>/dev/null; cat /sys/kernel/debug/fault_around_bytes 2>/dev/n"
+    ],
+    [
+     73.7,
+     "[tool] Bash python3 - <<'EOF' src=open('query.cpp').read() src=src.replace('#include <climits>\\n','#include <climits>\\n#include <time.h>\\nstatic double now(){timespec t;clo"
+    ],
+    [
+     88.04,
+     "[tool] Bash which perf; cat /proc/sys/kernel/perf_event_paranoid; lscpu | grep -i \"mhz\\|model name\""
+    ],
+    [
+     153.1,
+     "[tool] Bash grep -n \"Store(\\|load_catalog\\|mmap\\|open(\\|fopen\\|map_file\\|struct Column\\|struct Table\\|zone_min\\|dict_find\\|dict_value\" store.h | head -60; echo | g++ -march"
+    ],
+    [
+     157.77,
+     "[tool] Read /path/to/AgentDB/demo/var/jobs/1121-045502-002/store.h"
+    ],
+    [
+     224.19,
+     "[tool] Bash sed -n 1,30p store.h && sed -n 86,130p store.h && sed -n 186,224p store.h && cat /path/to/AgentDB/demo/var/jobs/1121-045502-002/chec"
+    ],
+    [
+     240.09,
+     "[tool] Bash cp query.cpp /tmp/query066_orig.cpp && cp store.h /tmp/store066_orig.h && python3 - <<'EOF' p='store.h'; s=open(p).read() s=s.replace(''' bool wanted(const std:"
+    ],
+    [
+     271.77,
+     "[tool] Bash python3 - <<'EOF' p='query.cpp'; s=open(p).read() old_open=''' adb::Store st(argv[1], {\"lineitem/l_shipmode\", \"lineitem/l_shipdate\", \"lineitem/l_commitdate\", \"l"
+    ],
+    [
+     303.79,
+     "Both EXACT. Timing it:"
+    ],
+    [
+     305.6,
+     "[tool] Bash S=/path/to/AgentDB/ProbeExp/stores/agent_sf1; for T in 32 1; do echo \"T=$T\"; ./bench 30 ./query $S $T MAIL SHIP 1994-01-01 1995-01-0"
+    ],
+    [
+     315.49,
+     "[tool] Bash cat > /tmp/instr066.py <<'EOF' import sys src=open(sys.argv[1]).read() def rep(a,b): global src assert a in src, a[:60] src=src.replace(a,b,1) rep('#include <cl"
+    ],
+    [
+     328.19,
+     "[tool] Bash cat params.json; echo; cat template.sql | head -12"
+    ],
+    [
+     353.43,
+     "[tool] Bash cd /tmp && cat > /tmp/thr066.cpp <<'EOF' #include <thread> #include <vector> #include <cstdio> #include <time.h> #include <pthread.h> #include <atomic> static d"
+    ],
+    [
+     356.08,
+     "[tool] Bash cd /tmp && sed -i 's/#include <atomic>/#include <atomic>\\n#include <cstdlib>/' thr066.cpp && g++ -O2 -static -pthread -o thr066 thr066.cpp && for i in 1 2 3; do"
+    ],
+    [
+     381.77,
+     "Thread creation turns out to be expensive (~12 \u00b5s per `std::thread`, ~380 \u00b5s for 31 threads; ~7 \u00b5s with preallocated stacks). Comparing old vs new kernel at 1 thread more carefully first:"
+    ],
+    [
+     384.58,
+     "[tool] Bash mkdir -p /tmp/q066old && cp /tmp/query066_orig.cpp /tmp/q066old/query.cpp && cp /tmp/store066_orig.h /tmp/q066old/store.h && g++ -O3 -march=native -std=c++17 -p"
+    ],
+    [
+     425.21,
+     "[tool] Bash python3 - <<'EOF' p='query.cpp'; s=open(p).read() def rep(a,b): global s assert a in s, a[:70] s=s.replace(a,b,1) # thread pool helpers rep('''struct Counts { i"
+    ],
+    [
+     429.78,
+     "Correct. Now tuning blocks-per-thread with a temporary env override:"
+    ],
+    [
+     432.89,
+     "[tool] Bash sed 's/ const int64_t kMinBlocksPerThread = 12;/ const int64_t kMinBlocksPerThread = getenv(\"MINB\") ? atoi(getenv(\"MINB\")) : 12;/' query.cpp > qtune.cpp && g++ "
+    ],
+    [
+     438.05,
+     "Thread fix: full range 1.19 \u2192 ~0.78 ms, default 0.42 \u2192 ~0.33 ms at 32T. Setting 8 blocks/thread. Now breaking down the remaining ~0.1 ms store-open cost:"
+    ],
+    [
+     440.25,
+     "[tool] Bash sed -i 's/ const int64_t kMinBlocksPerThread = 12;/ const int64_t kMinBlocksPerThread = 8;/' query.cpp && S=/path/to/AgentDB/ProbeEx"
+    ],
+    [
+     448.82,
+     "[tool] Bash mkdir -p /tmp/q066i && python3 - <<'EOF' s=open('store.h').read() s=s.replace('namespace adb {','#include <time.h>\\ninline double adb_now(){timespec t;clock_get"
+    ],
+    [
+     454.3,
+     "[tool] Bash python3 - <<'EOF' s=open('/tmp/instr066.py').read() s=s.replace(\"\"\"rep(''' std::vector<std::thread> th; for (int t = 1; t < nt; t++) th.emplace_back(worker, t);"
+    ],
+    [
+     465.73,
+     "[tool] Bash cd /tmp/q066i && sed -i 's| fprintf(stderr,\"maps %d: %.3f ms\\\\n\", g_nmap, g_map_ms);| fprintf(stderr,\"maps %d: %.3f ms; catalog read done at +%.3f; parse end +%"
+    ],
+    [
+     495.69,
+     "[tool] Read /path/to/AgentDB/demo/var/jobs/1121-045502-002/query.cpp"
+    ],
+    [
+     527.65,
+     "[tool] Bash python3 - <<'EOF' p='query.cpp'; s=open(p).read() def rep(a,b): global s assert a in s, a[:70] s=s.replace(a,b,1) loader=r''' // ---- Minimal store opener -----"
+    ],
+    [
+     538.4,
+     "Default at 32T now ~0.28 ms (from 0.53 at the start of this stage). Logging `first_correct` and running a randomized correctness sweep (1 and 32 threads, edge cases):"
+    ],
+    [
+     545.75,
+     "[tool] Bash echo \"$(date +%s) first_correct\" >> timeline.log && S=/path/to/AgentDB/ProbeExp/stores/agent_sf1 && python3 - <<'EOF' import random,"
+    ],
+    [
+     555.53,
+     "All 24 EXACT. Cross-checking against the previous (validated) program on the shuffled SF1, SF3 and SF10 stores:"
+    ],
+    [
+     559.09,
+     "[tool] Bash P=/path/to/AgentDB/ProbeExp/stores; n=0; bad=0; for st in agent_sf1_shuf agent_sf3 agent_sf10; do for a in \"MAIL SHIP 1994-01-01 199"
+    ],
+    [
+     565.61,
+     "Identical on all 30 comparisons. Current timings:"
+    ],
+    [
+     569.59,
+     "[tool] Bash P=/path/to/AgentDB/ProbeExp/stores; for T in 32 1; do echo \"T=$T\"; ./bench 25 ./query $P/agent_sf1 $T MAIL SHIP 1994-01-01 1995-01-0"
+    ],
+    [
+     587.28,
+     "[tool] Bash grep -n \"int64_t b0 = b \\* BR, b1 = std::min(nL, b0 + BR);\" query.cpp | head -3 && python3 - <<'EOF' s=open('query.cpp').read() a=''' int64_t b0 = b * BR, b1 = "
+    ],
+    [
+     622.23,
+     "Per-block populate is clearly worse at 32T (0.30 \u2192 0.55 ms), confirming the earlier finding; dropped. Checking whether SF10 is bandwidth-bound (thread scaling):"
+    ],
+    [
+     624.43,
+     "[tool] Bash P=/path/to/AgentDB/ProbeExp/stores; for T in 8 16 24 32; do echo -n \"SF10 default T=$T: \"; ./bench 12 ./query $P/agent_sf10 $T MAIL "
+    ],
+    [
+     678.41,
+     "[tool] Bash cp query.cpp /tmp/q066i/query_v3.cpp && python3 - <<'EOF' p='query.cpp'; s=open(p).read() for q in range(4): sh = '' if q==0 else f' >> {16*q}' a=f'_mm512_maskz"
+    ],
+    [
+     683.3,
+     "The patch didn't apply (first mask lacks parentheses), so both binaries were identical; that run mainly shows the noise (1T full: 3.1 to 5.2 ms for the same binary). Applying it correctly:"
+    ],
+    [
+     689.02,
+     "[tool] Bash python3 - <<'EOF' p='query.cpp'; s=open(p).read() reps=[('(__mmask16)lm, okr + i)','(__mmask16)g, okr + i)')]+[(f'(__mmask16)(lm >> {16*q}), okr + i + {16*q})',"
+    ],
+    [
+     695.26,
+     "No gain (the prefetcher fetches those lines anyway); reverting. Checking whether SF10's flat scaling is faults or DRAM bandwidth (cold vs warm scan in one process):"
+    ],
+    [
+     700.52,
+     "[tool] Bash cp /tmp/q066i/query_v3.cpp query.cpp && ./build.sh && python3 - <<'EOF' s=open('query.cpp').read() s=s.replace('#include <climits>\\n','#include <climits>\\n#incl"
+    ],
+    [
+     802.83,
+     "[tool] Bash grep -n \"open_column(\\|static void open_column\\|if (zone) {\\|f_OP = l.substr\\|fact orders pk_unique=\\|const bool okrSorted\\|auto hit = \\[&\\]\\|for (int64_t i = b"
+    ],
+    [
+     805.05,
+     "[tool] Read /path/to/AgentDB/demo/var/jobs/1121-045502-002/query.cpp"
+    ],
+    [
+     840.21,
+     "[tool] Bash cp query.cpp /tmp/q066i/query_v3b.cpp && python3 - <<'EOF' p='query.cpp'; s=open(p).read() def rep(a,b): global s assert s.count(a)==1, a[:70] s=s.replace(a,b,1"
+    ],
+    [
+     845.03,
+     "EXACT on all three. Verifying the offsets path is actually taken (not silently falling back), then timing against the previous version:"
+    ],
+    [
+     851.49,
+     "[tool] Bash python3 - <<'EOF' s=open('query.cpp').read() s=s.replace('if (cLast == okr[iLast]) { tot1 += bt1;','if (cLast == okr[iLast]) { g_offN++; tot1 += bt1;',1) s=s.re"
+    ],
+    [
+     892.51,
+     "[tool] Bash python3 - <<'EOF' p='query.cpp'; s=open(p).read() def rep(a,b): global s assert s.count(a)==1, a[:70] s=s.replace(a,b,1) rep(''' int64_t c = useOff ? okr[b0] : "
+    ],
+    [
+     912.47,
+     "[tool] Bash python3 - <<'EOF' s=open('query.cpp').read() a=' const bool useOff = offFacts &&' assert a in s s=s.replace(a,' const bool useOff = !getenv(\"NOOFF\") && offFacts"
+    ],
+    [
+     938.88,
+     "All pass: 29 oracle sets, 104 cross-store comparisons, and both forced fallback paths. Final timings:"
+    ],
+    [
+     942.63,
+     "[tool] Bash mv bench bench.c /tmp/q066i/ 2>/dev/null; rm -f qt qtune; B=/tmp/q066i/bench; P=/path/to/AgentDB/ProbeExp/stores; for T in 32 1; do "
+    ],
+    [
+     953.67,
+     "[tool] Bash cp /path/to/AgentDB/ProbeExp/e1_ingest/published/store.h store.h && ./build.sh 2>&1 | grep -E \"error|warning\"; P=/home/user/data/pr"
+    ],
+    [
+     985.76,
+     "[tool] Write /path/to/AgentDB/demo/var/jobs/1121-045502-002/REPORT.md"
+    ],
+    [
+     990.9,
+     "[tool] Bash P=/path/to/AgentDB/ProbeExp/stores; ./query $P/agent_sf1 100 TRUCK AIR 1990-01-01 2000-01-01 > /tmp/o_066.txt; echo \"rc=$? $(python3"
+    ],
+    [
+     1008.25,
+     "The optimized program gives exact results on the development store, and it is faster than the previous stage's program in every configuration I timed except SF10 default at 32 threads, which is level. The full-range query runs about twice as fast at both 32 and 1 thread."
+    ],
+    [
+     1008.25,
+     "**Verdict:**"
+    ],
+    [
+     1008.25,
+     "- **Dev store:** EXACT for 29 parameter sets against the oracle, at 1, 3, 4, 7, 32 and 100 threads. They include `$1 = $2`, ship modes that don't exist, empty strings, `$3 > $4`, ranges from 1900 to 2100, one-day ranges and empty results."
+    ],
+    [
+     1008.25,
+     "- **Other stores:** output is byte-identical to the previous stage's program on `agent_sf1_shuf`, `agent_sf3` and `agent_sf10` (104 runs, including both forced fallback paths). The fallback paths are also EXACT against the oracle."
+    ],
+    [
+     1008.25,
+     "**Best times** (whole process, warm cache, minimum of several runs; the shared machine was noisy):"
+    ],
+    [
+     1008.25,
+     "| query | 32 threads, before \u2192 now | 1 thread, before \u2192 now |"
+    ],
+    [
+     1008.25,
+     "|---|---|---|"
+    ],
+    [
+     1008.25,
+     "| SF1 default (MAIL, SHIP, 1 year) | 0.41\u20130.53 \u2192 **0.27 ms** | 0.83\u20130.90 \u2192 **0.52 ms** |"
+    ],
+    [
+     1008.25,
+     "| SF1 one quarter | 0.37 \u2192 **0.25 ms** | 0.43 \u2192 **0.31 ms** |"
+    ],
+    [
+     1008.25,
+     "| SF1 all dates | 1.19\u20131.37 \u2192 **0.70 ms** | 4.2\u20134.4 \u2192 **2.1 ms** |"
+    ],
+    [
+     1008.25,
+     "| SF10 default | 2.1\u20132.9 \u2192 **2.1\u20132.7 ms** (level) | 13.3 \u2192 **8.9\u201310.2 ms** |"
+    ],
+    [
+     1008.25,
+     "| SF10 all dates | 14.5 \u2192 **11.1 ms** | not measured |"
+    ],
+    [
+     1008.25,
+     "An empty process costs 0.085 ms on the same benchmark."
+    ],
+    [
+     1008.25,
+     "**What made it faster:**"
+    ],
+    [
+     1008.25,
+     "1. **New scan loop:** handles 64 rows per step with AVX-512 and counts matches without per-row branches."
+    ],
+    [
+     1008.25,
+     "2. **Cheaper thread start:** threads start from preallocated stacks and spawn each other in a tree. A normal `std::thread` cost about 12 \u00b5s each, so 31 threads took about 0.38 ms."
+    ],
+    [
+     1008.25,
+     "3. **Cheaper store open:** reads only the catalog lines it needs, cutting the open from about 0.1 ms to about 0.03 ms."
+    ],
+    [
+     1008.25,
+     "4. **Order priority from `orders.li_offsets`:** this avoids reading `l_orderkey_row`, which was 4 of the 11 bytes read per row. It matters because SF10 at 32 threads is limited by memory bandwidth."
+    ],
+    [
+     1008.25,
+     "Pre-loading pages before the scan made things slower (0.30 \u2192 0.55 ms), confirming the previous stage's finding, so I dropped it."
+    ],
+    [
+     1008.25,
+     "**Store facts relied on, and how they are checked:**"
+    ],
+    [
+     1008.25,
+     "- **Column encodings and widths** are read from the catalog at run time. If they don't match what the fast path needs, a general path runs instead."
+    ],
+    [
+     1008.25,
+     "- **Zone maps** on `l_receiptdate` and `l_shipmode` skip blocks; they are exact per block, so this is valid on any store."
+    ],
+    [
+     1008.25,
+     "- **`orders` key facts** (`pk=o_orderkey`, `pk_unique=1`): if either is missing, the program prints `ASSUMPTION VIOLATED` and exits 3. The same happens if `l_orderkey_row` is missing or not int32."
+    ],
+    [
+     1008.25,
+     "- **The `li_offsets` path** is used only when the `orders.li_offsets=1` and `lineitem.clustered_by_order=1` facts hold and the column has the right type and length. Each block also checks itself at the end; if the check fails, that block is recounted with the second path."
+    ],
+    [
+     1008.25,
+     "- **The second path** uses `l_orderkey_row` and is used only if the catalog marks that column as sorted. Each 64-row chunk also checks its own range, and falls back to a per-row lookup with bounds checks."
+    ],
+    [
+     1008.25,
+     "**Main gaps in CATALOG.md:**"
+    ],
+    [
+     1008.25,
+     "- Opening the store through `adb::Store` costs about 0.1 ms, which is a third of a 0.3 ms query. It needs a cheap way to open just a few columns."
+    ],
+    [
+     1008.25,
+     "- The performance guide doesn't warn that starting threads is the main cost at 32 threads for sub-millisecond queries."
+    ],
+    [
+     1008.25,
+     "- It says `li_offsets` is non-decreasing but doesn't mark that as a verified fact or a format guarantee. It also doesn't say whether `clustered_by_order=1` guarantees that each lineitem's order row matches its `li_offsets` range."
+    ],
+    [
+     1008.25,
+     "- It doesn't mention that scans at SF10 are limited by memory bandwidth (about 50 GB/s), so bytes read per row matter more than instructions."
+    ],
+    [
+     1008.25,
+     "I restored the published `store.h`, since `query.cpp` no longer uses its `Store` class; my benchmark tools are in `/tmp`. Files are in `/path/to/AgentDB/demo/var/jobs/1121-045502-002/`:"
+    ],
+    [
+     1008.25,
+     "- query.cpp"
+    ],
+    [
+     1008.25,
+     "- REPORT.md"
+    ],
+    [
+     1008.25,
+     "- timeline.log"
+    ],
+    [
+     1008.25,
+     "[result] success: 48 turns, 4,948,216 tokens, $4.13"
+    ]
+   ]
+  }
+ },
+ "recorded": 1795236474.102
+}

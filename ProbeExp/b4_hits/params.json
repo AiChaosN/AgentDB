@@ -1,0 +1,7 @@
+{
+ "h1": {"default": ["2013-07-01", "2013-07-31"], "doc": "$1 first date, $2 last date (inclusive); any valid dates, possibly outside the data or an empty range"},
+ "h2": {"default": ["2"], "doc": "$1 SearchEngineID, an integer in -32768..32767 (may not occur in the data)"},
+ "h3": {"default": ["google"], "doc": "$1 substring of URL: 1 to 20 printable ASCII characters, no TAB and no backslash (may match nothing or almost everything)"},
+ "h4": {"default": ["62", "2013-07-01", "2013-07-31"], "doc": "$1 CounterID (32-bit integer, may not occur), $2 first date, $3 last date (inclusive)"},
+ "h5": {"default": [], "doc": "no parameters"}
+}

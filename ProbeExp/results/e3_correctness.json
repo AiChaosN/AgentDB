@@ -1,0 +1,39 @@
+{
+ "started": "2026-11-19 01:20:43",
+ "loadavg_start": [
+  6.88818359375,
+  9.36962890625,
+  10.2548828125
+ ],
+ "correctness": {
+  "sf1_1M_s2": {
+   "load_exit": 0,
+   "run_exit": 0,
+   "results_equal": true,
+   "dump_equal": true,
+   "load_s": 0.489,
+   "run_s": 0.796,
+   "stderr": ""
+  },
+  "sf1shuf_200k_s3": {
+   "load_exit": 0,
+   "run_exit": 0,
+   "results_equal": true,
+   "dump_equal": true,
+   "load_s": 0.637,
+   "run_s": 0.234,
+   "stderr": ""
+  },
+  "sf3_300k_s4": {
+   "load_exit": 0,
+   "run_exit": 0,
+   "results_equal": true,
+   "dump_equal": true,
+   "load_s": 1.59,
+   "run_s": 0.375,
+   "stderr": ""
+  }
+ },
+ "timing": {},
+ "finished": "2026-11-19 01:20:51"
+}

@@ -1,0 +1,58 @@
+{
+ "family": "pumps",
+ "template": "u1",
+ "template_id": "403cad8de221",
+ "var": "/path/to/AgentDB/ProbeExp/b3_pumps/p3_runs/0677bad8a5",
+ "wall_seconds": 1401.1,
+ "status": "optimized",
+ "model": "opus",
+ "budget_usd": 5.0,
+ "jobs": [
+  {
+   "id": "1123-033611-001",
+   "stage": "quick",
+   "status": "done",
+   "seconds": 432.051,
+   "agent_seconds": 429.445,
+   "cost_usd": 1.8111826,
+   "tokens": 1351696,
+   "turns": 17,
+   "agent_result": "success",
+   "models": [
+    "claude-opus-5-5"
+   ],
+   "error": null,
+   "dir": "/path/to/AgentDB/ProbeExp/b3_pumps/p3_runs/0677bad8a5/jobs/1123-033611-001",
+   "started": 1795404971.4852173,
+   "finished": 1795405403.536012,
+   "verified": true,
+   "verify_counts": {
+    "EXACT": 18
+   },
+   "verify_seconds": 0.065
+  },
+  {
+   "id": "1123-034323-002",
+   "stage": "optimize",
+   "status": "done",
+   "seconds": 967.681,
+   "agent_seconds": 961.871,
+   "cost_usd": 3.2654419999999997,
+   "tokens": 3023807,
+   "turns": 32,
+   "agent_result": "success",
+   "models": [
+    "claude-opus-5-5"
+   ],
+   "error": null,
+   "dir": "/path/to/AgentDB/ProbeExp/b3_pumps/p3_runs/0677bad8a5/jobs/1123-034323-002",
+   "started": 1795405403.5361075,
+   "finished": 1795406371.2168715,
+   "verified": true,
+   "verify_counts": {
+    "EXACT": 18
+   },
+   "verify_seconds": 0.094
+  }
+ ]
+}

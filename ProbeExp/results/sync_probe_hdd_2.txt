@@ -1,0 +1,16 @@
+prealloc+fdatasync      128 B/commit    1.875 ms/commit     533 commits/s
+prealloc+fdatasync     4096 B/commit    7.354 ms/commit     136 commits/s
+prealloc+fdatasync    32768 B/commit    7.702 ms/commit     130 commits/s
+mmap+fdatasync          128 B/commit    3.970 ms/commit     252 commits/s
+mmap+fdatasync         4096 B/commit    3.921 ms/commit     255 commits/s
+mmap+fdatasync        32768 B/commit    3.777 ms/commit     265 commits/s
+append+fdatasync        128 B/commit    7.494 ms/commit     133 commits/s
+append+fdatasync       4096 B/commit   11.121 ms/commit      90 commits/s
+append+fdatasync      32768 B/commit    3.607 ms/commit     277 commits/s
+append+fsync            128 B/commit    6.537 ms/commit     153 commits/s
+append+fsync           4096 B/commit    5.882 ms/commit     170 commits/s
+append+fsync          32768 B/commit    3.461 ms/commit     289 commits/s
+prealloc+fsync          128 B/commit    3.851 ms/commit     260 commits/s
+prealloc+fsync         4096 B/commit    3.491 ms/commit     286 commits/s
+prealloc+fsync        32768 B/commit    3.561 ms/commit     281 commits/s
+append 6x4120+fsync       0 B/commit   22.907 ms/commit      44 commits/s

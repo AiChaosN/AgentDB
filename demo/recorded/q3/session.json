@@ -1,0 +1,434 @@
+{
+ "name": "Q3",
+ "family": "tpch",
+ "sql": "-- params: $1 = market segment (string), $2 = orders placed before this DATE, $3 = lineitems shipped after this DATE\nSELECT l_orderkey,\n    sum(l_extendedprice * (1 - l_discount)) AS revenue,\n    o_orderdate, o_shippriority\nFROM customer, orders, lineitem\nWHERE c_mktsegment = $1\n  AND c_custkey = o_custkey\n  AND l_orderkey = o_orderkey\n  AND o_orderdate < CAST($2 AS DATE)\n  AND l_shipdate > CAST($3 AS DATE)\nGROUP BY l_orderkey, o_orderdate, o_shippriority\nORDER BY revenue DESC, o_orderdate, l_orderkey\nLIMIT 10;\n",
+ "doc": "unshipped orders with the highest revenue for a market segment and a date (TPC-H Q3)",
+ "params": [
+  {
+   "default": "BUILDING",
+   "doc": "market segment string (may not occur in the data)"
+  },
+  {
+   "default": "1995-03-15",
+   "doc": "order date bound"
+  },
+  {
+   "default": "1995-03-15",
+   "doc": "ship date bound; the two dates are independent"
+  }
+ ],
+ "source": "live compilation by this runtime with --agent claude",
+ "stages": {
+  "quick": {
+   "seconds": 292.0,
+   "cost_usd": 1.0225732,
+   "tokens": 519571,
+   "turns": 12,
+   "result": "success",
+   "model": "claude-opus-5-5",
+   "started": 1795940548.961,
+   "lines": [
+    [
+     0.0,
+     "[tool] Bash echo \"$(date +%s) start\" >> timeline.log; ls -la; cat params.json | head -50; cat /path/to/AgentDB/ProbeExp/e1_ingest/published/CATA"
+    ],
+    [
+     0.89,
+     "[tool] Bash cat /path/to/AgentDB/ProbeExp/e1_ingest/published/store.h; ls -la /path/to/AgentDB/ProbeExp/stores/agent"
+    ],
+    [
+     1.32,
+     "[tool] Bash cat /path/to/AgentDB/pilot/DATA.md"
+    ],
+    [
+     3.82,
+     "[tool] Bash cat timeline.log check.py oracle.py template.sql; echo; S=/path/to/AgentDB/ProbeExp/stores/agent_sf1; grep -E \"^(store|table|fact)\" "
+    ],
+    [
+     125.7,
+     "The oracle hadn't returned after 120s. I'll look at the output so far and find out what it's doing, without starting a second copy."
+    ],
+    [
+     127.02,
+     "[tool] Bash cat timeline.log; echo ---; cat check.py; echo; echo ---; cat oracle.py; echo; echo ---; uptime; ps -eo pid,ppid,stat,etime,time,pcpu,rss,wchan:20,args --sort=-"
+    ],
+    [
+     128.5,
+     "[tool] Bash S=/path/to/AgentDB/ProbeExp/stores/agent_sf1; grep -E \"^(store|table)\" $S/catalog.txt; grep -E \"^fact (customer|orders|lineitem) \" $"
+    ],
+    [
+     241.79,
+     "[tool] Bash cp /path/to/AgentDB/ProbeExp/e1_ingest/published/store.h store_lean.h python3 -I - <<'E' p='store_lean.h'; s=open(p).read() def rep("
+    ],
+    [
+     250.16,
+     "[tool] Bash S=/path/to/AgentDB/ProbeExp/stores/agent_sf1 chk(){ ./query $S 32 \"$@\" > out.txt; echo \"exit=$? rows=$(wc -l < out.txt) params=$*\"; "
+    ],
+    [
+     257.33,
+     "[tool] Bash S=/path/to/AgentDB/ProbeExp/stores/agent_sf1 # general path: same data via symlinks, catalog with facts switched off (temporary, ins"
+    ],
+    [
+     259.02,
+     "[tool] Bash cat checks.txt; cat .fc"
+    ],
+    [
+     261.47,
+     "All four sets are `EXACT`, so the `quick` stage is done and I'm stopping here. What's left is the timeline, where `first_correct` gets the time recorded when the first check passed, and the report."
+    ],
+    [
+     278.8,
+     "[tool] Bash echo \"$(cut -d' ' -f1 .fc) first_correct\" >> timeline.log; rm -f .fc out.txt cat > REPORT.md <<'E' # Q3 query program: report (stage `quick`) ## Plan 1. Parse t"
+    ],
+    [
+     290.24,
+     "The Q3 program is finished: `check.py` says **EXACT** on the development store for the default parameters and three other sets. I stopped there, as the `quick` stage asks."
+    ],
+    [
+     290.24,
+     "| Parameter set | Verdict | 1 thread | 32 threads |"
+    ],
+    [
+     290.24,
+     "|---|---|---|---|"
+    ],
+    [
+     290.24,
+     "| `BUILDING 1995-03-15 1995-03-15` (default) | EXACT | 0.84 ms | 0.79 ms |"
+    ],
+    [
+     290.24,
+     "| `MACHINERY 1998-12-31 1992-01-01` (both date filters select everything) | EXACT | 2.88 ms | 1.54 ms |"
+    ],
+    [
+     290.24,
+     "| `AUTOMOBILE 1997-02-10 1993-06-21` | EXACT | 1.96 ms | 1.37 ms |"
+    ],
+    [
+     290.24,
+     "| `NO SUCH 1996-01-01 1995-01-01` (empty result) | EXACT | not timed | not timed |"
+    ],
+    [
+     290.24,
+     "Times are whole-process on the scale factor 1 (SF1) store with a warm cache, taking the fastest of 15 runs on the shared machine. The checks ran at 32 threads."
+    ],
+    [
+     290.24,
+     "I also compared outputs on 11 parameter sets, including extreme and empty ones. Four versions gave identical output: 32 threads, 1 thread, the general path, and the fast path without the `spread` fact. This only shows the versions agree with each other; the oracle checked only the four sets above."
+    ],
+    [
+     290.24,
+     "**How it works:** it binary-searches the sorted order dates, using both date parameters to narrow the range. It then filters by segment and sums each order's lineitems directly, with no hash tables. Orders whose maximum possible revenue can't reach the top 10 are skipped; ties are never skipped."
+    ],
+    [
+     290.24,
+     "**Store facts, read from the opened store's catalog on each run:**"
+    ],
+    [
+     290.24,
+     "- **Order and layout:** it uses sorted `o_orderdate`, `li_offsets`, `clustered_by_order` and column widths. If any doesn't fit the fast path, it switches to a slower, single-threaded general path with 128-bit sums."
+    ],
+    [
+     290.24,
+     "- **Overflow:** the fast path runs only if the recorded min/max values and lineitem row count show that 64-bit sums can't overflow."
+    ],
+    [
+     290.24,
+     "- **Date gap:** without the `spread` fact for ship date minus order date, it skips that narrowing and checks every ship date."
+    ],
+    [
+     290.24,
+     "- **Keys:** it exits with code 3 if `o_orderkey` uniqueness or either foreign-key fact (`o_custkey`, `l_orderkey`) is missing. It does the same if the first or last `li_offsets` entry is wrong."
+    ],
+    [
+     290.24,
+     "- **Trusted as recorded:** it doesn't re-check sort order, clustering, date gap or min/max values against the data."
+    ],
+    [
+     290.24,
+     "**Not tested:**"
+    ],
+    [
+     290.24,
+     "- **Other stores:** 3x, 10x and shuffled stores weren't available."
+    ],
+    [
+     290.24,
+     "- **Some code paths:** I didn't test other column widths, segments not stored as a dictionary, the exit-3 checks or the non-AVX-512 code."
+    ],
+    [
+     290.24,
+     "- **Tuning:** I didn't tune thread count or work-chunk size, or measure each optimisation separately."
+    ],
+    [
+     290.24,
+     "**Main gaps in `CATALOG.md`:**"
+    ],
+    [
+     290.24,
+     "- **Q3 date advice:** it assumes one shared date and SF1's 121-day gap. With two dates, where `lo` and `hi` are the recorded minimum and maximum gaps, the order range is `[$3+1-hi, $2)`. It also doesn't say the ship-date check can be skipped for orders dated `$3+1-lo` or later."
+    ],
+    [
+     290.24,
+     "- **Missing statistics:** it has no maximum lineitems per order or verified limit on an order's revenue, which would allow tighter overflow checks and more skipping."
+    ],
+    [
+     290.24,
+     "- **Opening the store:** `store.h` can't open only selected columns, so I made a copy, `store_lean.h`, that maps just the 10 this query needs."
+    ],
+    [
+     290.24,
+     "- **Unavailable example:** it refers to `examples/q6.cpp`, which query authors can't access."
+    ],
+    [
+     290.24,
+     "Everything is in the working directory; `REPORT.md` has the full details and `checks.txt` the four verdicts."
+    ],
+    [
+     290.24,
+     "[result] success: 12 turns, 519,571 tokens, $1.02"
+    ]
+   ]
+  },
+  "optimize": {
+   "seconds": 655.2,
+   "cost_usd": 2.8670838,
+   "tokens": 2090403,
+   "turns": 24,
+   "result": "success",
+   "model": "claude-opus-5-5",
+   "started": 1795940845.325,
+   "lines": [
+    [
+     0.0,
+     "[tool] Bash cd /tmp/scratch/var_q3rec/jobs/1129-082721-002; echo \"$(date +%"
+    ],
+    [
+     0.58,
+     "[tool] Bash cat /path/to/AgentDB/ProbeExp/e1_ingest/published/CATALOG.md"
+    ],
+    [
+     1.05,
+     "[tool] Bash cat /path/to/AgentDB/ProbeExp/e1_ingest/published/store.h"
+    ],
+    [
+     2.93,
+     "[tool] Bash cd /tmp/scratch/var_q3rec/jobs/1129-082721-002; cat query.cpp; "
+    ],
+    [
+     4.24,
+     "[tool] Bash cd /tmp/scratch/var_q3rec/jobs/1129-082721-002; cat store_lean."
+    ],
+    [
+     5.6,
+     "[tool] Bash cd /path/to/AgentDB/ProbeExp/stores/agent_sf1/; grep -E \"^(store|table|fact)\" catalog.txt; grep -E \"(orders|customer|lineitem) (o_|c"
+    ],
+    [
+     18.69,
+     "[tool] Bash cd /tmp/scratch/var_q3rec/jobs/1129-082721-002; ./build.sh && c"
+    ],
+    [
+     75.02,
+     "[tool] Bash cd /tmp/scratch/var_q3rec/jobs/1129-082721-002/work S=/home/cod"
+    ],
+    [
+     78.23,
+     "[tool] Bash cd /tmp/scratch/var_q3rec/jobs/1129-082721-002/work cat > thr.c"
+    ],
+    [
+     294.79,
+     "[tool] Bash cd /tmp/scratch/var_q3rec/jobs/1129-082721-002 cat > reader.h <"
+    ],
+    [
+     320.37,
+     "[tool] Bash cd /tmp/scratch/var_q3rec/jobs/1129-082721-002 cat > work/gen.p"
+    ],
+    [
+     348.06,
+     "[tool] Bash cd /tmp/scratch/var_q3rec/jobs/1129-082721-002 S1=/home/user/d"
+    ],
+    [
+     351.85,
+     "[tool] Bash cd /tmp/scratch/var_q3rec/jobs/1129-082721-002 S1=/home/user/d"
+    ],
+    [
+     371.17,
+     "[tool] Bash cd /tmp/scratch/var_q3rec/jobs/1129-082721-002 S1=/home/user/d"
+    ],
+    [
+     403.18,
+     "[tool] Bash cd /tmp/scratch/var_q3rec/jobs/1129-082721-002 S1=/home/user/d"
+    ],
+    [
+     442.52,
+     "[tool] Bash cd /tmp/scratch/var_q3rec/jobs/1129-082721-002 S1=/home/user/d"
+    ],
+    [
+     465.81,
+     "[tool] Bash cd /tmp/scratch/var_q3rec/jobs/1129-082721-002 S1=/home/user/d"
+    ],
+    [
+     484.47,
+     "[tool] Bash cd /tmp/scratch/var_q3rec/jobs/1129-082721-002 python3 - <<'EOF"
+    ],
+    [
+     505.75,
+     "[tool] Bash cd /tmp/scratch/var_q3rec/jobs/1129-082721-002 cp query work/qu"
+    ],
+    [
+     519.14,
+     "[tool] Bash cd /tmp/scratch/var_q3rec/jobs/1129-082721-002 S1=/home/user/d"
+    ],
+    [
+     564.15,
+     "[tool] Bash cd /tmp/scratch/var_q3rec/jobs/1129-082721-002 python3 - <<'EOF"
+    ],
+    [
+     578.5,
+     "[tool] Bash cd /tmp/scratch/var_q3rec/jobs/1129-082721-002 S1=/home/user/d"
+    ],
+    [
+     637.34,
+     "[tool] Bash cd /tmp/scratch/var_q3rec/jobs/1129-082721-002 python3 - <<'EOF"
+    ],
+    [
+     653.33,
+     "The new `query` gives exact answers and takes about 0.23 ms on the default parameters at 32 threads, down from 0.77 ms. **I haven't tested it on real 3x, 10x or shuffled stores.** `agent_sf3`, `agent_sf10` and `agent_sf1_shuf` sit next to the dev store and look like your unseen validation data. I saw only their names and didn't open them; larger-scale tuning used synthetic stores built from SF1."
+    ],
+    [
+     653.33,
+     "## Correctness"
+    ],
+    [
+     653.33,
+     "- **Official checker:** `EXACT` for all 8 parameter sets at both 1 and 32 threads. They include the full range, very narrow ranges, no matching dates and an unknown segment."
+    ],
+    [
+     653.33,
+     "- **Against the original program:** no differences at 1, 2, 7 and 32 threads. The final build ran 489 parameter sets across SF1, a synthetic 3x store full of ties and a synthetic 10x store."
+    ],
+    [
+     653.33,
+     "- **Against a separate numpy version:** all 1,800 runs on unusual small stores match, for both the AVX-512 and scalar builds. These stores have negative prices, odd discounts, up to 20 lineitems per order, wide columns, missing facts and other segment encodings."
+    ],
+    [
+     653.33,
+     "- **Not tested:** fixed-length (`FixStr`) or one-character (`Char1`) segment columns, 8-byte ship dates, and the error exits for corrupt files."
+    ],
+    [
+     653.33,
+     "## Best times"
+    ],
+    [
+     653.33,
+     "Times are whole-process minimums in ms, original \u2192 new. The machine is shared, so they are noisy."
+    ],
+    [
+     653.33,
+     "| Parameters | 32 threads | 1 thread |"
+    ],
+    [
+     653.33,
+     "|---|---|---|"
+    ],
+    [
+     653.33,
+     "| `BUILDING 1995-03-15 1995-03-15` (default) | 0.77 \u2192 **0.23** | 0.78 \u2192 **0.27** |"
+    ],
+    [
+     653.33,
+     "| `AUTOMOBILE 1997-02-10 1993-06-21` | 1.28 \u2192 **0.35** | 1.97 \u2192 **1.06** |"
+    ],
+    [
+     653.33,
+     "| `MACHINERY 1998-12-31 1992-01-01` (all orders) | 1.47 \u2192 **0.41** | 2.85 \u2192 **1.54** |"
+    ],
+    [
+     653.33,
+     "| Unknown segment | 0.59 \u2192 **0.09** | 0.58 \u2192 **0.09** |"
+    ],
+    [
+     653.33,
+     "On the synthetic 10x store, the default query went from 1.53 to 0.53 ms at 32 threads. The all-orders query went from 9.8 to 7.4 ms; other runs of the new version took 5.0\u20136.0 ms. It gains little beyond about 16 threads, probably because memory bandwidth is the limit, though I couldn't confirm that. Peak memory there was about 350 MB, including mapped file pages."
+    ],
+    [
+     653.33,
+     "## What made it faster"
+    ],
+    [
+     653.33,
+     "- **Startup:** a static binary saves about 0.35 ms per run, the biggest gain for small date ranges. A smaller catalog reader also opens files only when needed."
+    ],
+    [
+     653.33,
+     "- **Less data read:** it checks each order's lineitem count, then customer segment, then a price upper bound. Only orders that could still reach the top 10 need discount and ship date."
+    ],
+    [
+     653.33,
+     "- **Threads:** all threads share one top-10 cutoff, and the thread count depends on how many orders are in range (at most 20). The main thread waits for the work to finish, not for late-starting threads."
+    ],
+    [
+     653.33,
+     "Loading pages in advance made the 10x all-orders run slower at 32 threads (6.0 \u2192 8.2 ms), so I left it out. Prefetching and starting threads earlier gave no consistent gain."
+    ],
+    [
+     653.33,
+     "## Store facts used"
+    ],
+    [
+     653.33,
+     "All facts are read from the catalog of the store being opened:"
+    ],
+    [
+     653.33,
+     "- **Keys:** order keys must be unique, and the customer and order foreign keys valid; otherwise it exits with code 3. `li_offsets` must also start at 0 and end at the lineitem row count, checked against the data."
+    ],
+    [
+     653.33,
+     "- **Fast path:** it needs `li_offsets`, `clustered_by_order`, sorted `o_orderdate`, the expected column widths, recorded min/max values and proof that 64-bit sums can't overflow. Otherwise a slower single-threaded general path runs."
+    ],
+    [
+     653.33,
+     "- **Ship-date range (`spread`):** without it, the program starts at the first order and always tests ship dates."
+    ],
+    [
+     653.33,
+     "- **Pruning limits:** these come from the recorded price and discount min/max. The price check is off if prices can be negative or every discount is at least 100%."
+    ],
+    [
+     653.33,
+     "Sort order, min/max, `spread` and clustering are trusted as recorded, not re-checked against the data."
+    ],
+    [
+     653.33,
+     "## Main gaps in `CATALOG.md`"
+    ],
+    [
+     653.33,
+     "- **Q3 advice:** it assumes both dates are the same and uses SF1's ship-date spread. With two dates, the order range is `[$3+1-hi, $2)`, and from `$3+1-lo` on the ship-date check can be skipped. The catalog mentions neither."
+    ],
+    [
+     653.33,
+     "- **Missing facts:** nothing limits an order's revenue or its number of lineitems. A verified revenue limit could avoid most price reads, which matter most on large stores."
+    ],
+    [
+     653.33,
+     "- **Performance guide:** it leaves out process startup, which can take longer than the scan. Its optional tip to prefault pages in each worker was slower here at 32 threads."
+    ],
+    [
+     653.33,
+     "- **Reader and example:** `store.h` always maps every column, and the example it mentions (`examples/q6.cpp`) isn't available."
+    ],
+    [
+     653.33,
+     "The program is `query.cpp`, `reader.h` and `build.sh`. `REPORT.md` has the full details, and the test scripts and original source are in `tests/`. I deleted the synthetic stores."
+    ],
+    [
+     653.33,
+     "[result] success: 24 turns, 2,090,403 tokens, $2.87"
+    ]
+   ]
+  }
+ },
+ "recorded": 1795940548.961
+}

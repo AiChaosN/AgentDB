@@ -1,0 +1,542 @@
+{
+ "name": "pumps_u3",
+ "family": "pumps",
+ "sql": "-- U3: sites on two soil types: service spend since a day against anomalies (running but zero power).\n-- $1 services since (DATE)   $2 $3 soil codes (one byte each)\nSELECT s.s_id, s.s_name, sv.n_service, sv.cost, an.n_anom\nFROM site s\nJOIN (SELECT p.p_site AS site, count(*) AS n_service, sum(v.v_cost) AS cost\n      FROM service v JOIN pump p ON v.v_pump = p.p_id\n      WHERE v.v_day >= CAST($1 AS DATE)\n      GROUP BY p.p_site) sv ON sv.site = s.s_id\nJOIN (SELECT p.p_site AS site, count(*) AS n_anom\n      FROM reading r JOIN pump p ON r.r_pump = p.p_id\n      WHERE r.r_state = 'R' AND r.r_power = 0\n      GROUP BY p.p_site) an ON an.site = s.s_id\nWHERE s.s_soil IN ($2, $3)\nORDER BY an.n_anom DESC, sv.cost DESC, s.s_id\nLIMIT 25;\n",
+ "doc": "Pump telemetry template U3: live run of 2026-11-23 (first of three independent runs)",
+ "params": [
+  {
+   "default": "2025-01-01",
+   "doc": "services since this day (inclusive)"
+  },
+  {
+   "default": "C",
+   "doc": "soil code, one byte (C, L, S, P)"
+  },
+  {
+   "default": "P",
+   "doc": "second soil code, one byte (may equal the first)"
+  }
+ ],
+ "source": "live compilation by this runtime with --agent claude",
+ "stages": {
+  "quick": {
+   "seconds": 173.6,
+   "cost_usd": 0.8896798,
+   "tokens": 620216,
+   "turns": 12,
+   "result": "success",
+   "model": "claude-opus-5-5",
+   "started": 1795404974.844,
+   "lines": [
+    [
+     1.46,
+     "[tool] Bash echo \"$(date +%s) start\" >> timeline.log && ls -la && cat params.json && cat /path/to/AgentDB/ProbeExp/b3_pumps/published/CATALOG.md"
+    ],
+    [
+     4.34,
+     "[tool] Bash cd /path/to/AgentDB/ProbeExp/b3_pumps && cat stores/agent_s1/meta.txt && wc -l published/store.h && grep -n \"^#\\|^##\\|guarantee\\|NUL"
+    ],
+    [
+     6.96,
+     "[tool] Bash cd /path/to/AgentDB/ProbeExp/b3_pumps && sed -n 20,60p DATA_PUMPS.md && grep -n \"struct\\|inline\\|template\\| [a-z_A-Z0-9:<>]* [a-z_]*"
+    ],
+    [
+     9.02,
+     "[tool] Bash cd /path/to/AgentDB/ProbeExp/b3_pumps && sed -n 127,200p published/store.h && sed -n 440,458p published/store.h && cat p3_runs/cd55f"
+    ],
+    [
+     41.29,
+     "[tool] Bash cd /path/to/AgentDB/ProbeExp/b3_pumps && sed -n 200,260p published/store.h && sed -n 284,340p published/store.h | grep -n \"open\\|tab"
+    ],
+    [
+     75.2,
+     "Writing `query.cpp` now: the reading scan (state = 'R' and power = 0) and the service scan feed per-site counters for the selected soils, then a top-25 sort."
+    ],
+    [
+     76.0,
+     "[tool] Bash cd /path/to/AgentDB/ProbeExp/b3_pumps && grep -n \"days_from_civil\\|constexpr int64_t date\" published/store.h | head"
+    ],
+    [
+     115.88,
+     "[tool] Write /path/to/AgentDB/ProbeExp/b3_pumps/p3_runs/cd55f3b9d6/jobs/1123-033611-001/query.cpp"
+    ],
+    [
+     128.4,
+     "[tool] Bash python3 - <<'EOF' p='query.cpp'; s=open(p).read() s=s.replace(' printf(\"%s\", \"\");\\n','') s=s.replace(''' uint64_t blk = b / R.block_rows; if (r_power.zmin(blk) "
+    ],
+    [
+     137.3,
+     "[tool] Bash echo \"$(date +%s) first_correct\" >> timeline.log && S=/path/to/AgentDB/ProbeExp/b3_pumps/stores/agent_s1 && for ps in \"2023-06-15 L "
+    ],
+    [
+     142.48,
+     "All parameter sets come back EXACT, including the edge cases. Next I'll take quick timings and write the report."
+    ],
+    [
+     144.83,
+     "[tool] Bash S=/path/to/AgentDB/ProbeExp/b3_pumps/stores/agent_s1 && python3 - <<EOF import subprocess,time for T in (32,1): best=1e9 for _ in ra"
+    ],
+    [
+     160.5,
+     "[tool] Bash cat > REPORT.md <<'EOF' # U3 query compiler report (stage quick) ## Plan 1. `site`: test the soil filter per row (`s_soil` byte \u2208 {$2,$3}; a parameter that is n"
+    ],
+    [
+     170.62,
+     "The U3 query program gives the exact answer on the development store: `check.py` says EXACT for the default and six other parameter sets, which covers the quick stage."
+    ],
+    [
+     170.62,
+     "**Parameter sets checked:**"
+    ],
+    [
+     170.62,
+     "- default (2025-01-01, C, P)"
+    ],
+    [
+     170.62,
+     "- (2023-06-15, L, S)"
+    ],
+    [
+     170.62,
+     "- (1900-01-01, S, S)"
+    ],
+    [
+     170.62,
+     "- (2024-01-01, \"\", C), with an empty soil code"
+    ],
+    [
+     170.62,
+     "- three that return no rows: (2025-12-31, P, X), (2100-12-31, X, C) and (2024-07-01, X, X)"
+    ],
+    [
+     170.62,
+     "With 1 thread the output is identical to the output with 32."
+    ],
+    [
+     170.62,
+     "**Best measured times** (whole process, warm cache, default parameters, best of 10):"
+    ],
+    [
+     170.62,
+     "| threads | time |"
+    ],
+    [
+     170.62,
+     "|---|---|"
+    ],
+    [
+     170.62,
+     "| 32 | 2.5 ms |"
+    ],
+    [
+     170.62,
+     "| 1 | 2.7 ms |"
+    ],
+    [
+     170.62,
+     "Anomalies are rare, so most of the time goes to starting the process and reading in about 18 MB of the reading table's state and power columns."
+    ],
+    [
+     170.62,
+     "**How it works:** the program picks the sites with the requested soil codes and maps each pump to its site. It then scans the readings (state 'R' and power 0) and the services (since the given day) in one parallel pass, keeping counts per thread. The reading scan uses AVX-512 to compare 64 rows at a time, with a plain loop for other column widths. A site appears only if it has both at least one anomaly and at least one service, and the top 25 are sorted."
+    ],
+    [
+     170.62,
+     "**Store facts used, each read from the store at run time with a slower correct path if it doesn't hold:**"
+    ],
+    [
+     170.62,
+     "- **Site keys are dense:** a site's row is its key minus the base; otherwise a hash map."
+    ],
+    [
+     170.62,
+     "- **Pump keys are dense:** a direct array; otherwise an array over the key range, or a hash map if that range is very large."
+    ],
+    [
+     170.62,
+     "- **Soil is stored as a single byte:** a byte test; otherwise compare the strings."
+    ],
+    [
+     170.62,
+     "- **Reading state is stored as codes:** compare the code for 'R'; otherwise compare strings per row."
+    ],
+    [
+     170.62,
+     "- **Shortcuts that can only skip work:** block min/max for power and service day, plus the column min/max and per-value counts, let it skip blocks or return an empty result early."
+    ],
+    [
+     170.62,
+     "- **Foreign keys within the pump key range:** the pump columns in readings and services are checked against it. If that fails, the program prints `ASSUMPTION VIOLATED` and exits with code 3."
+    ],
+    [
+     170.62,
+     "**Gaps in the store's documentation:**"
+    ],
+    [
+     170.62,
+     "- It doesn't say whether a CHAR(1) column is always stored as a single byte. It only says the encoding is chosen per store, so I kept a fallback."
+    ],
+    [
+     170.62,
+     "- It doesn't say whether the block size is always 65536 rows. The program checks every block a chunk touches, so it doesn't depend on that."
+    ],
+    [
+     170.62,
+     "- It doesn't say whether a non-key numeric column can use the implicit-sequence encoding; the program handles that case anyway."
+    ],
+    [
+     170.62,
+     "Files are in the job directory:"
+    ],
+    [
+     170.62,
+     "- query.cpp"
+    ],
+    [
+     170.62,
+     "- build.sh"
+    ],
+    [
+     170.62,
+     "- REPORT.md"
+    ],
+    [
+     170.62,
+     "- timeline.log"
+    ],
+    [
+     170.62,
+     "[result] success: 12 turns, 620,216 tokens, $0.89"
+    ]
+   ]
+  },
+  "optimize": {
+   "seconds": 890.3,
+   "cost_usd": 3.8445684000000004,
+   "tokens": 4297049,
+   "turns": 40,
+   "result": "success",
+   "model": "claude-opus-5-5",
+   "started": 1795405150.155,
+   "lines": [
+    [
+     0.91,
+     "[tool] Bash ls -la && cat timeline.log 2>/dev/null; cat build.sh; cat REPORT.md 2>/dev/null | head -80"
+    ],
+    [
+     3.27,
+     "[tool] Bash cat query.cpp && cat params.json && tail -30 agent.log"
+    ],
+    [
+     5.35,
+     "[tool] Read /path/to/AgentDB/ProbeExp/b3_pumps/p3_runs/cd55f3b9d6/jobs/1123-033908-002/query.cpp"
+    ],
+    [
+     6.16,
+     "[tool] Bash cat params.json && tail -c 3000 agent.log && cat oracle.py check.py"
+    ],
+    [
+     8.64,
+     "[tool] Bash cd /path/to/AgentDB/ProbeExp/b3_pumps/published && wc -l CATALOG.md store.h && cat CATALOG.md"
+    ],
+    [
+     10.77,
+     "[tool] Bash cd /path/to/AgentDB/ProbeExp/b3_pumps && cat published/store.h && cat stores/agent_s1/meta.txt && cat DATA_PUMPS.md"
+    ],
+    [
+     44.73,
+     "Baseline program reads ~18 MB of `reading` columns in about 2.5 ms. Next I'm measuring where the time goes (process startup, page faults, the scan) before changing anything."
+    ],
+    [
+     45.98,
+     "[tool] Bash echo \"$(date +%s) start\" >> timeline.log && ./build.sh && which perf hyperfine strace 2>&1 | head; nproc; uname -r; g++ --version | head -1"
+    ],
+    [
+     56.36,
+     "[tool] Bash mkdir -p tools && cat > tools/bench.c <<'EOF' // bench N prog args... : runs prog N times (stdout/stderr -> /dev/null), prints min and median wall ms #define _G"
+    ],
+    [
+     68.74,
+     "[tool] Bash cat > tools/probe.cpp <<'EOF' #include \"/path/to/AgentDB/ProbeExp/b3_pumps/published/store.h\" #include <chrono> using namespace agen"
+    ],
+    [
+     76.08,
+     "[tool] Bash for i in 1 2 3; do tools/probe /path/to/AgentDB/ProbeExp/b3_pumps/stores/agent_s1 | head -1; done; cat /sys/kernel/mm/transparent_hu"
+    ],
+    [
+     134.89,
+     "[tool] Bash cat > tools/mb.cpp <<'EOF' // microbench: mode 0 mmap+touch, 1 mmap+MADV_POPULATE_READ per chunk, 2 pread chunks, 3 mmap aligned 2MB #include <immintrin.h> #inc"
+    ],
+    [
+     158.2,
+     "[tool] Bash cat > tools/sp.cpp <<'EOF' #include <pthread.h> #include <cstdio> #include <cstdlib> #include <atomic> #include <vector> // mode 0: std-like sequential pthread_"
+    ],
+    [
+     275.21,
+     "[tool] Bash mkdir -p v0 && cp query.cpp build.sh REPORT.md v0/ && ls v0"
+    ],
+    [
+     310.83,
+     "[tool] Write /path/to/AgentDB/ProbeExp/b3_pumps/p3_runs/cd55f3b9d6/jobs/1123-033908-002/lean_store.h"
+    ],
+    [
+     348.64,
+     "Now the query program itself."
+    ],
+    [
+     406.56,
+     "[tool] Write /path/to/AgentDB/ProbeExp/b3_pumps/p3_runs/cd55f3b9d6/jobs/1123-033908-002/query.cpp"
+    ],
+    [
+     418.19,
+     "[tool] Bash cat > build.sh <<'EOF' #!/bin/sh cd \"$(dirname \"$0\")\" && g++ -O3 -march=native -std=c++17 -pthread -static -Wall -o query query.cpp EOF ./build.sh && S=/home/co"
+    ],
+    [
+     427.66,
+     "EXACT on the default parameters. The new version runs in 0.66 ms at 32 threads (was 2.25 ms) and 1.57 ms at 1 thread (was 2.63 ms). Logging first_correct, then adding phase timers to see what's left."
+    ],
+    [
+     434.27,
+     "[tool] Bash echo \"$(date +%s) first_correct\" >> timeline.log && python3 - <<'EOF' import re src=open('query.cpp').read() # instrumented copy: timestamps at phase boundaries"
+    ],
+    [
+     470.81,
+     "[tool] Bash python3 - <<'EOF' src=open('tools/mb.cpp').read() # mode 4: MAP_POPULATE whole files; mode 5: each thread MADV_POPULATE_READ a contiguous 1/T slice before scann"
+    ],
+    [
+     505.68,
+     "[tool] Bash cat > tools/sp2.cpp <<'EOF' #include <pthread.h> #include <sys/mman.h> #include <cstdio> #include <cstdlib> #include <atomic> // mode 0 default; 1 small stack n"
+    ],
+    [
+     528.15,
+     "[tool] Bash python3 - <<'EOF' src=open('tools/qt.cpp').read() src=src.replace(' const size_t K = sel_rows.size();\\n',' const size_t K = sel_rows.size();\\n mark(\"sites\");\\n'"
+    ],
+    [
+     577.59,
+     "[tool] Bash cd /path/to/AgentDB/ProbeExp/b3_pumps/stores/agent_s1 && python3 -c \" import struct d=open('service/v_day.zmap','rb').read(); print("
+    ],
+    [
+     603.08,
+     "No zone-map skipping is possible on the dev store, but the maps cost only ~5 \u00b5s each and help on clustered stores, so I'm keeping them. Writing v2 with the restructured parallel phase."
+    ],
+    [
+     604.53,
+     "[tool] Bash mkdir -p v1 && cp query.cpp build.sh lean_store.h v1/ && sed -i 's| ::close(fd);\\n if (p == MAP_FAILED)|XX|' lean_store.h && grep -n \"close(fd)\" lean_store.h"
+    ],
+    [
+     653.48,
+     "[tool] Bash python3 - <<'EOF' src = open('query.cpp').read() start = src.index('struct alignas(64) Acc {') end = src.index('int main(int argc, char** argv) {') new_mid = r'"
+    ],
+    [
+     658.53,
+     "[tool] Read /path/to/AgentDB/ProbeExp/b3_pumps/p3_runs/cd55f3b9d6/jobs/1123-033908-002/query.cpp"
+    ],
+    [
+     659.79,
+     "[tool] Read /path/to/AgentDB/ProbeExp/b3_pumps/p3_runs/cd55f3b9d6/jobs/1123-033908-002/query.cpp"
+    ],
+    [
+     668.32,
+     "[tool] Bash ./build.sh 2>&1 | grep -E \"error|warning\" | head; S=/path/to/AgentDB/ProbeExp/b3_pumps/stores/agent_s1; for T in 32 1 2 5; do ./quer"
+    ],
+    [
+     677.36,
+     "v2 is EXACT at 1, 2, 5 and 32 threads; best time at 32 threads is now 0.52 ms (v1 0.72 ms in the same noisy window). Next: tuning the thread cap and chunk size on a test copy."
+    ],
+    [
+     680.91,
+     "[tool] Bash sed -e 's|static constexpr uint64_t BYTES_PER_THREAD = 3u << 20;|static uint64_t BYTES_PER_THREAD = getenv(\"BPT\") ? atoll(getenv(\"BPT\")) : (3u << 20);|' -e 's|s"
+    ],
+    [
+     689.41,
+     "Results are within noise: chunks of 32K\u201364K rows with ~2\u20134.5 MB per thread all land near 0.5 ms. Keeping 32K rows and 3 MB. Re-instrumenting v2 to find what's left before the first spawn."
+    ],
+    [
+     695.27,
+     "[tool] Bash python3 - <<'EOF' src=open('query.cpp').read() src=src.replace('#include <vector>\\n','#include <vector>\\n#include <time.h>\\nstatic double T0;static double nowms"
+    ],
+    [
+     713.27,
+     "[tool] Bash grep -n \"static void\\* thread_main\" -A 4 query.cpp && grep -n \"int spawned = 0;\" -A 22 query.cpp | head -30"
+    ],
+    [
+     731.01,
+     "[tool] Bash python3 - <<'EOF' src=open('query.cpp').read() src=src.replace('''static void* thread_main(void* arg) { worker((int)(intptr_t)arg); return nullptr; }''','''stat"
+    ],
+    [
+     761.49,
+     "[tool] Bash python3 - <<'EOF' src=open('query.cpp').read() a=src.index(' struct Row { int64_t id;') b=src.index(' write_all(1, out);') new=''' // top 25 by (n_anom desc, co"
+    ],
+    [
+     771.13,
+     "[tool] Bash python3 - <<'EOF' src=open('query.cpp').read() src=src.replace('''#ifdef FORCE_GENERAL // test builds only: take every general path even when the fact holds sta"
+    ],
+    [
+     787.14,
+     "[tool] Bash S=/path/to/AgentDB/ProbeExp/b3_pumps/stores/agent_s1 && python3 -c \" import random; random.seed(7) sets=[('1900-01-01','C','P'),('21"
+    ],
+    [
+     805.0,
+     "[tool] Bash sed -e 's|static constexpr uint64_t PEND = 1u << 16;|static constexpr uint64_t PEND = 8;|' -e 's|static constexpr uint64_t PCH = 16384;|static constexpr uint64_"
+    ],
+    [
+     812.65,
+     "[tool] Bash S=/path/to/AgentDB/ProbeExp/b3_pumps/stores/agent_s1 && for p in \"2025-01-01 C P\" \"1900-01-01 L S\" \"2024-06-30 S S\"; do for T in 32 "
+    ],
+    [
+     829.79,
+     "[tool] Bash rm -rf v1 && mv v0 baseline_quick && rm -f baseline_quick/query tools/mb tools/mb2 tools/sp tools/sp2 tools/empty_dyn tools/empty_st tools/probe tools/qt tools/"
+    ],
+    [
+     836.89,
+     "[tool] Bash rm -f tools/q_g1 tools/q_g2 && python3 - <<'EOF' src=open('query.cpp').read() old=src[src.index('// Plan (see REPORT.md)'):src.index('#include \"lean_store.h\"')]"
+    ],
+    [
+     863.39,
+     "[tool] Write /path/to/AgentDB/ProbeExp/b3_pumps/p3_runs/cd55f3b9d6/jobs/1123-033908-002/REPORT.md"
+    ],
+    [
+     876.84,
+     "[tool] Bash echo \"$(date +%s) final\" >> timeline.log && cat timeline.log && ls"
+    ],
+    [
+     888.59,
+     "The optimized U3 program is **EXACT** on the development store and is about 5\u00d7 faster at 32 threads and about 1.8\u00d7 faster at 1 thread."
+    ],
+    [
+     888.59,
+     "**Verdict:** EXACT on all 18 parameter sets I tried: the default, the edge dates (1900-01-01, 2100-12-31), soil `X`, the same soil twice, an empty soil string, and random dates. At 1, 2, 5, 9, 32 and 64 threads the output is byte-identical. Test builds that force every general path (string compares, hash maps instead of direct arrays) also matched byte-for-byte."
+    ],
+    [
+     888.59,
+     "**Best times** (whole process, warm cache, minimum of 21\u201341 runs on a noisy shared machine):"
+    ],
+    [
+     888.59,
+     "| parameters | 32 threads, before \u2192 after | 1 thread, before \u2192 after |"
+    ],
+    [
+     888.59,
+     "|---|---|---|"
+    ],
+    [
+     888.59,
+     "| 2025-01-01 C P (default) | 2.41 \u2192 **0.48 ms** | 2.64 \u2192 **1.49 ms** |"
+    ],
+    [
+     888.59,
+     "| 1900-01-01 L S | 2.45 \u2192 0.58 ms | 3.34 \u2192 1.70 ms |"
+    ],
+    [
+     888.59,
+     "| 2024-06-30 S S | 2.26 \u2192 0.54 ms | 2.53 \u2192 1.51 ms |"
+    ],
+    [
+     888.59,
+     "The query itself was never the main cost; the overhead around it was. What changed:"
+    ],
+    [
+     888.59,
+     "- **Static linking:** process startup drops from 0.49 to 0.10 ms."
+    ],
+    [
+     888.59,
+     "- **Smaller store opener:** `lean_store.h`, a reduced copy of `store.h`, maps only the ~12 files this query uses. The published `Store::open` maps all ~45 files and took 0.35 ms on its own."
+    ],
+    [
+     888.59,
+     "- **One parallel pass:** reading, service and the pump\u2192site map are all handled in it."
+    ],
+    [
+     888.59,
+     "- **Fewer threads:** about 10 on this store rather than 32, because each thread costs 6\u201320 \u00b5s to create. Stacks and per-thread memory are allocated up front."
+    ],
+    [
+     888.59,
+     "- **Cheaper exit:** each worker merges its own counters when it finishes, and output is written once before exit."
+    ],
+    [
+     888.59,
+     "The 1-thread time is close to the floor: the scan has to touch about 30 MB of pages, which costs about 1 ms of CPU. I measured the alternatives (pre-populating the mappings, reading with `pread`, 2 MB-aligned mappings) and none was faster."
+    ],
+    [
+     888.59,
+     "**Store facts relied on**, each read from the store at run time and reported with a `PATH` line:"
+    ],
+    [
+     888.59,
+     "- `s_soil` stored as raw bytes (`Char1`); otherwise the soil filter compares strings."
+    ],
+    [
+     888.59,
+     "- `s_id` dense; otherwise a hash map from site key to site."
+    ],
+    [
+     888.59,
+     "- `p_id` dense; otherwise a direct array, or a hash map if the key range is huge."
+    ],
+    [
+     888.59,
+     "- `r_state` stored as codes (`Char1` or dictionary); otherwise a per-row string compare."
+    ],
+    [
+     888.59,
+     "Other store facts (the 'R' count, min/max values, zone maps) are used only to skip work that cannot match. Costs are summed in 128-bit integers, so they can't overflow on any store. A lookup that finds no key drops the row, which is what the SQL join does, so nothing depends on foreign keys being valid. Nothing beyond the data document is assumed."
+    ],
+    [
+     888.59,
+     "**Gaps in the store's documentation:**"
+    ],
+    [
+     888.59,
+     "- `Store::open` maps every file of every table up front, which costs more than this whole query's scan; the catalog doesn't mention it."
+    ],
+    [
+     888.59,
+     "- The advice on threads and chunk sizes ignores thread-creation and process-startup costs, which dominate short queries."
+    ],
+    [
+     888.59,
+     "- Two points carried over from the previous stage are still unclear: whether a `CHAR(1)` column is always stored as raw bytes, and whether `block_rows` is always 65536. The code depends on neither."
+    ],
+    [
+     888.59,
+     "Files are in the working directory:"
+    ],
+    [
+     888.59,
+     "- `query.cpp`"
+    ],
+    [
+     888.59,
+     "- `lean_store.h`"
+    ],
+    [
+     888.59,
+     "- `build.sh`"
+    ],
+    [
+     888.59,
+     "- `REPORT.md`"
+    ],
+    [
+     888.59,
+     "- `timeline.log`"
+    ],
+    [
+     888.59,
+     "- `tools/` (timing harness and microbenchmarks)"
+    ],
+    [
+     888.59,
+     "- `baseline_quick/` (the previous stage's version)"
+    ],
+    [
+     888.59,
+     "[result] success: 40 turns, 4,297,049 tokens, $3.84"
+    ]
+   ]
+  }
+ },
+ "recorded": 1795404974.844
+}

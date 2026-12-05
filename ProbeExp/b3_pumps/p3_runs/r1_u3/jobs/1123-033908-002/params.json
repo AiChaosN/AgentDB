@@ -1,0 +1,57 @@
+{
+ "default": [
+  "2025-01-01",
+  "C",
+  "P"
+ ],
+ "doc": "top 25 sites on two soil types by anomalies, with their service spend since a day",
+ "params": [
+  {
+   "name": "$1",
+   "type": "date",
+   "default": "2025-01-01",
+   "doc": "services since this day (inclusive)",
+   "range": [
+    "2023-01-01",
+    "2025-12-31"
+   ],
+   "edges": [
+    "1900-01-01",
+    "2100-12-31"
+   ]
+  },
+  {
+   "name": "$2",
+   "type": "string",
+   "default": "C",
+   "doc": "soil code, one byte (C, L, S, P)",
+   "values": [
+    "C",
+    "L",
+    "S",
+    "P"
+   ],
+   "edges": [
+    "X",
+    "C"
+   ]
+  },
+  {
+   "name": "$3",
+   "type": "string",
+   "default": "P",
+   "doc": "second soil code, one byte (may equal the first)",
+   "values": [
+    "C",
+    "L",
+    "S",
+    "P"
+   ],
+   "edges": [
+    "X",
+    "P"
+   ]
+  }
+ ],
+ "family": "pumps"
+}

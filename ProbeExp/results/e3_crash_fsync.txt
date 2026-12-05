@@ -1,0 +1,2 @@
+OK kill_after=300ms killed=True printed=319 last_acked_write=316 L=320 continued=20000
+OK kill_after=2500ms killed=True printed=1822 last_acked_write=1821 L=1823 continued=20000

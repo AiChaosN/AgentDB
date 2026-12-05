@@ -1,0 +1,100 @@
+{
+ "default": [
+  "HX-",
+  "2016-01-01",
+  "420.00",
+  "REPAIR",
+  "2000.00"
+ ],
+ "doc": "top 20 pumps of a model line by readings above a pressure threshold, restricted by install day and by an expensive service",
+ "params": [
+  {
+   "name": "$1",
+   "type": "string",
+   "default": "HX-",
+   "doc": "model prefix: the model starts with these bytes (may be empty = every model)",
+   "values": [
+    "HX-",
+    "AQ-",
+    "TR-",
+    "VK-",
+    "MZ-",
+    "PL-",
+    "BX-",
+    "SN-",
+    "CR-",
+    "DH-",
+    "GL-",
+    "QP-",
+    "ZE-",
+    "HX-3",
+    "H",
+    "AQ-7"
+   ],
+   "edges": [
+    "NO-",
+    ""
+   ]
+  },
+  {
+   "name": "$2",
+   "type": "date",
+   "default": "2016-01-01",
+   "doc": "installed before this day",
+   "range": [
+    "2012-01-01",
+    "2023-06-30"
+   ],
+   "edges": [
+    "1900-01-01",
+    "2100-12-31"
+   ]
+  },
+  {
+   "name": "$3",
+   "type": "decimal",
+   "default": "420.00",
+   "doc": "pressure threshold, DECIMAL(9,2)",
+   "range": [
+    150,
+    500
+   ],
+   "edges": [
+    "-1.00",
+    "1000000.00"
+   ]
+  },
+  {
+   "name": "$4",
+   "type": "string",
+   "default": "REPAIR",
+   "doc": "service kind",
+   "values": [
+    "INSPECT",
+    "REPAIR",
+    "REPLACE",
+    "CALIBRATE",
+    "FLUSH"
+   ],
+   "edges": [
+    "NOSUCHKIND",
+    "REPAIR"
+   ]
+  },
+  {
+   "name": "$5",
+   "type": "decimal",
+   "default": "2000.00",
+   "doc": "service cost threshold, DECIMAL(10,2)",
+   "range": [
+    0,
+    4005
+   ],
+   "edges": [
+    "-1.00",
+    "1000000.00"
+   ]
+  }
+ ],
+ "family": "pumps"
+}

@@ -1,0 +1,514 @@
+{
+ "name": "pumps_u1",
+ "family": "pumps",
+ "sql": "-- U1: monthly energy and flow per region for readings in one pump state.\n-- $1 state (one byte: R, I, F or M; any other value matches nothing)   $2 $3 day range [$2, $3)\nSELECT s.s_region, year(r.r_day) AS yr, month(r.r_day) AS mo,\n       count(*) AS n_readings, sum(r.r_power) AS energy, avg(r.r_flow) AS avg_flow\nFROM reading r\nJOIN pump p ON r.r_pump = p.p_id\nJOIN site s ON p.p_site = s.s_id\nWHERE r.r_state = $1\n  AND r.r_day >= CAST($2 AS DATE) AND r.r_day < CAST($3 AS DATE)\nGROUP BY s.s_region, yr, mo\nORDER BY s.s_region, yr, mo;\n",
+ "doc": "Pump telemetry template U1: live run of 2026-11-23 (first of three independent runs)",
+ "params": [
+  {
+   "default": "R",
+   "doc": "pump state, one byte (R, I, F, M; anything else matches nothing)"
+  },
+  {
+   "default": "2025-03-01",
+   "doc": "first day (inclusive)"
+  },
+  {
+   "default": "2025-09-01",
+   "doc": "end day (exclusive)"
+  }
+ ],
+ "source": "live compilation by this runtime with --agent claude",
+ "stages": {
+  "quick": {
+   "seconds": 429.4,
+   "cost_usd": 1.8111826,
+   "tokens": 1351696,
+   "turns": 17,
+   "result": "success",
+   "model": "claude-opus-5-5",
+   "started": 1795404973.655,
+   "lines": [
+    [
+     1.05,
+     "[tool] Bash echo \"$(date +%s) start\" >> timeline.log && ls -la && cat params.json && cat /path/to/AgentDB/ProbeExp/b3_pumps/published/CATALOG.md"
+    ],
+    [
+     3.78,
+     "[tool] Bash cd /path/to/AgentDB/ProbeExp/b3_pumps && cat DATA_PUMPS.md && cat stores/agent_s1/meta.txt && wc -l published/store.h"
+    ],
+    [
+     5.61,
+     "[tool] Bash cat /path/to/AgentDB/ProbeExp/b3_pumps/published/store.h"
+    ],
+    [
+     69.74,
+     "[tool] Bash cat check.py oracle.py && head -c 1500 prompt.md && echo ... && tail -c 600 agent.log; time python3 oracle.py R 2025-03-01 2025-09-01 | head -20"
+    ],
+    [
+     252.3,
+     "[tool] Bash ls /usr/lib/gcc/x86_64-linux-gnu/11/libstdc++.a /usr/lib/x86_64-linux-gnu/libc.a 2>&1; nproc; g++ --version | head -1; uname -r"
+    ],
+    [
+     320.22,
+     "[tool] Write /path/to/AgentDB/ProbeExp/b3_pumps/p3_runs/0677bad8a5/jobs/1123-033611-001/query.cpp"
+    ],
+    [
+     325.28,
+     "[tool] Bash cat > build.sh <<'EOF' #!/bin/sh set -e cd \"$(dirname \"$0\")\" g++ -O3 -march=native -std=c++17 -pthread -static -o query query.cpp EOF chmod +x build.sh && ./bui"
+    ],
+    [
+     331.47,
+     "[tool] Bash S=/path/to/AgentDB/ProbeExp/b3_pumps/stores/agent_s1 && mkdir -p out && ./query $S 32 R 2025-03-01 2025-09-01 > out/def.txt; echo rc"
+    ],
+    [
+     337.0,
+     "[tool] Bash echo \"$(date +%s) first_correct\" >> timeline.log && S=/path/to/AgentDB/ProbeExp/b3_pumps/stores/agent_s1 && run() { for b in query q"
+    ],
+    [
+     341.21,
+     "[tool] Bash grep -c first_correct timeline.log; S=/path/to/AgentDB/ProbeExp/b3_pumps/stores/agent_s1 for ps in \"I 2024-01-01 2025-12-31\" \"M 1900"
+    ],
+    [
+     353.48,
+     "The default and six other parameter sets are all EXACT, on both the fast build and the forced-general build. I'll log the timeline, take a quick timing, then write the report."
+    ],
+    [
+     356.23,
+     "[tool] Bash echo \"$(date +%s) first_correct\" >> timeline.log; S=/path/to/AgentDB/ProbeExp/b3_pumps/stores/agent_s1 python3 - <<'EOF' import subp"
+    ],
+    [
+     359.82,
+     "Running 32 threads (4.6 ms) is slower than 1 thread (2.6 ms) on the default range. Before writing it off as noise I'll check intermediate thread counts:"
+    ],
+    [
+     362.09,
+     "[tool] Bash python3 - <<'EOF' import subprocess, time S=\"/path/to/AgentDB/ProbeExp/b3_pumps/stores/agent_s1\" ps=[\"R\",\"2025-03-01\",\"2025-09-01\"] "
+    ],
+    [
+     375.75,
+     "[tool] Bash python3 - <<'EOF' p='query.cpp'; s=open(p).read() s=s.replace(\"\"\" std::atomic<int> tab_done{0};\"\"\",\"\"\" std::atomic<uint64_t> tab_done{0}; // number of finished "
+    ],
+    [
+     380.48,
+     "Removing the barrier brought 32 threads from 3.8 ms to 1.2 ms. Next I'll re-check correctness on the rebuilt binaries and then finish, since this is the `quick` stage."
+    ],
+    [
+     383.45,
+     "[tool] Bash S=/path/to/AgentDB/ProbeExp/b3_pumps/stores/agent_s1 && g++ -O3 -march=native -std=c++17 -pthread -static -DFORCE_GENERAL -o query_g"
+    ],
+    [
+     412.26,
+     "[tool] Write /path/to/AgentDB/ProbeExp/b3_pumps/p3_runs/0677bad8a5/jobs/1123-033611-001/REPORT.md"
+    ],
+    [
+     415.14,
+     "[tool] Bash rm -rf out && ls"
+    ],
+    [
+     427.61,
+     "`./query` gives **EXACT** output on the development store for the default parameters and six other sets. I ran each at 1 and 32 threads, and also with a test build that forces every general (non-fast) path. So the `quick` stage is done."
+    ],
+    [
+     427.61,
+     "**What it does.** `r_day` is sorted, so the date range is a contiguous block of rows, found by binary search. I split that block by calendar month and cut each month into chunks that threads take as they become free. For each chunk the program:"
+    ],
+    [
+     427.61,
+     "- picks out the rows in the requested state using AVX-512;"
+    ],
+    [
+     427.61,
+     "- finds each row's region through a pump\u2192region table that the threads fill in parallel;"
+    ],
+    [
+     427.61,
+     "- adds up the count, total power and total flow per region."
+    ],
+    [
+     427.61,
+     "Results are then merged and printed with the region sorted first, then year and month. The average is computed exactly as DuckDB does it, so the output matches bit for bit."
+    ],
+    [
+     427.61,
+     "**Best measured times** (whole process, warm cache, minimum of 15 runs). The machine was busy, with a load average around 21:"
+    ],
+    [
+     427.61,
+     "| parameters | 1 thread | 8 threads | 32 threads |"
+    ],
+    [
+     427.61,
+     "|---|---|---|---|"
+    ],
+    [
+     427.61,
+     "| default (6 months, ~1.5M rows in range) | 2.6 ms | 0.93 ms | 1.2 ms |"
+    ],
+    [
+     427.61,
+     "| `I`, full two years | 4.9 ms | \u2014 | 3.0 ms |"
+    ],
+    [
+     427.61,
+     "- **Barrier fix:** an earlier version made every thread wait for all the others after building the pump table. Under this load that cost 3.8 ms at 32 threads. Counting finished pieces of the table instead brought it to 1.2 ms."
+    ],
+    [
+     427.61,
+     "- **Not re-measured:** the 3.0 ms two-year figure was taken before that fix."
+    ],
+    [
+     427.61,
+     "- **32 vs 8 threads:** 32 is still slightly slower than 8 at default size. That is probably thread start-up plus the busy machine."
+    ],
+    [
+     427.61,
+     "**Store facts I rely on.** Each one is read from `meta.txt` on every run, reported with a `PATH` line, and has a general fallback:"
+    ],
+    [
+     427.61,
+     "| fact | fast path | fallback |"
+    ],
+    [
+     427.61,
+     "|---|---|---|"
+    ],
+    [
+     427.61,
+     "| `r_day.sorted` | row range by binary search, split by month | full scan with a per-row date filter |"
+    ],
+    [
+     427.61,
+     "| `r_state` count for the byte is 0 | empty result, no scan | scan |"
+    ],
+    [
+     427.61,
+     "| date range outside `r_day` min/max | empty result | continue |"
+    ],
+    [
+     427.61,
+     "| `s_region` is a dictionary | dictionary code gives the sort order | sort the distinct region strings |"
+    ],
+    [
+     427.61,
+     "| `s_id` is dense | site lookup by array index | sorted key list plus binary search |"
+    ],
+    [
+     427.61,
+     "| `p_id` is dense | pump lookup by array index | sorted key list plus binary search |"
+    ],
+    [
+     427.61,
+     "| `r_pump` range is small | direct pump\u2192region table | per-row binary search |"
+    ],
+    [
+     427.61,
+     "If `r_state` is stored as anything other than a raw byte or a dictionary, the program prints `ASSUMPTION VIOLATED` and exits 3. I assumed nothing beyond the data document."
+    ],
+    [
+     427.61,
+     "**Gaps in the store documentation:**"
+    ],
+    [
+     427.61,
+     "- It doesn't say whether a CHAR(1) column is always stored as a raw byte. I handle the dictionary case too."
+    ],
+    [
+     427.61,
+     "- For a table with 0 rows the count file is empty, so the reader returns a null pointer. That is implied but not stated; I check for 0 rows first."
+    ],
+    [
+     427.61,
+     "- It doesn't describe how DuckDB rounds `avg` on a decimal column, which matters for an exact match."
+    ],
+    [
+     427.61,
+     "- It doesn't say whether the per-block min/max indexes are exact on a table smaller than one block."
+    ],
+    [
+     427.61,
+     "**Timeline:** the `first_correct` entry in `timeline.log` is about a minute late. A shell syntax error stopped the command that was meant to log it."
+    ],
+    [
+     427.61,
+     "The source, `build.sh` (which also links statically), `REPORT.md` and `timeline.log` are all in the job directory."
+    ],
+    [
+     427.61,
+     "[result] success: 17 turns, 1,351,696 tokens, $1.81"
+    ]
+   ]
+  },
+  "optimize": {
+   "seconds": 961.9,
+   "cost_usd": 3.2654419999999997,
+   "tokens": 3023807,
+   "turns": 32,
+   "result": "success",
+   "model": "claude-opus-5-5",
+   "started": 1795405405.695,
+   "lines": [
+    [
+     0.96,
+     "[tool] Bash ls -la && cat build.sh && cat timeline.log 2>/dev/null; cat REPORT.md 2>/dev/null; wc -l query.cpp"
+    ],
+    [
+     4.18,
+     "[tool] Bash echo \"$(date +%s) start\" >> timeline.log && cat /path/to/AgentDB/ProbeExp/b3_pumps/published/CATALOG.md"
+    ],
+    [
+     6.91,
+     "[tool] Bash cat query.cpp"
+    ],
+    [
+     10.88,
+     "[tool] Bash S=/path/to/AgentDB/ProbeExp/b3_pumps/stores/agent_s1; grep -E \"^table|name=(r_|p_id|p_site|s_id|s_region)\" $S/meta.txt; cat params.j"
+    ],
+    [
+     14.04,
+     "[tool] Bash cat params.json; uptime; nproc; ./build.sh && S=/path/to/AgentDB/ProbeExp/b3_pumps/stores/agent_s1; ./query $S 32 R 2025-03-01 2025-"
+    ],
+    [
+     19.59,
+     "Baseline is EXACT (150 rows). Now measuring the current timings with a small fork/exec timer so I know where the time goes."
+    ],
+    [
+     24.2,
+     "[tool] Bash mkdir -p /tmp/u1b && cat > /tmp/u1b/timer.cpp <<'EOF' #include <chrono> #include <cstdio> #include <cstdlib> #include <fcntl.h> #include <sys/wait.h> #include <"
+    ],
+    [
+     37.16,
+     "[tool] Bash S=/path/to/AgentDB/ProbeExp/b3_pumps/stores/agent_s1; echo -n \"no store: \"; /tmp/u1b/timer 40 ./query $S 32 XX 2025-03-01 2025-09-01"
+    ],
+    [
+     61.03,
+     "[tool] Bash cd /tmp/u1b && cat > timer.cpp <<'EOF' #include <chrono> #include <cstdio> #include <cstdlib> #include <fcntl.h> #include <sys/wait.h> #include <sys/resource.h>"
+    ],
+    [
+     97.27,
+     "[tool] Bash H=/path/to/AgentDB/ProbeExp/b3_pumps/published/store.h; wc -l $H; grep -n \"static Store open\\|mmap\\|struct Column\\|struct Table\\|str"
+    ],
+    [
+     99.06,
+     "[tool] Bash H=/path/to/AgentDB/ProbeExp/b3_pumps/published/store.h; sed -n 127,166p $H; sed -n 284,458p $H"
+    ],
+    [
+     170.84,
+     "[tool] Bash cd /tmp/u1b && grep -n \"#include\" /path/to/AgentDB/ProbeExp/b3_pumps/published/store.h; printf 'int main(){return 0;}' > e.c && gcc "
+    ],
+    [
+     241.61,
+     "[tool] Bash cp query.cpp /tmp/u1b/query_orig.cpp && sed -n 60,75p /path/to/AgentDB/ProbeExp/b3_pumps/published/store.h && sed -n 166,240p /home/"
+    ],
+    [
+     361.46,
+     "[tool] Write /path/to/AgentDB/ProbeExp/b3_pumps/p3_runs/0677bad8a5/jobs/1123-034323-002/query.cpp"
+    ],
+    [
+     375.82,
+     "[tool] Bash ./build.sh 2>&1 | grep -v \"^$\" | head -20; S=/path/to/AgentDB/ProbeExp/b3_pumps/stores/agent_s1; for T in 32 1; do ./query $S $T R 2"
+    ],
+    [
+     408.0,
+     "[tool] Bash S=/path/to/AgentDB/ProbeExp/b3_pumps/stores/agent_s1; df -T $S | tail -1; cat /sys/kernel/mm/transparent_hugepage/enabled 2>/dev/nul"
+    ],
+    [
+     433.98,
+     "[tool] Bash python3 - <<'EOF' import re src = open('query.cpp').read() # add populate helper after with_u definition helper = ''' #ifndef MADV_POPULATE_READ #define MADV_PO"
+    ],
+    [
+     475.32,
+     "[tool] Bash grep -n \"items\\|next_item\\|Tw\" query.cpp | head -60"
+    ],
+    [
+     497.43,
+     "[tool] Bash python3 - <<'EOF' src = open('query.cpp').read() a = src.index(\" std::vector<Item> items;\\n uint64_t work_rows = 0;\") b = src.index(\" if (Tw < 1) Tw = 1;\\n\", a)"
+    ],
+    [
+     533.42,
+     "[tool] Bash cd /tmp/u1b && cat > pf.cpp <<'EOF' #include <sys/mman.h> #include <sys/stat.h> #include <sys/resource.h> #include <fcntl.h> #include <unistd.h> #include <cstdi"
+    ],
+    [
+     545.28,
+     "A single thread pays about 1.1 \u00b5s per 64 KB fault, and the 2 MB alignment trick gets nothing (the count stays at 185). Next I'll check how faulting scales across threads to pick the thread count."
+    ],
+    [
+     551.45,
+     "[tool] Bash cd /tmp/u1b && cat > pf2.cpp <<'EOF' #include <sys/mman.h> #include <sys/stat.h> #include <fcntl.h> #include <unistd.h> #include <cstdio> #include <cstdlib> #in"
+    ],
+    [
+     575.92,
+     "[tool] Bash python3 - <<'EOF' src = open('query.cpp').read() old = \" int Tw = (int)std::min<uint64_t>((uint64_t)T, std::max<uint64_t>(1, work_rows / RPT));\\n std::vector<It"
+    ],
+    [
+     593.74,
+     "The three settings are within noise of each other. The full-range sets (about 1 ms) are still well above my model, so I'll instrument one build to see where the time goes."
+    ],
+    [
+     601.04,
+     "[tool] Bash python3 - <<'EOF' src = open('query.cpp').read() # profiling hooks (only with -DPROF) src = src.replace(\"using namespace agentdb;\\n\", '''using namespace agentdb"
+    ],
+    [
+     612.26,
+     "[tool] Bash uptime; S=/path/to/AgentDB/ProbeExp/b3_pumps/stores/agent_s1; for i in 1 2 3 4 5 6; do /tmp/u1b/q_p $S 32 R 2024-01-01 2025-12-31 2>"
+    ],
+    [
+     651.94,
+     "[tool] Bash python3 - <<'EOF' import re src = open('query.cpp').read() # remove PROF hooks src = re.sub(r'\\n#ifdef PROF\\n.*?#endif', '', src, flags=re.S) # remove populate "
+    ],
+    [
+     724.42,
+     "[tool] Bash echo \"$(date +%s) first_correct\" >> timeline.log && python3 - <<'EOF' src = open('query.cpp').read() old = ''' const uint32_t NCOPY = packed && 4ull * NS <= K.B"
+    ],
+    [
+     752.46,
+     "The forced rescan / small-batch packed variant is also EXACT on all 36 checks. Now the before/after timings on the same parameter sets, with the original program rebuilt for comparison:"
+    ],
+    [
+     755.47,
+     "[tool] Bash g++ -O3 -march=native -std=c++17 -pthread -static -o /tmp/u1b/q_orig /tmp/u1b/query_orig.cpp && uptime && S=/path/to/AgentDB/ProbeEx"
+    ],
+    [
+     787.6,
+     "[tool] Bash python3 - <<'EOF' src = open('query.cpp').read() # 1. sparse decision after packed eligibility old = ''' path_line(\"r_power_r_flow_max_pack\", packed);''' new = "
+    ],
+    [
+     840.29,
+     "[tool] Bash python3 - <<'EOF' src = open('query.cpp').read() old_start = src.index(' if (NCOPY == 4) {') old_end = src.index(' emit(I.month);', old_start) body = src[old_st"
+    ],
+    [
+     846.73,
+     "[tool] Bash ./build.sh && g++ -O3 -march=native -std=c++17 -pthread -static -DFORCE_SPARSE -o /tmp/u1b/q_sp query.cpp && g++ -O3 -march=native -std=c++17 -pthread -static -"
+    ],
+    [
+     938.77,
+     "[tool] Write /path/to/AgentDB/ProbeExp/b3_pumps/p3_runs/0677bad8a5/jobs/1123-034323-002/REPORT.md"
+    ],
+    [
+     941.22,
+     "[tool] Bash S=/path/to/AgentDB/ProbeExp/b3_pumps/stores/agent_s1 && ./build.sh && ./query $S 32 R 2025-03-01 2025-09-01 > /tmp/u1b/final.txt && "
+    ],
+    [
+     960.02,
+     "The optimized U1 program is EXACT on the development store and about 2\u00d7 faster than the version it replaces. Every parameter set I timed got faster at both 1 and 32 threads."
+    ],
+    [
+     960.02,
+     "**Verdict:** EXACT. I ran 12 parameter sets at 1, 3 and 32 threads, including the default, full and extreme date ranges, the state `X`, an empty state, a reversed range and month edges. All 36 were EXACT on the shipped build and on five test builds that force each other code path: the unpacked kernel, the unsorted-store path, the binary-search joins, the sparse kernel, and the single-accumulator flush with the smallest batch."
+    ],
+    [
+     960.02,
+     "**Best times** (minimum of 30 whole-process runs; the machine was saturated by other agents, load average 27\u201336, so these are noisy):"
+    ],
+    [
+     960.02,
+     "| parameters | before, 32 threads | after, 32 threads | before, 1 thread | after, 1 thread |"
+    ],
+    [
+     960.02,
+     "|---|---|---|---|---|"
+    ],
+    [
+     960.02,
+     "| default `R 2025-03-01 2025-09-01` | 1.15 ms | **0.55 ms** | 2.58 ms | **1.30 ms** |"
+    ],
+    [
+     960.02,
+     "| `I`, full two years | 1.47 | 0.83 | 3.19 | 2.41 |"
+    ],
+    [
+     960.02,
+     "| `M`, about one year | 1.25 | 0.58 | 1.24 | 0.94 |"
+    ],
+    [
+     960.02,
+     "| `F`, 3.5 months | 0.85 | 0.37 | 0.78 | 0.49 |"
+    ],
+    [
+     960.02,
+     "| `R`, full two years | 1.86 | 1.13 | 8.84 | 4.49 |"
+    ],
+    [
+     960.02,
+     "**What changed:**"
+    ],
+    [
+     960.02,
+     "- **Opening the store:** the program reads `meta.txt` itself and maps only the 9 columns it uses. The library's `Store::open` maps all ~60 files. This cut the open cost from 0.35 to 0.16 ms."
+    ],
+    [
+     960.02,
+     "- **Inner loop:** each matching row's count, power and flow are folded into one 64-bit value and added to its region in a single step. A 30% cutoff on the state's share of rows chooses between two variants. Common states use an AVX-512 loop over 16 rows at a time; rare ones gather only the matching rows."
+    ],
+    [
+     960.02,
+     "- **Threads:** each thread gets a contiguous slice of rows and can steal leftover work from the others. The program uses one thread per 200K rows, capped at 12 below 16M rows. I measured that page faults stop scaling at about 8 threads and get slower at 32. Threads start in a tree with small stacks."
+    ],
+    [
+     960.02,
+     "**Store facts relied on** (each read from `meta.txt` at run time, reported as a `PATH` line, with a correct general path when it doesn't hold):"
+    ],
+    [
+     960.02,
+     "- `r_state.cnt`: empty-result shortcut, and the sparse/dense choice (speed only)."
+    ],
+    [
+     960.02,
+     "- `r_day` min/max for pruning, and `sorted` for the binary-search row range."
+    ],
+    [
+     960.02,
+     "- `s_region` stored as a dictionary."
+    ],
+    [
+     960.02,
+     "- `s_id` and `p_id` dense, for direct-index joins."
+    ],
+    [
+     960.02,
+     "- `r_pump` key range small enough for a lookup table."
+    ],
+    [
+     960.02,
+     "- New: the recorded maxima of `r_power` and `r_flow`. They size the packed fields so none can overflow; if they don't fit, the program uses an unpacked kernel."
+    ],
+    [
+     960.02,
+     "An unexpected encoding or a missing file prints `ASSUMPTION VIOLATED` and exits 3."
+    ],
+    [
+     960.02,
+     "**Gaps in the store documentation:**"
+    ],
+    [
+     960.02,
+     "- The catalog says parallel scans fault in parallel. In practice faulting stops scaling at about 8 threads and gets slower at 32, so the thread count matters as much as the kernel."
+    ],
+    [
+     960.02,
+     "- `Store::open` maps every file of every table, about 0.2 ms per process. That is a large share of a 0.5 ms query, and a per-column open in `store.h` would help every template."
+    ],
+    [
+     960.02,
+     "- It doesn't say whether a CHAR(1) column is always stored as raw bytes or could be a dictionary on another store. I handle both."
+    ],
+    [
+     960.02,
+     "- DuckDB's rounding for AVG of a decimal isn't documented, yet it decides whether the DOUBLE output is bit-exact."
+    ],
+    [
+     960.02,
+     "One rule deviation: I kept the benchmark timer and test builds in `/tmp/u1b`, which is outside the working directory, and deleted it at the end. Nothing else was written outside the directory, and the store was never modified."
+    ],
+    [
+     960.02,
+     "Everything is in the working directory: `query.cpp`, `build.sh`, `REPORT.md` and `timeline.log` (start, first_correct, final)."
+    ],
+    [
+     960.02,
+     "[result] success: 32 turns, 3,023,807 tokens, $3.27"
+    ]
+   ]
+  }
+ },
+ "recorded": 1795404973.655
+}

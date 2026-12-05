@@ -1,0 +1,55 @@
+{
+ "default": [
+  "R",
+  "2025-03-01",
+  "2025-09-01"
+ ],
+ "doc": "monthly energy and flow per region for one pump state in a day range",
+ "params": [
+  {
+   "name": "$1",
+   "type": "string",
+   "default": "R",
+   "doc": "pump state, one byte (R, I, F, M; anything else matches nothing)",
+   "values": [
+    "R",
+    "I",
+    "F",
+    "M"
+   ],
+   "edges": [
+    "X",
+    "R"
+   ]
+  },
+  {
+   "name": "$2",
+   "type": "date",
+   "default": "2025-03-01",
+   "doc": "first day (inclusive)",
+   "range": [
+    "2024-01-01",
+    "2025-12-31"
+   ],
+   "edges": [
+    "1900-01-01",
+    "2100-12-31"
+   ]
+  },
+  {
+   "name": "$3",
+   "type": "date",
+   "default": "2025-09-01",
+   "doc": "end day (exclusive)",
+   "range": [
+    "2024-01-01",
+    "2025-12-31"
+   ],
+   "edges": [
+    "1900-01-01",
+    "2100-12-31"
+   ]
+  }
+ ],
+ "family": "pumps"
+}

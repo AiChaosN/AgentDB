@@ -1,0 +1,169 @@
+{
+ "started": "2026-11-19 01:52:11",
+ "loadavg_start": [
+  9.31396484375,
+  10.2724609375,
+  10.1181640625
+ ],
+ "correctness": {},
+ "timing": {
+  "agent_load": {
+   "s": [
+    3.8453,
+    0.5197,
+    0.5211,
+    0.5144,
+    0.5246
+   ],
+   "ok": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "median_s": 0.5211
+  },
+  "agent_run": {
+   "s": [
+    0.4825,
+    0.4844,
+    0.6379,
+    0.5839,
+    0.492
+   ],
+   "ok": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "median_s": 0.492
+  },
+  "agent_startup": {
+   "s": [
+    0.002,
+    0.0015,
+    0.0016,
+    0.0023,
+    0.0018
+   ],
+   "ok": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "median_s": 0.0018
+  },
+  "sqlite_load": {
+   "s": [
+    8.0808,
+    8.0983,
+    8.1794,
+    8.1796,
+    7.768
+   ],
+   "ok": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "median_s": 8.0983
+  },
+  "sqlite_off_run": {
+   "s": [
+    9.1432,
+    9.1652,
+    9.9474,
+    9.2822,
+    9.2054
+   ],
+   "ok": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "median_s": 9.2054
+  },
+  "sqlite_normal_run": {
+   "s": [
+    972.2033,
+    1036.1059,
+    1161.4142,
+    1194.8463,
+    1365.2472
+   ],
+   "ok": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "median_s": 1161.4142
+  },
+  "agent_db_bytes_after_load": 1414463488,
+  "agent_db_bytes_after_run": 1414463488,
+  "sqlite_db_bytes_after_load": 974700544,
+  "agent_fsync_run": {
+   "s": [
+    3.8705,
+    2.3641,
+    2.5276
+   ],
+   "ok": [
+    true,
+    true,
+    true
+   ],
+   "lines": 2000,
+   "median_s": 2.5276
+  },
+  "sqlite_fsync_run": {
+   "s": [
+    24.0226,
+    18.7399,
+    17.7102
+   ],
+   "ok": [
+    true,
+    true,
+    true
+   ],
+   "lines": 2000,
+   "median_s": 18.7399
+  },
+  "duckdb_load": {
+   "s": [
+    6.2762
+   ],
+   "ok": [
+    true
+   ],
+   "median_s": 6.2762
+  },
+  "duckdb_run": {
+   "s": [
+    47.8002
+   ],
+   "ok": [
+    true
+   ],
+   "lines": 20000,
+   "median_s": 47.8002
+  }
+ },
+ "loadavg_end": [
+  7.986328125,
+  6.86865234375,
+  6.2421875
+ ],
+ "finished": "2026-11-19 03:33:16"
+}

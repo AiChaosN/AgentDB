@@ -1,0 +1,271 @@
+{
+ "dataset": "sf1",
+ "threads": 32,
+ "reps": 5,
+ "duckdb": "1.5.3",
+ "started": "2026-11-19 03:28:29",
+ "loadavg_start": [
+  6.802734375,
+  5.5703125,
+  5.7451171875
+ ],
+ "cold": false,
+ "warm_bytes": 1721976232,
+ "runs": {
+  "q01": {
+   "duck_native": {
+    "times": [
+     0.01014,
+     0.00935,
+     0.00939,
+     0.01014,
+     0.0159
+    ],
+    "verdicts": [
+     "EXACT",
+     "EXACT",
+     "EXACT",
+     "EXACT",
+     "EXACT"
+    ]
+   },
+   "agent_store": {
+    "times": [
+     0.00278,
+     0.00272,
+     0.00372,
+     0.00255,
+     0.00364
+    ],
+    "verdicts": [
+     "EXACT",
+     "EXACT",
+     "EXACT",
+     "EXACT",
+     "EXACT"
+    ]
+   },
+   "agent_fast": {
+    "times": [
+     0.05737,
+     0.05456,
+     0.05869,
+     0.05561,
+     0.07329
+    ],
+    "verdicts": [
+     "EXACT",
+     "EXACT",
+     "EXACT",
+     "EXACT",
+     "EXACT"
+    ]
+   }
+  },
+  "q06": {
+   "duck_native": {
+    "times": [
+     0.0026,
+     0.00342,
+     0.00452,
+     0.0038,
+     0.00398
+    ],
+    "verdicts": [
+     "EXACT",
+     "EXACT",
+     "EXACT",
+     "EXACT",
+     "EXACT"
+    ]
+   },
+   "agent_store": {
+    "times": [
+     0.00082,
+     0.00144,
+     0.00134,
+     0.00077,
+     0.00072
+    ],
+    "verdicts": [
+     "EXACT",
+     "EXACT",
+     "EXACT",
+     "EXACT",
+     "EXACT"
+    ]
+   },
+   "agent_fast": {
+    "times": [
+     0.00537,
+     0.006,
+     0.00731,
+     0.00685,
+     0.00426
+    ],
+    "verdicts": [
+     "EXACT",
+     "EXACT",
+     "EXACT",
+     "EXACT",
+     "EXACT"
+    ]
+   }
+  },
+  "q03": {
+   "duck_native": {
+    "times": [
+     0.01298,
+     0.01285,
+     0.01265,
+     0.01371,
+     0.01396
+    ],
+    "verdicts": [
+     "EXACT",
+     "EXACT",
+     "EXACT",
+     "EXACT",
+     "EXACT"
+    ]
+   },
+   "agent_store": {
+    "times": [
+     0.00079,
+     0.0014,
+     0.00094,
+     0.00079,
+     0.00073
+    ],
+    "verdicts": [
+     "EXACT",
+     "EXACT",
+     "EXACT",
+     "EXACT",
+     "EXACT"
+    ]
+   },
+   "agent_fast": {
+    "times": [
+     0.00328,
+     0.00485,
+     0.00454,
+     0.00406,
+     0.00303
+    ],
+    "verdicts": [
+     "EXACT",
+     "EXACT",
+     "EXACT",
+     "EXACT",
+     "EXACT"
+    ]
+   }
+  },
+  "q09": {
+   "duck_native": {
+    "times": [
+     0.04312,
+     0.05806,
+     0.0394,
+     0.04243,
+     0.03985
+    ],
+    "verdicts": [
+     "EXACT",
+     "EXACT",
+     "EXACT",
+     "EXACT",
+     "EXACT"
+    ]
+   },
+   "agent_store": {
+    "times": [
+     0.00387,
+     0.00554,
+     0.00372,
+     0.00379,
+     0.00346
+    ],
+    "verdicts": [
+     "EXACT",
+     "EXACT",
+     "EXACT",
+     "EXACT",
+     "EXACT"
+    ]
+   },
+   "agent_fast": {
+    "times": [
+     0.02552,
+     0.02331,
+     0.02251,
+     0.02276,
+     0.02214
+    ],
+    "verdicts": [
+     "EXACT",
+     "EXACT",
+     "EXACT",
+     "EXACT",
+     "EXACT"
+    ]
+   }
+  },
+  "q18": {
+   "duck_native": {
+    "times": [
+     0.02679,
+     0.02625,
+     0.02518,
+     0.02516,
+     0.02575
+    ],
+    "verdicts": [
+     "EXACT",
+     "EXACT",
+     "EXACT",
+     "EXACT",
+     "EXACT"
+    ]
+   },
+   "agent_store": {
+    "times": [
+     0.00206,
+     0.00238,
+     0.00195,
+     0.00215,
+     0.00231
+    ],
+    "verdicts": [
+     "EXACT",
+     "EXACT",
+     "EXACT",
+     "EXACT",
+     "EXACT"
+    ]
+   },
+   "agent_fast": {
+    "times": [
+     0.00462,
+     0.00389,
+     0.00399,
+     0.00391,
+     0.00481
+    ],
+    "verdicts": [
+     "EXACT",
+     "EXACT",
+     "EXACT",
+     "EXACT",
+     "EXACT"
+    ]
+   }
+  }
+ },
+ "loadavg_end": [
+  6.802734375,
+  5.5703125,
+  5.7451171875
+ ]
+}

@@ -1,0 +1,150 @@
+{
+ "duckdb": "2.0.1",
+ "files": {
+  "orig": "/path/to/AgentDB/pilot/data/sf10/tpch.duckdb",
+  "v2": "/path/to/AgentDB/pilot/data/sf10/tpch.v2.duckdb"
+ },
+ "recorded": "/path/to/AgentDB/demo/recorded/q3",
+ "threads": 32,
+ "reps": 7,
+ "started": "2026-11-29 08:41:14",
+ "loadavg": [
+  11.1064453125,
+  11.90673828125,
+  10.91455078125
+ ],
+ "sets": [
+  {
+   "params": [
+    "BUILDING",
+    "1995-03-15",
+    "1995-03-15"
+   ],
+   "rows": 10,
+   "duck_orig": 0.08237490500323474,
+   "duck_v2": 0.24526712903752923,
+   "quick": 0.002359598991461098,
+   "quick_ok": true,
+   "optimized": 0.0006336719961836934,
+   "optimized_ok": true
+  },
+  {
+   "params": [
+    "HOUSEHOLD",
+    "1995-03-08",
+    "1995-03-08"
+   ],
+   "rows": 10,
+   "duck_orig": 0.19359464605804533,
+   "duck_v2": 0.05833286407869309,
+   "quick": 0.001860199961811304,
+   "quick_ok": true,
+   "optimized": 0.000641596969217062,
+   "optimized_ok": true
+  },
+  {
+   "params": [
+    "BUILDING",
+    "1995-03-18",
+    "1995-03-18"
+   ],
+   "rows": 10,
+   "duck_orig": 0.2729650189867243,
+   "duck_v2": 0.24186344596091658,
+   "quick": 0.0022028840612620115,
+   "quick_ok": true,
+   "optimized": 0.000504699070006609,
+   "optimized_ok": true
+  },
+  {
+   "params": [
+    "HOUSEHOLD",
+    "1995-03-12",
+    "1995-03-12"
+   ],
+   "rows": 10,
+   "duck_orig": 0.18625983700621873,
+   "duck_v2": 0.2725797239691019,
+   "quick": 0.0019719599513337016,
+   "quick_ok": true,
+   "optimized": 0.0007475570309907198,
+   "optimized_ok": true
+  },
+  {
+   "params": [
+    "HOUSEHOLD",
+    "1995-03-16",
+    "1995-03-16"
+   ],
+   "rows": 10,
+   "duck_orig": 0.11682913498952985,
+   "duck_v2": 0.10744109295774251,
+   "quick": 0.003076176973991096,
+   "quick_ok": true,
+   "optimized": 0.0013310130452737212,
+   "optimized_ok": true
+  },
+  {
+   "params": [
+    "HOUSEHOLD",
+    "1995-03-03",
+    "1995-03-03"
+   ],
+   "rows": 10,
+   "duck_orig": 0.2226057160878554,
+   "duck_v2": 0.17091026005800813,
+   "quick": 0.001982979942113161,
+   "quick_ok": true,
+   "optimized": 0.0006361970445141196,
+   "optimized_ok": true
+  },
+  {
+   "params": [
+    "MACHINERY",
+    "1995-03-01",
+    "1995-03-01"
+   ],
+   "rows": 10,
+   "duck_orig": 0.23293348704464734,
+   "duck_v2": 0.06386475102044642,
+   "quick": 0.0020457289647310972,
+   "quick_ok": true,
+   "optimized": 0.0007111779414117336,
+   "optimized_ok": true
+  },
+  {
+   "params": [
+    "HOUSEHOLD",
+    "1995-03-09",
+    "1995-03-09"
+   ],
+   "rows": 10,
+   "duck_orig": 0.22824619803577662,
+   "duck_v2": 0.19843800889793783,
+   "quick": 0.002635949058458209,
+   "quick_ok": true,
+   "optimized": 0.0006332710618153214,
+   "optimized_ok": true
+  },
+  {
+   "params": [
+    "BUILDING",
+    "1995-03-08",
+    "1995-03-08"
+   ],
+   "rows": 10,
+   "duck_orig": 0.27959760604426265,
+   "duck_v2": 0.07579746993724257,
+   "quick": 0.001886458951048553,
+   "quick_ok": true,
+   "optimized": 0.0006618149345740676,
+   "optimized_ok": true
+  }
+ ],
+ "geo_ms": {
+  "duck": 127.038,
+  "quick": 2.175,
+  "optimized": 0.705
+ },
+ "all_exact": true
+}

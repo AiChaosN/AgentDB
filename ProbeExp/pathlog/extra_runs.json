@@ -1,0 +1,4157 @@
+{
+ "meta": {
+  "what": "runs that are NOT part of the 502 per set: parameter sets without a reference answer, and the SF1 development store (stores/agent_sf1); same record format as results/pathlog.json"
+ },
+ "runs": [
+  {
+   "set": "param",
+   "query": "q09",
+   "store": "adv_wide",
+   "threads": 1,
+   "params": [
+    "a"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "pk_unique.part": "fast",
+    "pk_unique.partsupp": "fast",
+    "pk_unique.supplier": "fast",
+    "pk_unique.nation": "fast",
+    "pk_unique.orders": "fast",
+    "enc.p_name": "fast",
+    "ps_offsets": "fast",
+    "fk_valid.ps_suppkey": "fast",
+    "minmax.o_orderdate": "fast",
+    "minmax.group_domain": "fast",
+    "fk_valid.l_partkey,l_suppkey": "fast",
+    "minmax.arith_bound": "general",
+    "col_widths": "general",
+    "sorted.o_orderdate": "fast",
+    "zone.l_orderkey_row": "fast"
+   },
+   "identical": true,
+   "class": "general",
+   "orig_exit_code": 0,
+   "stdout_bytes": 7224
+  },
+  {
+   "set": "param",
+   "query": "q09",
+   "store": "adv_wide",
+   "threads": 32,
+   "params": [
+    "a"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "pk_unique.part": "fast",
+    "pk_unique.partsupp": "fast",
+    "pk_unique.supplier": "fast",
+    "pk_unique.nation": "fast",
+    "pk_unique.orders": "fast",
+    "enc.p_name": "fast",
+    "ps_offsets": "fast",
+    "fk_valid.ps_suppkey": "fast",
+    "minmax.o_orderdate": "fast",
+    "minmax.group_domain": "fast",
+    "fk_valid.l_partkey,l_suppkey": "fast",
+    "minmax.arith_bound": "general",
+    "col_widths": "general",
+    "sorted.o_orderdate": "fast",
+    "zone.l_orderkey_row": "fast"
+   },
+   "identical": true,
+   "class": "general",
+   "orig_exit_code": 0,
+   "stdout_bytes": 7224
+  },
+  {
+   "set": "param_m2",
+   "query": "q09",
+   "store": "adv_wide",
+   "threads": 1,
+   "params": [
+    "a"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "enc.p_name": "fast",
+    "fk_valid.l_partkey,l_suppkey": "fast",
+    "fk_valid.l_partkey": "fast",
+    "fk_valid.l_suppkey": "fast",
+    "fk_valid.l_orderkey": "fast",
+    "fk_valid.ps_partkey": "fast",
+    "fk_valid.ps_suppkey": "fast",
+    "fk_valid.s_nationkey": "fast",
+    "li_offsets": "fast",
+    "clustered_by_order": "fast",
+    "sorted.o_orderdate": "fast",
+    "rows.domain_limits": "fast",
+    "minmax.arith_bound": "general",
+    "plan.general_path": "general"
+   },
+   "identical": true,
+   "class": "general",
+   "orig_exit_code": 0,
+   "stdout_bytes": 7224
+  },
+  {
+   "set": "param_m2",
+   "query": "q09",
+   "store": "adv_wide",
+   "threads": 32,
+   "params": [
+    "a"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "enc.p_name": "fast",
+    "fk_valid.l_partkey,l_suppkey": "fast",
+    "fk_valid.l_partkey": "fast",
+    "fk_valid.l_suppkey": "fast",
+    "fk_valid.l_orderkey": "fast",
+    "fk_valid.ps_partkey": "fast",
+    "fk_valid.ps_suppkey": "fast",
+    "fk_valid.s_nationkey": "fast",
+    "li_offsets": "fast",
+    "clustered_by_order": "fast",
+    "sorted.o_orderdate": "fast",
+    "rows.domain_limits": "fast",
+    "minmax.arith_bound": "general",
+    "plan.general_path": "general"
+   },
+   "identical": true,
+   "class": "general",
+   "orig_exit_code": 0,
+   "stdout_bytes": 7224
+  },
+  {
+   "set": "param",
+   "query": "q01",
+   "store": "sf1",
+   "threads": 1,
+   "params": [
+    "1998-09-02"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "reader.lite_catalog": "fast",
+    "col_widths": "fast",
+    "enc.flags_char1": "fast",
+    "minmax.arith_bound": "fast",
+    "zone.l_shipdate": "fast",
+    "zone.l_returnflag": "fast",
+    "zone.l_linestatus": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 529
+  },
+  {
+   "set": "param",
+   "query": "q01",
+   "store": "sf1",
+   "threads": 32,
+   "params": [
+    "1998-09-02"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "reader.lite_catalog": "fast",
+    "col_widths": "fast",
+    "enc.flags_char1": "fast",
+    "minmax.arith_bound": "fast",
+    "zone.l_shipdate": "fast",
+    "zone.l_returnflag": "fast",
+    "zone.l_linestatus": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 529
+  },
+  {
+   "set": "param",
+   "query": "q01",
+   "store": "sf1",
+   "threads": 1,
+   "params": [
+    "1800-01-01"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "reader.lite_catalog": "fast",
+    "col_widths": "fast",
+    "enc.flags_char1": "fast",
+    "minmax.arith_bound": "fast",
+    "zone.l_shipdate": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 0
+  },
+  {
+   "set": "param",
+   "query": "q01",
+   "store": "sf1",
+   "threads": 32,
+   "params": [
+    "1800-01-01"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "reader.lite_catalog": "fast",
+    "col_widths": "fast",
+    "enc.flags_char1": "fast",
+    "minmax.arith_bound": "fast",
+    "zone.l_shipdate": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 0
+  },
+  {
+   "set": "param",
+   "query": "q01",
+   "store": "sf1",
+   "threads": 1,
+   "params": [
+    "1998-07-08"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "reader.lite_catalog": "fast",
+    "col_widths": "fast",
+    "enc.flags_char1": "fast",
+    "minmax.arith_bound": "fast",
+    "zone.l_shipdate": "fast",
+    "zone.l_returnflag": "fast",
+    "zone.l_linestatus": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 531
+  },
+  {
+   "set": "param",
+   "query": "q01",
+   "store": "sf1",
+   "threads": 32,
+   "params": [
+    "1998-07-08"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "reader.lite_catalog": "fast",
+    "col_widths": "fast",
+    "enc.flags_char1": "fast",
+    "minmax.arith_bound": "fast",
+    "zone.l_shipdate": "fast",
+    "zone.l_returnflag": "fast",
+    "zone.l_linestatus": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 531
+  },
+  {
+   "set": "param",
+   "query": "q01",
+   "store": "sf1",
+   "threads": 1,
+   "params": [
+    "2200-12-31"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "reader.lite_catalog": "fast",
+    "col_widths": "fast",
+    "enc.flags_char1": "fast",
+    "minmax.arith_bound": "fast",
+    "zone.l_shipdate": "fast",
+    "zone.l_returnflag": "fast",
+    "zone.l_linestatus": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 530
+  },
+  {
+   "set": "param",
+   "query": "q01",
+   "store": "sf1",
+   "threads": 32,
+   "params": [
+    "2200-12-31"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "reader.lite_catalog": "fast",
+    "col_widths": "fast",
+    "enc.flags_char1": "fast",
+    "minmax.arith_bound": "fast",
+    "zone.l_shipdate": "fast",
+    "zone.l_returnflag": "fast",
+    "zone.l_linestatus": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 530
+  },
+  {
+   "set": "param",
+   "query": "q01",
+   "store": "sf1",
+   "threads": 1,
+   "params": [
+    "1997-06-02"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "reader.lite_catalog": "fast",
+    "col_widths": "fast",
+    "enc.flags_char1": "fast",
+    "minmax.arith_bound": "fast",
+    "zone.l_shipdate": "fast",
+    "zone.l_returnflag": "fast",
+    "zone.l_linestatus": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 527
+  },
+  {
+   "set": "param",
+   "query": "q01",
+   "store": "sf1",
+   "threads": 32,
+   "params": [
+    "1997-06-02"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "reader.lite_catalog": "fast",
+    "col_widths": "fast",
+    "enc.flags_char1": "fast",
+    "minmax.arith_bound": "fast",
+    "zone.l_shipdate": "fast",
+    "zone.l_returnflag": "fast",
+    "zone.l_linestatus": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 527
+  },
+  {
+   "set": "param",
+   "query": "q01",
+   "store": "sf1",
+   "threads": 1,
+   "params": [
+    "1992-06-09"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "reader.lite_catalog": "fast",
+    "col_widths": "fast",
+    "enc.flags_char1": "fast",
+    "minmax.arith_bound": "fast",
+    "zone.l_shipdate": "fast",
+    "zone.l_returnflag": "fast",
+    "zone.l_linestatus": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 256
+  },
+  {
+   "set": "param",
+   "query": "q01",
+   "store": "sf1",
+   "threads": 32,
+   "params": [
+    "1992-06-09"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "reader.lite_catalog": "fast",
+    "col_widths": "fast",
+    "enc.flags_char1": "fast",
+    "minmax.arith_bound": "fast",
+    "zone.l_shipdate": "fast",
+    "zone.l_returnflag": "fast",
+    "zone.l_linestatus": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 256
+  },
+  {
+   "set": "param",
+   "query": "q06",
+   "store": "sf1",
+   "threads": 1,
+   "params": [
+    "1994-01-01",
+    "1995-01-01",
+    "0.05",
+    "0.07",
+    "24"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "minmax.l_shipdate": "fast",
+    "minmax.l_discount": "fast",
+    "minmax.l_quantity": "fast",
+    "col_widths": "fast",
+    "minmax.arith_bound": "fast",
+    "minmax.product_fits_int32": "fast",
+    "zone.l_shipdate": "fast",
+    "zone.l_discount": "fast",
+    "zone.l_quantity": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 15
+  },
+  {
+   "set": "param",
+   "query": "q06",
+   "store": "sf1",
+   "threads": 32,
+   "params": [
+    "1994-01-01",
+    "1995-01-01",
+    "0.05",
+    "0.07",
+    "24"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "minmax.l_shipdate": "fast",
+    "minmax.l_discount": "fast",
+    "minmax.l_quantity": "fast",
+    "col_widths": "fast",
+    "minmax.arith_bound": "fast",
+    "minmax.product_fits_int32": "fast",
+    "zone.l_shipdate": "fast",
+    "zone.l_discount": "fast",
+    "zone.l_quantity": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 15
+  },
+  {
+   "set": "param",
+   "query": "q06",
+   "store": "sf1",
+   "threads": 1,
+   "params": [
+    "1900-01-01",
+    "2200-01-01",
+    "0.00",
+    "1.00",
+    "99999999"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "minmax.l_shipdate": "fast",
+    "minmax.l_discount": "fast",
+    "minmax.l_quantity": "fast",
+    "col_widths": "fast",
+    "minmax.arith_bound": "fast",
+    "minmax.product_fits_int32": "fast",
+    "zone.l_shipdate": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 17
+  },
+  {
+   "set": "param",
+   "query": "q06",
+   "store": "sf1",
+   "threads": 32,
+   "params": [
+    "1900-01-01",
+    "2200-01-01",
+    "0.00",
+    "1.00",
+    "99999999"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "minmax.l_shipdate": "fast",
+    "minmax.l_discount": "fast",
+    "minmax.l_quantity": "fast",
+    "col_widths": "fast",
+    "minmax.arith_bound": "fast",
+    "minmax.product_fits_int32": "fast",
+    "zone.l_shipdate": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 17
+  },
+  {
+   "set": "param",
+   "query": "q06",
+   "store": "sf1",
+   "threads": 1,
+   "params": [
+    "1992-06-10",
+    "1998-10-07",
+    "0.00",
+    "0.02",
+    "1"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "minmax.l_shipdate": "fast",
+    "minmax.l_discount": "fast",
+    "minmax.l_quantity": "fast",
+    "plan.empty_result_shortcut": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 5
+  },
+  {
+   "set": "param",
+   "query": "q06",
+   "store": "sf1",
+   "threads": 32,
+   "params": [
+    "1992-06-10",
+    "1998-10-07",
+    "0.00",
+    "0.02",
+    "1"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "minmax.l_shipdate": "fast",
+    "minmax.l_discount": "fast",
+    "minmax.l_quantity": "fast",
+    "plan.empty_result_shortcut": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 5
+  },
+  {
+   "set": "param",
+   "query": "q06",
+   "store": "sf1",
+   "threads": 1,
+   "params": [
+    "1995-07-09",
+    "1996-04-01",
+    "0.08",
+    "0.09",
+    "24"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "minmax.l_shipdate": "fast",
+    "minmax.l_discount": "fast",
+    "minmax.l_quantity": "fast",
+    "col_widths": "fast",
+    "minmax.arith_bound": "fast",
+    "minmax.product_fits_int32": "fast",
+    "zone.l_shipdate": "fast",
+    "zone.l_discount": "fast",
+    "zone.l_quantity": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 14
+  },
+  {
+   "set": "param",
+   "query": "q06",
+   "store": "sf1",
+   "threads": 32,
+   "params": [
+    "1995-07-09",
+    "1996-04-01",
+    "0.08",
+    "0.09",
+    "24"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "minmax.l_shipdate": "fast",
+    "minmax.l_discount": "fast",
+    "minmax.l_quantity": "fast",
+    "col_widths": "fast",
+    "minmax.arith_bound": "fast",
+    "minmax.product_fits_int32": "fast",
+    "zone.l_shipdate": "fast",
+    "zone.l_discount": "fast",
+    "zone.l_quantity": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 14
+  },
+  {
+   "set": "param",
+   "query": "q06",
+   "store": "sf1",
+   "threads": 1,
+   "params": [
+    "1991-01-16",
+    "1993-08-06",
+    "0.01",
+    "0.03",
+    "24"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "minmax.l_shipdate": "fast",
+    "minmax.l_discount": "fast",
+    "minmax.l_quantity": "fast",
+    "col_widths": "fast",
+    "minmax.arith_bound": "fast",
+    "minmax.product_fits_int32": "fast",
+    "zone.l_shipdate": "fast",
+    "zone.l_discount": "fast",
+    "zone.l_quantity": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 14
+  },
+  {
+   "set": "param",
+   "query": "q06",
+   "store": "sf1",
+   "threads": 32,
+   "params": [
+    "1991-01-16",
+    "1993-08-06",
+    "0.01",
+    "0.03",
+    "24"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "minmax.l_shipdate": "fast",
+    "minmax.l_discount": "fast",
+    "minmax.l_quantity": "fast",
+    "col_widths": "fast",
+    "minmax.arith_bound": "fast",
+    "minmax.product_fits_int32": "fast",
+    "zone.l_shipdate": "fast",
+    "zone.l_discount": "fast",
+    "zone.l_quantity": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 14
+  },
+  {
+   "set": "param",
+   "query": "q06",
+   "store": "sf1",
+   "threads": 1,
+   "params": [
+    "1995-07-06",
+    "1998-08-14",
+    "0.07",
+    "0.07",
+    "51"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "minmax.l_shipdate": "fast",
+    "minmax.l_discount": "fast",
+    "minmax.l_quantity": "fast",
+    "col_widths": "fast",
+    "minmax.arith_bound": "fast",
+    "minmax.product_fits_int32": "fast",
+    "zone.l_shipdate": "fast",
+    "zone.l_discount": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 15
+  },
+  {
+   "set": "param",
+   "query": "q06",
+   "store": "sf1",
+   "threads": 32,
+   "params": [
+    "1995-07-06",
+    "1998-08-14",
+    "0.07",
+    "0.07",
+    "51"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "minmax.l_shipdate": "fast",
+    "minmax.l_discount": "fast",
+    "minmax.l_quantity": "fast",
+    "col_widths": "fast",
+    "minmax.arith_bound": "fast",
+    "minmax.product_fits_int32": "fast",
+    "zone.l_shipdate": "fast",
+    "zone.l_discount": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 15
+  },
+  {
+   "set": "param",
+   "query": "q06",
+   "store": "sf1",
+   "threads": 1,
+   "params": [
+    "1995-03-13",
+    "1996-06-14",
+    "0.03",
+    "0.04",
+    "24"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "minmax.l_shipdate": "fast",
+    "minmax.l_discount": "fast",
+    "minmax.l_quantity": "fast",
+    "col_widths": "fast",
+    "minmax.arith_bound": "fast",
+    "minmax.product_fits_int32": "fast",
+    "zone.l_shipdate": "fast",
+    "zone.l_discount": "fast",
+    "zone.l_quantity": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 14
+  },
+  {
+   "set": "param",
+   "query": "q06",
+   "store": "sf1",
+   "threads": 32,
+   "params": [
+    "1995-03-13",
+    "1996-06-14",
+    "0.03",
+    "0.04",
+    "24"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "minmax.l_shipdate": "fast",
+    "minmax.l_discount": "fast",
+    "minmax.l_quantity": "fast",
+    "col_widths": "fast",
+    "minmax.arith_bound": "fast",
+    "minmax.product_fits_int32": "fast",
+    "zone.l_shipdate": "fast",
+    "zone.l_discount": "fast",
+    "zone.l_quantity": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 14
+  },
+  {
+   "set": "param",
+   "query": "q06",
+   "store": "sf1",
+   "threads": 1,
+   "params": [
+    "1997-08-05",
+    "1997-10-18",
+    "0.06",
+    "0.10",
+    "1000000"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "minmax.l_shipdate": "fast",
+    "minmax.l_discount": "fast",
+    "minmax.l_quantity": "fast",
+    "col_widths": "fast",
+    "minmax.arith_bound": "fast",
+    "minmax.product_fits_int32": "fast",
+    "zone.l_shipdate": "fast",
+    "zone.l_discount": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 15
+  },
+  {
+   "set": "param",
+   "query": "q06",
+   "store": "sf1",
+   "threads": 32,
+   "params": [
+    "1997-08-05",
+    "1997-10-18",
+    "0.06",
+    "0.10",
+    "1000000"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "minmax.l_shipdate": "fast",
+    "minmax.l_discount": "fast",
+    "minmax.l_quantity": "fast",
+    "col_widths": "fast",
+    "minmax.arith_bound": "fast",
+    "minmax.product_fits_int32": "fast",
+    "zone.l_shipdate": "fast",
+    "zone.l_discount": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 15
+  },
+  {
+   "set": "param",
+   "query": "q03",
+   "store": "sf1",
+   "threads": 1,
+   "params": [
+    "BUILDING",
+    "1995-03-15",
+    "1995-03-15"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "pk_unique.orders": "fast",
+    "fk_rowid.o_custkey": "fast",
+    "enc.c_mktsegment": "fast",
+    "li_offsets": "fast",
+    "fk_valid.l_orderkey": "fast",
+    "sorted.o_orderdate": "fast",
+    "spread.l_shipdate-o_orderdate": "fast",
+    "col_widths": "fast",
+    "minmax.arith_bound": "fast",
+    "minmax.positive_terms": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 328
+  },
+  {
+   "set": "param",
+   "query": "q03",
+   "store": "sf1",
+   "threads": 32,
+   "params": [
+    "BUILDING",
+    "1995-03-15",
+    "1995-03-15"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "pk_unique.orders": "fast",
+    "fk_rowid.o_custkey": "fast",
+    "enc.c_mktsegment": "fast",
+    "li_offsets": "fast",
+    "fk_valid.l_orderkey": "fast",
+    "sorted.o_orderdate": "fast",
+    "spread.l_shipdate-o_orderdate": "fast",
+    "col_widths": "fast",
+    "minmax.arith_bound": "fast",
+    "minmax.positive_terms": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 328
+  },
+  {
+   "set": "param",
+   "query": "q03",
+   "store": "sf1",
+   "threads": 1,
+   "params": [
+    "MACHINERY",
+    "2200-01-01",
+    "1800-01-01"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "pk_unique.orders": "fast",
+    "fk_rowid.o_custkey": "fast",
+    "enc.c_mktsegment": "fast",
+    "li_offsets": "fast",
+    "fk_valid.l_orderkey": "fast",
+    "sorted.o_orderdate": "fast",
+    "spread.l_shipdate-o_orderdate": "fast",
+    "col_widths": "fast",
+    "minmax.arith_bound": "fast",
+    "minmax.positive_terms": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 327
+  },
+  {
+   "set": "param",
+   "query": "q03",
+   "store": "sf1",
+   "threads": 32,
+   "params": [
+    "MACHINERY",
+    "2200-01-01",
+    "1800-01-01"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "pk_unique.orders": "fast",
+    "fk_rowid.o_custkey": "fast",
+    "enc.c_mktsegment": "fast",
+    "li_offsets": "fast",
+    "fk_valid.l_orderkey": "fast",
+    "sorted.o_orderdate": "fast",
+    "spread.l_shipdate-o_orderdate": "fast",
+    "col_widths": "fast",
+    "minmax.arith_bound": "fast",
+    "minmax.positive_terms": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 327
+  },
+  {
+   "set": "param",
+   "query": "q03",
+   "store": "sf1",
+   "threads": 1,
+   "params": [
+    "MACHINERY",
+    "1993-02-17",
+    "1991-05-13"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "pk_unique.orders": "fast",
+    "fk_rowid.o_custkey": "fast",
+    "enc.c_mktsegment": "fast",
+    "li_offsets": "fast",
+    "fk_valid.l_orderkey": "fast",
+    "sorted.o_orderdate": "fast",
+    "spread.l_shipdate-o_orderdate": "fast",
+    "col_widths": "fast",
+    "minmax.arith_bound": "fast",
+    "minmax.positive_terms": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 328
+  },
+  {
+   "set": "param",
+   "query": "q03",
+   "store": "sf1",
+   "threads": 32,
+   "params": [
+    "MACHINERY",
+    "1993-02-17",
+    "1991-05-13"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "pk_unique.orders": "fast",
+    "fk_rowid.o_custkey": "fast",
+    "enc.c_mktsegment": "fast",
+    "li_offsets": "fast",
+    "fk_valid.l_orderkey": "fast",
+    "sorted.o_orderdate": "fast",
+    "spread.l_shipdate-o_orderdate": "fast",
+    "col_widths": "fast",
+    "minmax.arith_bound": "fast",
+    "minmax.positive_terms": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 328
+  },
+  {
+   "set": "param",
+   "query": "q03",
+   "store": "sf1",
+   "threads": 1,
+   "params": [
+    "MACHINERY",
+    "1992-10-18",
+    "1996-05-11"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "pk_unique.orders": "fast",
+    "fk_rowid.o_custkey": "fast",
+    "enc.c_mktsegment": "fast",
+    "li_offsets": "fast",
+    "fk_valid.l_orderkey": "fast",
+    "sorted.o_orderdate": "fast",
+    "spread.l_shipdate-o_orderdate": "fast",
+    "col_widths": "fast",
+    "minmax.arith_bound": "fast",
+    "minmax.positive_terms": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 0
+  },
+  {
+   "set": "param",
+   "query": "q03",
+   "store": "sf1",
+   "threads": 32,
+   "params": [
+    "MACHINERY",
+    "1992-10-18",
+    "1996-05-11"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "pk_unique.orders": "fast",
+    "fk_rowid.o_custkey": "fast",
+    "enc.c_mktsegment": "fast",
+    "li_offsets": "fast",
+    "fk_valid.l_orderkey": "fast",
+    "sorted.o_orderdate": "fast",
+    "spread.l_shipdate-o_orderdate": "fast",
+    "col_widths": "fast",
+    "minmax.arith_bound": "fast",
+    "minmax.positive_terms": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 0
+  },
+  {
+   "set": "param",
+   "query": "q03",
+   "store": "sf1",
+   "threads": 1,
+   "params": [
+    "FURNITURE",
+    "1991-06-10",
+    "1996-09-17"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "pk_unique.orders": "fast",
+    "fk_rowid.o_custkey": "fast",
+    "enc.c_mktsegment": "fast",
+    "li_offsets": "fast",
+    "fk_valid.l_orderkey": "fast",
+    "sorted.o_orderdate": "fast",
+    "spread.l_shipdate-o_orderdate": "fast",
+    "col_widths": "fast",
+    "minmax.arith_bound": "fast",
+    "minmax.positive_terms": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 0
+  },
+  {
+   "set": "param",
+   "query": "q03",
+   "store": "sf1",
+   "threads": 32,
+   "params": [
+    "FURNITURE",
+    "1991-06-10",
+    "1996-09-17"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "pk_unique.orders": "fast",
+    "fk_rowid.o_custkey": "fast",
+    "enc.c_mktsegment": "fast",
+    "li_offsets": "fast",
+    "fk_valid.l_orderkey": "fast",
+    "sorted.o_orderdate": "fast",
+    "spread.l_shipdate-o_orderdate": "fast",
+    "col_widths": "fast",
+    "minmax.arith_bound": "fast",
+    "minmax.positive_terms": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 0
+  },
+  {
+   "set": "param",
+   "query": "q03",
+   "store": "sf1",
+   "threads": 1,
+   "params": [
+    "HOUSEHOLD",
+    "1998-09-08",
+    "1994-09-23"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "pk_unique.orders": "fast",
+    "fk_rowid.o_custkey": "fast",
+    "enc.c_mktsegment": "fast",
+    "li_offsets": "fast",
+    "fk_valid.l_orderkey": "fast",
+    "sorted.o_orderdate": "fast",
+    "spread.l_shipdate-o_orderdate": "fast",
+    "col_widths": "fast",
+    "minmax.arith_bound": "fast",
+    "minmax.positive_terms": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 328
+  },
+  {
+   "set": "param",
+   "query": "q03",
+   "store": "sf1",
+   "threads": 32,
+   "params": [
+    "HOUSEHOLD",
+    "1998-09-08",
+    "1994-09-23"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "pk_unique.orders": "fast",
+    "fk_rowid.o_custkey": "fast",
+    "enc.c_mktsegment": "fast",
+    "li_offsets": "fast",
+    "fk_valid.l_orderkey": "fast",
+    "sorted.o_orderdate": "fast",
+    "spread.l_shipdate-o_orderdate": "fast",
+    "col_widths": "fast",
+    "minmax.arith_bound": "fast",
+    "minmax.positive_terms": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 328
+  },
+  {
+   "set": "param",
+   "query": "q03",
+   "store": "sf1",
+   "threads": 1,
+   "params": [
+    "MACHINERY",
+    "1999-02-10",
+    "1992-01-21"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "pk_unique.orders": "fast",
+    "fk_rowid.o_custkey": "fast",
+    "enc.c_mktsegment": "fast",
+    "li_offsets": "fast",
+    "fk_valid.l_orderkey": "fast",
+    "sorted.o_orderdate": "fast",
+    "spread.l_shipdate-o_orderdate": "fast",
+    "col_widths": "fast",
+    "minmax.arith_bound": "fast",
+    "minmax.positive_terms": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 327
+  },
+  {
+   "set": "param",
+   "query": "q03",
+   "store": "sf1",
+   "threads": 32,
+   "params": [
+    "MACHINERY",
+    "1999-02-10",
+    "1992-01-21"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "pk_unique.orders": "fast",
+    "fk_rowid.o_custkey": "fast",
+    "enc.c_mktsegment": "fast",
+    "li_offsets": "fast",
+    "fk_valid.l_orderkey": "fast",
+    "sorted.o_orderdate": "fast",
+    "spread.l_shipdate-o_orderdate": "fast",
+    "col_widths": "fast",
+    "minmax.arith_bound": "fast",
+    "minmax.positive_terms": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 327
+  },
+  {
+   "set": "param",
+   "query": "q03",
+   "store": "sf1",
+   "threads": 1,
+   "params": [
+    "FURNITURE",
+    "1995-07-12",
+    "1994-01-24"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "pk_unique.orders": "fast",
+    "fk_rowid.o_custkey": "fast",
+    "enc.c_mktsegment": "fast",
+    "li_offsets": "fast",
+    "fk_valid.l_orderkey": "fast",
+    "sorted.o_orderdate": "fast",
+    "spread.l_shipdate-o_orderdate": "fast",
+    "col_widths": "fast",
+    "minmax.arith_bound": "fast",
+    "minmax.positive_terms": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 325
+  },
+  {
+   "set": "param",
+   "query": "q03",
+   "store": "sf1",
+   "threads": 32,
+   "params": [
+    "FURNITURE",
+    "1995-07-12",
+    "1994-01-24"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "pk_unique.orders": "fast",
+    "fk_rowid.o_custkey": "fast",
+    "enc.c_mktsegment": "fast",
+    "li_offsets": "fast",
+    "fk_valid.l_orderkey": "fast",
+    "sorted.o_orderdate": "fast",
+    "spread.l_shipdate-o_orderdate": "fast",
+    "col_widths": "fast",
+    "minmax.arith_bound": "fast",
+    "minmax.positive_terms": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 325
+  },
+  {
+   "set": "param",
+   "query": "q09",
+   "store": "sf1",
+   "threads": 1,
+   "params": [
+    "green"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "pk_unique.part": "fast",
+    "pk_unique.partsupp": "fast",
+    "pk_unique.supplier": "fast",
+    "pk_unique.nation": "fast",
+    "pk_unique.orders": "fast",
+    "enc.p_name": "fast",
+    "ps_offsets": "fast",
+    "fk_valid.ps_suppkey": "fast",
+    "minmax.o_orderdate": "fast",
+    "minmax.group_domain": "fast",
+    "fk_valid.l_partkey,l_suppkey": "fast",
+    "minmax.arith_bound": "fast",
+    "col_widths": "fast",
+    "fk_valid.l_suppkey": "fast",
+    "sorted.o_orderdate": "fast",
+    "zone.l_orderkey_row": "fast",
+    "plan.supplier_via_partsupp": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 4739
+  },
+  {
+   "set": "param",
+   "query": "q09",
+   "store": "sf1",
+   "threads": 32,
+   "params": [
+    "green"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "pk_unique.part": "fast",
+    "pk_unique.partsupp": "fast",
+    "pk_unique.supplier": "fast",
+    "pk_unique.nation": "fast",
+    "pk_unique.orders": "fast",
+    "enc.p_name": "fast",
+    "ps_offsets": "fast",
+    "fk_valid.ps_suppkey": "fast",
+    "minmax.o_orderdate": "fast",
+    "minmax.group_domain": "fast",
+    "fk_valid.l_partkey,l_suppkey": "fast",
+    "minmax.arith_bound": "fast",
+    "col_widths": "fast",
+    "fk_valid.l_suppkey": "fast",
+    "sorted.o_orderdate": "fast",
+    "zone.l_orderkey_row": "fast",
+    "plan.supplier_via_partsupp": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 4739
+  },
+  {
+   "set": "param",
+   "query": "q09",
+   "store": "sf1",
+   "threads": 1,
+   "params": [
+    "gree"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "pk_unique.part": "fast",
+    "pk_unique.partsupp": "fast",
+    "pk_unique.supplier": "fast",
+    "pk_unique.nation": "fast",
+    "pk_unique.orders": "fast",
+    "enc.p_name": "fast",
+    "ps_offsets": "fast",
+    "fk_valid.ps_suppkey": "fast",
+    "minmax.o_orderdate": "fast",
+    "minmax.group_domain": "fast",
+    "fk_valid.l_partkey,l_suppkey": "fast",
+    "minmax.arith_bound": "fast",
+    "col_widths": "fast",
+    "fk_valid.l_suppkey": "fast",
+    "sorted.o_orderdate": "fast",
+    "zone.l_orderkey_row": "fast",
+    "plan.supplier_via_partsupp": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 4739
+  },
+  {
+   "set": "param",
+   "query": "q09",
+   "store": "sf1",
+   "threads": 32,
+   "params": [
+    "gree"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "pk_unique.part": "fast",
+    "pk_unique.partsupp": "fast",
+    "pk_unique.supplier": "fast",
+    "pk_unique.nation": "fast",
+    "pk_unique.orders": "fast",
+    "enc.p_name": "fast",
+    "ps_offsets": "fast",
+    "fk_valid.ps_suppkey": "fast",
+    "minmax.o_orderdate": "fast",
+    "minmax.group_domain": "fast",
+    "fk_valid.l_partkey,l_suppkey": "fast",
+    "minmax.arith_bound": "fast",
+    "col_widths": "fast",
+    "fk_valid.l_suppkey": "fast",
+    "sorted.o_orderdate": "fast",
+    "zone.l_orderkey_row": "fast",
+    "plan.supplier_via_partsupp": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 4739
+  },
+  {
+   "set": "param",
+   "query": "q09",
+   "store": "sf1",
+   "threads": 1,
+   "params": [
+    "blue"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "pk_unique.part": "fast",
+    "pk_unique.partsupp": "fast",
+    "pk_unique.supplier": "fast",
+    "pk_unique.nation": "fast",
+    "pk_unique.orders": "fast",
+    "enc.p_name": "fast",
+    "ps_offsets": "fast",
+    "fk_valid.ps_suppkey": "fast",
+    "minmax.o_orderdate": "fast",
+    "minmax.group_domain": "fast",
+    "fk_valid.l_partkey,l_suppkey": "fast",
+    "minmax.arith_bound": "fast",
+    "col_widths": "fast",
+    "fk_valid.l_suppkey": "fast",
+    "sorted.o_orderdate": "fast",
+    "zone.l_orderkey_row": "fast",
+    "plan.supplier_via_partsupp": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 4739
+  },
+  {
+   "set": "param",
+   "query": "q09",
+   "store": "sf1",
+   "threads": 32,
+   "params": [
+    "blue"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "pk_unique.part": "fast",
+    "pk_unique.partsupp": "fast",
+    "pk_unique.supplier": "fast",
+    "pk_unique.nation": "fast",
+    "pk_unique.orders": "fast",
+    "enc.p_name": "fast",
+    "ps_offsets": "fast",
+    "fk_valid.ps_suppkey": "fast",
+    "minmax.o_orderdate": "fast",
+    "minmax.group_domain": "fast",
+    "fk_valid.l_partkey,l_suppkey": "fast",
+    "minmax.arith_bound": "fast",
+    "col_widths": "fast",
+    "fk_valid.l_suppkey": "fast",
+    "sorted.o_orderdate": "fast",
+    "zone.l_orderkey_row": "fast",
+    "plan.supplier_via_partsupp": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 4739
+  },
+  {
+   "set": "param",
+   "query": "q09",
+   "store": "sf1",
+   "threads": 1,
+   "params": [
+    "GREEN"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "pk_unique.part": "fast",
+    "pk_unique.partsupp": "fast",
+    "pk_unique.supplier": "fast",
+    "pk_unique.nation": "fast",
+    "pk_unique.orders": "fast",
+    "enc.p_name": "fast",
+    "ps_offsets": "fast",
+    "fk_valid.ps_suppkey": "fast",
+    "minmax.o_orderdate": "fast",
+    "minmax.group_domain": "fast",
+    "fk_valid.l_partkey,l_suppkey": "fast",
+    "minmax.arith_bound": "fast",
+    "col_widths": "fast",
+    "fk_valid.l_suppkey": "fast",
+    "sorted.o_orderdate": "fast",
+    "zone.l_orderkey_row": "fast",
+    "plan.supplier_via_partsupp": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 0
+  },
+  {
+   "set": "param",
+   "query": "q09",
+   "store": "sf1",
+   "threads": 32,
+   "params": [
+    "GREEN"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "pk_unique.part": "fast",
+    "pk_unique.partsupp": "fast",
+    "pk_unique.supplier": "fast",
+    "pk_unique.nation": "fast",
+    "pk_unique.orders": "fast",
+    "enc.p_name": "fast",
+    "ps_offsets": "fast",
+    "fk_valid.ps_suppkey": "fast",
+    "minmax.o_orderdate": "fast",
+    "minmax.group_domain": "fast",
+    "fk_valid.l_partkey,l_suppkey": "fast",
+    "minmax.arith_bound": "fast",
+    "col_widths": "fast",
+    "fk_valid.l_suppkey": "fast",
+    "sorted.o_orderdate": "fast",
+    "zone.l_orderkey_row": "fast",
+    "plan.supplier_via_partsupp": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 0
+  },
+  {
+   "set": "param",
+   "query": "q09",
+   "store": "sf1",
+   "threads": 1,
+   "params": [
+    "zzzz"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "pk_unique.part": "fast",
+    "pk_unique.partsupp": "fast",
+    "pk_unique.supplier": "fast",
+    "pk_unique.nation": "fast",
+    "pk_unique.orders": "fast",
+    "enc.p_name": "fast",
+    "ps_offsets": "fast",
+    "fk_valid.ps_suppkey": "fast",
+    "minmax.o_orderdate": "fast",
+    "minmax.group_domain": "fast",
+    "fk_valid.l_partkey,l_suppkey": "fast",
+    "minmax.arith_bound": "fast",
+    "col_widths": "fast",
+    "fk_valid.l_suppkey": "fast",
+    "sorted.o_orderdate": "fast",
+    "zone.l_orderkey_row": "fast",
+    "plan.supplier_via_partsupp": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 0
+  },
+  {
+   "set": "param",
+   "query": "q09",
+   "store": "sf1",
+   "threads": 32,
+   "params": [
+    "zzzz"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "pk_unique.part": "fast",
+    "pk_unique.partsupp": "fast",
+    "pk_unique.supplier": "fast",
+    "pk_unique.nation": "fast",
+    "pk_unique.orders": "fast",
+    "enc.p_name": "fast",
+    "ps_offsets": "fast",
+    "fk_valid.ps_suppkey": "fast",
+    "minmax.o_orderdate": "fast",
+    "minmax.group_domain": "fast",
+    "fk_valid.l_partkey,l_suppkey": "fast",
+    "minmax.arith_bound": "fast",
+    "col_widths": "fast",
+    "fk_valid.l_suppkey": "fast",
+    "sorted.o_orderdate": "fast",
+    "zone.l_orderkey_row": "fast",
+    "plan.supplier_via_partsupp": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 0
+  },
+  {
+   "set": "param",
+   "query": "q09",
+   "store": "sf1",
+   "threads": 1,
+   "params": [
+    "red"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "pk_unique.part": "fast",
+    "pk_unique.partsupp": "fast",
+    "pk_unique.supplier": "fast",
+    "pk_unique.nation": "fast",
+    "pk_unique.orders": "fast",
+    "enc.p_name": "fast",
+    "ps_offsets": "fast",
+    "fk_valid.ps_suppkey": "fast",
+    "minmax.o_orderdate": "fast",
+    "minmax.group_domain": "fast",
+    "fk_valid.l_partkey,l_suppkey": "fast",
+    "minmax.arith_bound": "fast",
+    "col_widths": "fast",
+    "fk_valid.l_suppkey": "fast",
+    "sorted.o_orderdate": "fast",
+    "zone.l_orderkey_row": "fast",
+    "plan.supplier_via_partsupp": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 4739
+  },
+  {
+   "set": "param",
+   "query": "q09",
+   "store": "sf1",
+   "threads": 32,
+   "params": [
+    "red"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "pk_unique.part": "fast",
+    "pk_unique.partsupp": "fast",
+    "pk_unique.supplier": "fast",
+    "pk_unique.nation": "fast",
+    "pk_unique.orders": "fast",
+    "enc.p_name": "fast",
+    "ps_offsets": "fast",
+    "fk_valid.ps_suppkey": "fast",
+    "minmax.o_orderdate": "fast",
+    "minmax.group_domain": "fast",
+    "fk_valid.l_partkey,l_suppkey": "fast",
+    "minmax.arith_bound": "fast",
+    "col_widths": "fast",
+    "fk_valid.l_suppkey": "fast",
+    "sorted.o_orderdate": "fast",
+    "zone.l_orderkey_row": "fast",
+    "plan.supplier_via_partsupp": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 4739
+  },
+  {
+   "set": "param",
+   "query": "q09",
+   "store": "sf1",
+   "threads": 1,
+   "params": [
+    "a"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "pk_unique.part": "fast",
+    "pk_unique.partsupp": "fast",
+    "pk_unique.supplier": "fast",
+    "pk_unique.nation": "fast",
+    "pk_unique.orders": "fast",
+    "enc.p_name": "fast",
+    "ps_offsets": "fast",
+    "fk_valid.ps_suppkey": "fast",
+    "minmax.o_orderdate": "fast",
+    "minmax.group_domain": "fast",
+    "fk_valid.l_partkey,l_suppkey": "fast",
+    "minmax.arith_bound": "fast",
+    "col_widths": "fast",
+    "fk_valid.l_suppkey": "fast",
+    "sorted.o_orderdate": "fast",
+    "zone.l_orderkey_row": "fast",
+    "plan.supplier_via_l_suppkey_row": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 4914
+  },
+  {
+   "set": "param",
+   "query": "q09",
+   "store": "sf1",
+   "threads": 32,
+   "params": [
+    "a"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "pk_unique.part": "fast",
+    "pk_unique.partsupp": "fast",
+    "pk_unique.supplier": "fast",
+    "pk_unique.nation": "fast",
+    "pk_unique.orders": "fast",
+    "enc.p_name": "fast",
+    "ps_offsets": "fast",
+    "fk_valid.ps_suppkey": "fast",
+    "minmax.o_orderdate": "fast",
+    "minmax.group_domain": "fast",
+    "fk_valid.l_partkey,l_suppkey": "fast",
+    "minmax.arith_bound": "fast",
+    "col_widths": "fast",
+    "fk_valid.l_suppkey": "fast",
+    "sorted.o_orderdate": "fast",
+    "zone.l_orderkey_row": "fast",
+    "plan.supplier_via_l_suppkey_row": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 4914
+  },
+  {
+   "set": "param",
+   "query": "q18",
+   "store": "sf1",
+   "threads": 1,
+   "params": [
+    "300"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "pk_unique.orders": "fast",
+    "pk_unique.customer": "fast",
+    "minmax.arith_bound": "fast",
+    "li_offsets": "fast",
+    "minmax.l_quantity": "fast",
+    "col_widths": "fast",
+    "pk_dense.customer": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 3487
+  },
+  {
+   "set": "param",
+   "query": "q18",
+   "store": "sf1",
+   "threads": 32,
+   "params": [
+    "300"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "pk_unique.orders": "fast",
+    "pk_unique.customer": "fast",
+    "minmax.arith_bound": "fast",
+    "li_offsets": "fast",
+    "minmax.l_quantity": "fast",
+    "col_widths": "fast",
+    "pk_dense.customer": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 3487
+  },
+  {
+   "set": "param",
+   "query": "q18",
+   "store": "sf1",
+   "threads": 1,
+   "params": [
+    "50"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "pk_unique.orders": "fast",
+    "pk_unique.customer": "fast",
+    "minmax.arith_bound": "fast",
+    "li_offsets": "fast",
+    "minmax.l_quantity": "fast",
+    "col_widths": "fast",
+    "pk_dense.customer": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 6108
+  },
+  {
+   "set": "param",
+   "query": "q18",
+   "store": "sf1",
+   "threads": 32,
+   "params": [
+    "50"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "pk_unique.orders": "fast",
+    "pk_unique.customer": "fast",
+    "minmax.arith_bound": "fast",
+    "li_offsets": "fast",
+    "minmax.l_quantity": "fast",
+    "col_widths": "fast",
+    "pk_dense.customer": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 6108
+  },
+  {
+   "set": "param",
+   "query": "q18",
+   "store": "sf1",
+   "threads": 1,
+   "params": [
+    "250.5"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "pk_unique.orders": "fast",
+    "pk_unique.customer": "fast",
+    "minmax.arith_bound": "fast",
+    "li_offsets": "fast",
+    "minmax.l_quantity": "fast",
+    "col_widths": "fast",
+    "pk_dense.customer": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 6108
+  },
+  {
+   "set": "param",
+   "query": "q18",
+   "store": "sf1",
+   "threads": 32,
+   "params": [
+    "250.5"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "pk_unique.orders": "fast",
+    "pk_unique.customer": "fast",
+    "minmax.arith_bound": "fast",
+    "li_offsets": "fast",
+    "minmax.l_quantity": "fast",
+    "col_widths": "fast",
+    "pk_dense.customer": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 6108
+  },
+  {
+   "set": "param",
+   "query": "q18",
+   "store": "sf1",
+   "threads": 1,
+   "params": [
+    "99999999.99"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "pk_unique.orders": "fast",
+    "pk_unique.customer": "fast",
+    "minmax.arith_bound": "fast",
+    "li_offsets": "fast",
+    "minmax.l_quantity": "fast",
+    "col_widths": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 0
+  },
+  {
+   "set": "param",
+   "query": "q18",
+   "store": "sf1",
+   "threads": 32,
+   "params": [
+    "99999999.99"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "pk_unique.orders": "fast",
+    "pk_unique.customer": "fast",
+    "minmax.arith_bound": "fast",
+    "li_offsets": "fast",
+    "minmax.l_quantity": "fast",
+    "col_widths": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 0
+  },
+  {
+   "set": "param",
+   "query": "q18",
+   "store": "sf1",
+   "threads": 1,
+   "params": [
+    "-5"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "pk_unique.orders": "fast",
+    "pk_unique.customer": "fast",
+    "minmax.arith_bound": "fast",
+    "li_offsets": "fast",
+    "minmax.l_quantity": "fast",
+    "col_widths": "fast",
+    "pk_dense.customer": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 6108
+  },
+  {
+   "set": "param",
+   "query": "q18",
+   "store": "sf1",
+   "threads": 32,
+   "params": [
+    "-5"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "pk_unique.orders": "fast",
+    "pk_unique.customer": "fast",
+    "minmax.arith_bound": "fast",
+    "li_offsets": "fast",
+    "minmax.l_quantity": "fast",
+    "col_widths": "fast",
+    "pk_dense.customer": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 6108
+  },
+  {
+   "set": "param",
+   "query": "q18",
+   "store": "sf1",
+   "threads": 1,
+   "params": [
+    "312"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "pk_unique.orders": "fast",
+    "pk_unique.customer": "fast",
+    "minmax.arith_bound": "fast",
+    "li_offsets": "fast",
+    "minmax.l_quantity": "fast",
+    "col_widths": "fast",
+    "pk_dense.customer": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 617
+  },
+  {
+   "set": "param",
+   "query": "q18",
+   "store": "sf1",
+   "threads": 32,
+   "params": [
+    "312"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "pk_unique.orders": "fast",
+    "pk_unique.customer": "fast",
+    "minmax.arith_bound": "fast",
+    "li_offsets": "fast",
+    "minmax.l_quantity": "fast",
+    "col_widths": "fast",
+    "pk_dense.customer": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 617
+  },
+  {
+   "set": "param",
+   "query": "q18",
+   "store": "sf1",
+   "threads": 1,
+   "params": [
+    "100"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "pk_unique.orders": "fast",
+    "pk_unique.customer": "fast",
+    "minmax.arith_bound": "fast",
+    "li_offsets": "fast",
+    "minmax.l_quantity": "fast",
+    "col_widths": "fast",
+    "pk_dense.customer": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 6108
+  },
+  {
+   "set": "param",
+   "query": "q18",
+   "store": "sf1",
+   "threads": 32,
+   "params": [
+    "100"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "pk_unique.orders": "fast",
+    "pk_unique.customer": "fast",
+    "minmax.arith_bound": "fast",
+    "li_offsets": "fast",
+    "minmax.l_quantity": "fast",
+    "col_widths": "fast",
+    "pk_dense.customer": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 6108
+  },
+  {
+   "set": "param_m2",
+   "query": "q01",
+   "store": "sf1",
+   "threads": 1,
+   "params": [
+    "1998-09-02"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "enc.flags_char1": "fast",
+    "minmax.l_shipdate": "fast",
+    "col_widths": "fast",
+    "minmax.arith_bound": "fast",
+    "zone.l_shipdate": "fast",
+    "zone.l_returnflag": "fast",
+    "zone.l_linestatus": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 522
+  },
+  {
+   "set": "param_m2",
+   "query": "q01",
+   "store": "sf1",
+   "threads": 32,
+   "params": [
+    "1998-09-02"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "enc.flags_char1": "fast",
+    "minmax.l_shipdate": "fast",
+    "col_widths": "fast",
+    "minmax.arith_bound": "fast",
+    "zone.l_shipdate": "fast",
+    "zone.l_returnflag": "fast",
+    "zone.l_linestatus": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 522
+  },
+  {
+   "set": "param_m2",
+   "query": "q01",
+   "store": "sf1",
+   "threads": 1,
+   "params": [
+    "1800-01-01"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "enc.flags_char1": "fast",
+    "plan.empty_result_shortcut": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 0
+  },
+  {
+   "set": "param_m2",
+   "query": "q01",
+   "store": "sf1",
+   "threads": 32,
+   "params": [
+    "1800-01-01"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "enc.flags_char1": "fast",
+    "plan.empty_result_shortcut": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 0
+  },
+  {
+   "set": "param_m2",
+   "query": "q01",
+   "store": "sf1",
+   "threads": 1,
+   "params": [
+    "1998-07-08"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "enc.flags_char1": "fast",
+    "minmax.l_shipdate": "fast",
+    "col_widths": "fast",
+    "minmax.arith_bound": "fast",
+    "zone.l_shipdate": "fast",
+    "zone.l_returnflag": "fast",
+    "zone.l_linestatus": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 524
+  },
+  {
+   "set": "param_m2",
+   "query": "q01",
+   "store": "sf1",
+   "threads": 32,
+   "params": [
+    "1998-07-08"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "enc.flags_char1": "fast",
+    "minmax.l_shipdate": "fast",
+    "col_widths": "fast",
+    "minmax.arith_bound": "fast",
+    "zone.l_shipdate": "fast",
+    "zone.l_returnflag": "fast",
+    "zone.l_linestatus": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 524
+  },
+  {
+   "set": "param_m2",
+   "query": "q01",
+   "store": "sf1",
+   "threads": 1,
+   "params": [
+    "2200-12-31"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "enc.flags_char1": "fast",
+    "minmax.l_shipdate": "fast",
+    "col_widths": "fast",
+    "minmax.arith_bound": "fast",
+    "zone.l_returnflag": "fast",
+    "zone.l_linestatus": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 522
+  },
+  {
+   "set": "param_m2",
+   "query": "q01",
+   "store": "sf1",
+   "threads": 32,
+   "params": [
+    "2200-12-31"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "enc.flags_char1": "fast",
+    "minmax.l_shipdate": "fast",
+    "col_widths": "fast",
+    "minmax.arith_bound": "fast",
+    "zone.l_returnflag": "fast",
+    "zone.l_linestatus": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 522
+  },
+  {
+   "set": "param_m2",
+   "query": "q01",
+   "store": "sf1",
+   "threads": 1,
+   "params": [
+    "1997-06-02"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "enc.flags_char1": "fast",
+    "minmax.l_shipdate": "fast",
+    "col_widths": "fast",
+    "minmax.arith_bound": "fast",
+    "zone.l_shipdate": "fast",
+    "zone.l_returnflag": "fast",
+    "zone.l_linestatus": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 520
+  },
+  {
+   "set": "param_m2",
+   "query": "q01",
+   "store": "sf1",
+   "threads": 32,
+   "params": [
+    "1997-06-02"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "enc.flags_char1": "fast",
+    "minmax.l_shipdate": "fast",
+    "col_widths": "fast",
+    "minmax.arith_bound": "fast",
+    "zone.l_shipdate": "fast",
+    "zone.l_returnflag": "fast",
+    "zone.l_linestatus": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 520
+  },
+  {
+   "set": "param_m2",
+   "query": "q01",
+   "store": "sf1",
+   "threads": 1,
+   "params": [
+    "1992-06-09"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "enc.flags_char1": "fast",
+    "minmax.l_shipdate": "fast",
+    "col_widths": "fast",
+    "minmax.arith_bound": "fast",
+    "zone.l_shipdate": "fast",
+    "zone.l_returnflag": "fast",
+    "zone.l_linestatus": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 253
+  },
+  {
+   "set": "param_m2",
+   "query": "q01",
+   "store": "sf1",
+   "threads": 32,
+   "params": [
+    "1992-06-09"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "enc.flags_char1": "fast",
+    "minmax.l_shipdate": "fast",
+    "col_widths": "fast",
+    "minmax.arith_bound": "fast",
+    "zone.l_shipdate": "fast",
+    "zone.l_returnflag": "fast",
+    "zone.l_linestatus": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 253
+  },
+  {
+   "set": "param_m2",
+   "query": "q06",
+   "store": "sf1",
+   "threads": 1,
+   "params": [
+    "1994-01-01",
+    "1995-01-01",
+    "0.05",
+    "0.07",
+    "24"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "minmax.l_shipdate": "fast",
+    "minmax.l_discount": "fast",
+    "minmax.l_quantity": "fast",
+    "zone.l_shipdate": "fast",
+    "col_widths": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 15
+  },
+  {
+   "set": "param_m2",
+   "query": "q06",
+   "store": "sf1",
+   "threads": 32,
+   "params": [
+    "1994-01-01",
+    "1995-01-01",
+    "0.05",
+    "0.07",
+    "24"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "minmax.l_shipdate": "fast",
+    "minmax.l_discount": "fast",
+    "minmax.l_quantity": "fast",
+    "zone.l_shipdate": "fast",
+    "col_widths": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 15
+  },
+  {
+   "set": "param_m2",
+   "query": "q06",
+   "store": "sf1",
+   "threads": 1,
+   "params": [
+    "1900-01-01",
+    "2200-01-01",
+    "0.00",
+    "1.00",
+    "99999999"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "minmax.l_shipdate": "fast",
+    "minmax.l_discount": "fast",
+    "minmax.l_quantity": "fast",
+    "col_widths": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 17
+  },
+  {
+   "set": "param_m2",
+   "query": "q06",
+   "store": "sf1",
+   "threads": 32,
+   "params": [
+    "1900-01-01",
+    "2200-01-01",
+    "0.00",
+    "1.00",
+    "99999999"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "minmax.l_shipdate": "fast",
+    "minmax.l_discount": "fast",
+    "minmax.l_quantity": "fast",
+    "col_widths": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 17
+  },
+  {
+   "set": "param_m2",
+   "query": "q06",
+   "store": "sf1",
+   "threads": 1,
+   "params": [
+    "1992-06-10",
+    "1998-10-07",
+    "0.00",
+    "0.02",
+    "1"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "minmax.l_shipdate": "fast",
+    "minmax.l_discount": "fast",
+    "minmax.l_quantity": "fast",
+    "plan.empty_result_shortcut": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 5
+  },
+  {
+   "set": "param_m2",
+   "query": "q06",
+   "store": "sf1",
+   "threads": 32,
+   "params": [
+    "1992-06-10",
+    "1998-10-07",
+    "0.00",
+    "0.02",
+    "1"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "minmax.l_shipdate": "fast",
+    "minmax.l_discount": "fast",
+    "minmax.l_quantity": "fast",
+    "plan.empty_result_shortcut": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 5
+  },
+  {
+   "set": "param_m2",
+   "query": "q06",
+   "store": "sf1",
+   "threads": 1,
+   "params": [
+    "1995-07-09",
+    "1996-04-01",
+    "0.08",
+    "0.09",
+    "24"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "minmax.l_shipdate": "fast",
+    "minmax.l_discount": "fast",
+    "minmax.l_quantity": "fast",
+    "zone.l_shipdate": "fast",
+    "col_widths": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 14
+  },
+  {
+   "set": "param_m2",
+   "query": "q06",
+   "store": "sf1",
+   "threads": 32,
+   "params": [
+    "1995-07-09",
+    "1996-04-01",
+    "0.08",
+    "0.09",
+    "24"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "minmax.l_shipdate": "fast",
+    "minmax.l_discount": "fast",
+    "minmax.l_quantity": "fast",
+    "zone.l_shipdate": "fast",
+    "col_widths": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 14
+  },
+  {
+   "set": "param_m2",
+   "query": "q06",
+   "store": "sf1",
+   "threads": 1,
+   "params": [
+    "1991-01-16",
+    "1993-08-06",
+    "0.01",
+    "0.03",
+    "24"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "minmax.l_shipdate": "fast",
+    "minmax.l_discount": "fast",
+    "minmax.l_quantity": "fast",
+    "zone.l_shipdate": "fast",
+    "col_widths": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 14
+  },
+  {
+   "set": "param_m2",
+   "query": "q06",
+   "store": "sf1",
+   "threads": 32,
+   "params": [
+    "1991-01-16",
+    "1993-08-06",
+    "0.01",
+    "0.03",
+    "24"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "minmax.l_shipdate": "fast",
+    "minmax.l_discount": "fast",
+    "minmax.l_quantity": "fast",
+    "zone.l_shipdate": "fast",
+    "col_widths": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 14
+  },
+  {
+   "set": "param_m2",
+   "query": "q06",
+   "store": "sf1",
+   "threads": 1,
+   "params": [
+    "1995-07-06",
+    "1998-08-14",
+    "0.07",
+    "0.07",
+    "51"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "minmax.l_shipdate": "fast",
+    "minmax.l_discount": "fast",
+    "minmax.l_quantity": "fast",
+    "zone.l_shipdate": "fast",
+    "col_widths": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 15
+  },
+  {
+   "set": "param_m2",
+   "query": "q06",
+   "store": "sf1",
+   "threads": 32,
+   "params": [
+    "1995-07-06",
+    "1998-08-14",
+    "0.07",
+    "0.07",
+    "51"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "minmax.l_shipdate": "fast",
+    "minmax.l_discount": "fast",
+    "minmax.l_quantity": "fast",
+    "zone.l_shipdate": "fast",
+    "col_widths": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 15
+  },
+  {
+   "set": "param_m2",
+   "query": "q06",
+   "store": "sf1",
+   "threads": 1,
+   "params": [
+    "1995-03-13",
+    "1996-06-14",
+    "0.03",
+    "0.04",
+    "24"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "minmax.l_shipdate": "fast",
+    "minmax.l_discount": "fast",
+    "minmax.l_quantity": "fast",
+    "zone.l_shipdate": "fast",
+    "col_widths": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 14
+  },
+  {
+   "set": "param_m2",
+   "query": "q06",
+   "store": "sf1",
+   "threads": 32,
+   "params": [
+    "1995-03-13",
+    "1996-06-14",
+    "0.03",
+    "0.04",
+    "24"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "minmax.l_shipdate": "fast",
+    "minmax.l_discount": "fast",
+    "minmax.l_quantity": "fast",
+    "zone.l_shipdate": "fast",
+    "col_widths": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 14
+  },
+  {
+   "set": "param_m2",
+   "query": "q06",
+   "store": "sf1",
+   "threads": 1,
+   "params": [
+    "1997-08-05",
+    "1997-10-18",
+    "0.06",
+    "0.10",
+    "1000000"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "minmax.l_shipdate": "fast",
+    "minmax.l_discount": "fast",
+    "minmax.l_quantity": "fast",
+    "zone.l_shipdate": "fast",
+    "col_widths": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 15
+  },
+  {
+   "set": "param_m2",
+   "query": "q06",
+   "store": "sf1",
+   "threads": 32,
+   "params": [
+    "1997-08-05",
+    "1997-10-18",
+    "0.06",
+    "0.10",
+    "1000000"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "minmax.l_shipdate": "fast",
+    "minmax.l_discount": "fast",
+    "minmax.l_quantity": "fast",
+    "zone.l_shipdate": "fast",
+    "col_widths": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 15
+  },
+  {
+   "set": "param_m2",
+   "query": "q03",
+   "store": "sf1",
+   "threads": 1,
+   "params": [
+    "BUILDING",
+    "1995-03-15",
+    "1995-03-15"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "li_offsets": "fast",
+    "clustered_by_order": "fast",
+    "fk_valid.l_orderkey": "fast",
+    "fk_valid.o_custkey": "fast",
+    "fk_rowid.o_custkey": "fast",
+    "pk_unique.orders": "fast",
+    "pk_unique.customer": "fast",
+    "sorted.o_orderdate": "fast",
+    "minmax.o_custkey_row": "fast",
+    "minmax.li_offsets": "fast",
+    "minmax.l_shipdate": "fast",
+    "minmax.o_orderdate": "fast",
+    "spread.l_shipdate-o_orderdate": "fast",
+    "enc.c_mktsegment": "fast",
+    "col_widths": "fast",
+    "minmax.arith_bound": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 328
+  },
+  {
+   "set": "param_m2",
+   "query": "q03",
+   "store": "sf1",
+   "threads": 32,
+   "params": [
+    "BUILDING",
+    "1995-03-15",
+    "1995-03-15"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "li_offsets": "fast",
+    "clustered_by_order": "fast",
+    "fk_valid.l_orderkey": "fast",
+    "fk_valid.o_custkey": "fast",
+    "fk_rowid.o_custkey": "fast",
+    "pk_unique.orders": "fast",
+    "pk_unique.customer": "fast",
+    "sorted.o_orderdate": "fast",
+    "minmax.o_custkey_row": "fast",
+    "minmax.li_offsets": "fast",
+    "minmax.l_shipdate": "fast",
+    "minmax.o_orderdate": "fast",
+    "spread.l_shipdate-o_orderdate": "fast",
+    "enc.c_mktsegment": "fast",
+    "col_widths": "fast",
+    "minmax.arith_bound": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 328
+  },
+  {
+   "set": "param_m2",
+   "query": "q03",
+   "store": "sf1",
+   "threads": 1,
+   "params": [
+    "MACHINERY",
+    "2200-01-01",
+    "1800-01-01"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "li_offsets": "fast",
+    "clustered_by_order": "fast",
+    "fk_valid.l_orderkey": "fast",
+    "fk_valid.o_custkey": "fast",
+    "fk_rowid.o_custkey": "fast",
+    "pk_unique.orders": "fast",
+    "pk_unique.customer": "fast",
+    "sorted.o_orderdate": "fast",
+    "minmax.o_custkey_row": "fast",
+    "minmax.li_offsets": "fast",
+    "minmax.l_shipdate": "fast",
+    "minmax.o_orderdate": "fast",
+    "spread.l_shipdate-o_orderdate": "fast",
+    "enc.c_mktsegment": "fast",
+    "col_widths": "fast",
+    "minmax.arith_bound": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 327
+  },
+  {
+   "set": "param_m2",
+   "query": "q03",
+   "store": "sf1",
+   "threads": 32,
+   "params": [
+    "MACHINERY",
+    "2200-01-01",
+    "1800-01-01"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "li_offsets": "fast",
+    "clustered_by_order": "fast",
+    "fk_valid.l_orderkey": "fast",
+    "fk_valid.o_custkey": "fast",
+    "fk_rowid.o_custkey": "fast",
+    "pk_unique.orders": "fast",
+    "pk_unique.customer": "fast",
+    "sorted.o_orderdate": "fast",
+    "minmax.o_custkey_row": "fast",
+    "minmax.li_offsets": "fast",
+    "minmax.l_shipdate": "fast",
+    "minmax.o_orderdate": "fast",
+    "spread.l_shipdate-o_orderdate": "fast",
+    "enc.c_mktsegment": "fast",
+    "col_widths": "fast",
+    "minmax.arith_bound": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 327
+  },
+  {
+   "set": "param_m2",
+   "query": "q03",
+   "store": "sf1",
+   "threads": 1,
+   "params": [
+    "MACHINERY",
+    "1993-02-17",
+    "1991-05-13"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "li_offsets": "fast",
+    "clustered_by_order": "fast",
+    "fk_valid.l_orderkey": "fast",
+    "fk_valid.o_custkey": "fast",
+    "fk_rowid.o_custkey": "fast",
+    "pk_unique.orders": "fast",
+    "pk_unique.customer": "fast",
+    "sorted.o_orderdate": "fast",
+    "minmax.o_custkey_row": "fast",
+    "minmax.li_offsets": "fast",
+    "minmax.l_shipdate": "fast",
+    "minmax.o_orderdate": "fast",
+    "spread.l_shipdate-o_orderdate": "fast",
+    "enc.c_mktsegment": "fast",
+    "col_widths": "fast",
+    "minmax.arith_bound": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 328
+  },
+  {
+   "set": "param_m2",
+   "query": "q03",
+   "store": "sf1",
+   "threads": 32,
+   "params": [
+    "MACHINERY",
+    "1993-02-17",
+    "1991-05-13"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "li_offsets": "fast",
+    "clustered_by_order": "fast",
+    "fk_valid.l_orderkey": "fast",
+    "fk_valid.o_custkey": "fast",
+    "fk_rowid.o_custkey": "fast",
+    "pk_unique.orders": "fast",
+    "pk_unique.customer": "fast",
+    "sorted.o_orderdate": "fast",
+    "minmax.o_custkey_row": "fast",
+    "minmax.li_offsets": "fast",
+    "minmax.l_shipdate": "fast",
+    "minmax.o_orderdate": "fast",
+    "spread.l_shipdate-o_orderdate": "fast",
+    "enc.c_mktsegment": "fast",
+    "col_widths": "fast",
+    "minmax.arith_bound": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 328
+  },
+  {
+   "set": "param_m2",
+   "query": "q03",
+   "store": "sf1",
+   "threads": 1,
+   "params": [
+    "MACHINERY",
+    "1992-10-18",
+    "1996-05-11"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "li_offsets": "fast",
+    "clustered_by_order": "fast",
+    "fk_valid.l_orderkey": "fast",
+    "fk_valid.o_custkey": "fast",
+    "fk_rowid.o_custkey": "fast",
+    "pk_unique.orders": "fast",
+    "pk_unique.customer": "fast",
+    "sorted.o_orderdate": "fast",
+    "minmax.o_custkey_row": "fast",
+    "minmax.li_offsets": "fast",
+    "minmax.l_shipdate": "fast",
+    "minmax.o_orderdate": "fast",
+    "spread.l_shipdate-o_orderdate": "fast",
+    "plan.empty_result_shortcut": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 0
+  },
+  {
+   "set": "param_m2",
+   "query": "q03",
+   "store": "sf1",
+   "threads": 32,
+   "params": [
+    "MACHINERY",
+    "1992-10-18",
+    "1996-05-11"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "li_offsets": "fast",
+    "clustered_by_order": "fast",
+    "fk_valid.l_orderkey": "fast",
+    "fk_valid.o_custkey": "fast",
+    "fk_rowid.o_custkey": "fast",
+    "pk_unique.orders": "fast",
+    "pk_unique.customer": "fast",
+    "sorted.o_orderdate": "fast",
+    "minmax.o_custkey_row": "fast",
+    "minmax.li_offsets": "fast",
+    "minmax.l_shipdate": "fast",
+    "minmax.o_orderdate": "fast",
+    "spread.l_shipdate-o_orderdate": "fast",
+    "plan.empty_result_shortcut": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 0
+  },
+  {
+   "set": "param_m2",
+   "query": "q03",
+   "store": "sf1",
+   "threads": 1,
+   "params": [
+    "FURNITURE",
+    "1991-06-10",
+    "1996-09-17"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "li_offsets": "fast",
+    "clustered_by_order": "fast",
+    "fk_valid.l_orderkey": "fast",
+    "fk_valid.o_custkey": "fast",
+    "fk_rowid.o_custkey": "fast",
+    "pk_unique.orders": "fast",
+    "pk_unique.customer": "fast",
+    "sorted.o_orderdate": "fast",
+    "minmax.o_custkey_row": "fast",
+    "minmax.li_offsets": "fast",
+    "minmax.l_shipdate": "fast",
+    "minmax.o_orderdate": "fast",
+    "spread.l_shipdate-o_orderdate": "fast",
+    "plan.empty_result_shortcut": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 0
+  },
+  {
+   "set": "param_m2",
+   "query": "q03",
+   "store": "sf1",
+   "threads": 32,
+   "params": [
+    "FURNITURE",
+    "1991-06-10",
+    "1996-09-17"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "li_offsets": "fast",
+    "clustered_by_order": "fast",
+    "fk_valid.l_orderkey": "fast",
+    "fk_valid.o_custkey": "fast",
+    "fk_rowid.o_custkey": "fast",
+    "pk_unique.orders": "fast",
+    "pk_unique.customer": "fast",
+    "sorted.o_orderdate": "fast",
+    "minmax.o_custkey_row": "fast",
+    "minmax.li_offsets": "fast",
+    "minmax.l_shipdate": "fast",
+    "minmax.o_orderdate": "fast",
+    "spread.l_shipdate-o_orderdate": "fast",
+    "plan.empty_result_shortcut": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 0
+  },
+  {
+   "set": "param_m2",
+   "query": "q03",
+   "store": "sf1",
+   "threads": 1,
+   "params": [
+    "HOUSEHOLD",
+    "1998-09-08",
+    "1994-09-23"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "li_offsets": "fast",
+    "clustered_by_order": "fast",
+    "fk_valid.l_orderkey": "fast",
+    "fk_valid.o_custkey": "fast",
+    "fk_rowid.o_custkey": "fast",
+    "pk_unique.orders": "fast",
+    "pk_unique.customer": "fast",
+    "sorted.o_orderdate": "fast",
+    "minmax.o_custkey_row": "fast",
+    "minmax.li_offsets": "fast",
+    "minmax.l_shipdate": "fast",
+    "minmax.o_orderdate": "fast",
+    "spread.l_shipdate-o_orderdate": "fast",
+    "enc.c_mktsegment": "fast",
+    "col_widths": "fast",
+    "minmax.arith_bound": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 328
+  },
+  {
+   "set": "param_m2",
+   "query": "q03",
+   "store": "sf1",
+   "threads": 32,
+   "params": [
+    "HOUSEHOLD",
+    "1998-09-08",
+    "1994-09-23"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "li_offsets": "fast",
+    "clustered_by_order": "fast",
+    "fk_valid.l_orderkey": "fast",
+    "fk_valid.o_custkey": "fast",
+    "fk_rowid.o_custkey": "fast",
+    "pk_unique.orders": "fast",
+    "pk_unique.customer": "fast",
+    "sorted.o_orderdate": "fast",
+    "minmax.o_custkey_row": "fast",
+    "minmax.li_offsets": "fast",
+    "minmax.l_shipdate": "fast",
+    "minmax.o_orderdate": "fast",
+    "spread.l_shipdate-o_orderdate": "fast",
+    "enc.c_mktsegment": "fast",
+    "col_widths": "fast",
+    "minmax.arith_bound": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 328
+  },
+  {
+   "set": "param_m2",
+   "query": "q03",
+   "store": "sf1",
+   "threads": 1,
+   "params": [
+    "MACHINERY",
+    "1999-02-10",
+    "1992-01-21"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "li_offsets": "fast",
+    "clustered_by_order": "fast",
+    "fk_valid.l_orderkey": "fast",
+    "fk_valid.o_custkey": "fast",
+    "fk_rowid.o_custkey": "fast",
+    "pk_unique.orders": "fast",
+    "pk_unique.customer": "fast",
+    "sorted.o_orderdate": "fast",
+    "minmax.o_custkey_row": "fast",
+    "minmax.li_offsets": "fast",
+    "minmax.l_shipdate": "fast",
+    "minmax.o_orderdate": "fast",
+    "spread.l_shipdate-o_orderdate": "fast",
+    "enc.c_mktsegment": "fast",
+    "col_widths": "fast",
+    "minmax.arith_bound": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 327
+  },
+  {
+   "set": "param_m2",
+   "query": "q03",
+   "store": "sf1",
+   "threads": 32,
+   "params": [
+    "MACHINERY",
+    "1999-02-10",
+    "1992-01-21"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "li_offsets": "fast",
+    "clustered_by_order": "fast",
+    "fk_valid.l_orderkey": "fast",
+    "fk_valid.o_custkey": "fast",
+    "fk_rowid.o_custkey": "fast",
+    "pk_unique.orders": "fast",
+    "pk_unique.customer": "fast",
+    "sorted.o_orderdate": "fast",
+    "minmax.o_custkey_row": "fast",
+    "minmax.li_offsets": "fast",
+    "minmax.l_shipdate": "fast",
+    "minmax.o_orderdate": "fast",
+    "spread.l_shipdate-o_orderdate": "fast",
+    "enc.c_mktsegment": "fast",
+    "col_widths": "fast",
+    "minmax.arith_bound": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 327
+  },
+  {
+   "set": "param_m2",
+   "query": "q03",
+   "store": "sf1",
+   "threads": 1,
+   "params": [
+    "FURNITURE",
+    "1995-07-12",
+    "1994-01-24"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "li_offsets": "fast",
+    "clustered_by_order": "fast",
+    "fk_valid.l_orderkey": "fast",
+    "fk_valid.o_custkey": "fast",
+    "fk_rowid.o_custkey": "fast",
+    "pk_unique.orders": "fast",
+    "pk_unique.customer": "fast",
+    "sorted.o_orderdate": "fast",
+    "minmax.o_custkey_row": "fast",
+    "minmax.li_offsets": "fast",
+    "minmax.l_shipdate": "fast",
+    "minmax.o_orderdate": "fast",
+    "spread.l_shipdate-o_orderdate": "fast",
+    "enc.c_mktsegment": "fast",
+    "col_widths": "fast",
+    "minmax.arith_bound": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 325
+  },
+  {
+   "set": "param_m2",
+   "query": "q03",
+   "store": "sf1",
+   "threads": 32,
+   "params": [
+    "FURNITURE",
+    "1995-07-12",
+    "1994-01-24"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "li_offsets": "fast",
+    "clustered_by_order": "fast",
+    "fk_valid.l_orderkey": "fast",
+    "fk_valid.o_custkey": "fast",
+    "fk_rowid.o_custkey": "fast",
+    "pk_unique.orders": "fast",
+    "pk_unique.customer": "fast",
+    "sorted.o_orderdate": "fast",
+    "minmax.o_custkey_row": "fast",
+    "minmax.li_offsets": "fast",
+    "minmax.l_shipdate": "fast",
+    "minmax.o_orderdate": "fast",
+    "spread.l_shipdate-o_orderdate": "fast",
+    "enc.c_mktsegment": "fast",
+    "col_widths": "fast",
+    "minmax.arith_bound": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 325
+  },
+  {
+   "set": "param_m2",
+   "query": "q09",
+   "store": "sf1",
+   "threads": 1,
+   "params": [
+    "green"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "enc.p_name": "fast",
+    "fk_valid.l_partkey,l_suppkey": "fast",
+    "fk_valid.l_partkey": "fast",
+    "fk_valid.l_suppkey": "fast",
+    "fk_valid.l_orderkey": "fast",
+    "fk_valid.ps_partkey": "fast",
+    "fk_valid.ps_suppkey": "fast",
+    "fk_valid.s_nationkey": "fast",
+    "li_offsets": "fast",
+    "clustered_by_order": "fast",
+    "sorted.o_orderdate": "fast",
+    "rows.domain_limits": "fast",
+    "minmax.arith_bound": "fast",
+    "minmax.rowid_range": "fast",
+    "zone.o_orderdate": "fast",
+    "col_widths": "fast",
+    "ps_offsets": "fast",
+    "uniform_fanout.partsupp": "fast",
+    "plan.supplier_via_partsupp": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 4739
+  },
+  {
+   "set": "param_m2",
+   "query": "q09",
+   "store": "sf1",
+   "threads": 32,
+   "params": [
+    "green"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "enc.p_name": "fast",
+    "fk_valid.l_partkey,l_suppkey": "fast",
+    "fk_valid.l_partkey": "fast",
+    "fk_valid.l_suppkey": "fast",
+    "fk_valid.l_orderkey": "fast",
+    "fk_valid.ps_partkey": "fast",
+    "fk_valid.ps_suppkey": "fast",
+    "fk_valid.s_nationkey": "fast",
+    "li_offsets": "fast",
+    "clustered_by_order": "fast",
+    "sorted.o_orderdate": "fast",
+    "rows.domain_limits": "fast",
+    "minmax.arith_bound": "fast",
+    "minmax.rowid_range": "fast",
+    "zone.o_orderdate": "fast",
+    "col_widths": "fast",
+    "ps_offsets": "fast",
+    "uniform_fanout.partsupp": "fast",
+    "plan.supplier_via_partsupp": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 4739
+  },
+  {
+   "set": "param_m2",
+   "query": "q09",
+   "store": "sf1",
+   "threads": 1,
+   "params": [
+    "gree"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "enc.p_name": "fast",
+    "fk_valid.l_partkey,l_suppkey": "fast",
+    "fk_valid.l_partkey": "fast",
+    "fk_valid.l_suppkey": "fast",
+    "fk_valid.l_orderkey": "fast",
+    "fk_valid.ps_partkey": "fast",
+    "fk_valid.ps_suppkey": "fast",
+    "fk_valid.s_nationkey": "fast",
+    "li_offsets": "fast",
+    "clustered_by_order": "fast",
+    "sorted.o_orderdate": "fast",
+    "rows.domain_limits": "fast",
+    "minmax.arith_bound": "fast",
+    "minmax.rowid_range": "fast",
+    "zone.o_orderdate": "fast",
+    "col_widths": "fast",
+    "ps_offsets": "fast",
+    "uniform_fanout.partsupp": "fast",
+    "plan.supplier_via_partsupp": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 4739
+  },
+  {
+   "set": "param_m2",
+   "query": "q09",
+   "store": "sf1",
+   "threads": 32,
+   "params": [
+    "gree"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "enc.p_name": "fast",
+    "fk_valid.l_partkey,l_suppkey": "fast",
+    "fk_valid.l_partkey": "fast",
+    "fk_valid.l_suppkey": "fast",
+    "fk_valid.l_orderkey": "fast",
+    "fk_valid.ps_partkey": "fast",
+    "fk_valid.ps_suppkey": "fast",
+    "fk_valid.s_nationkey": "fast",
+    "li_offsets": "fast",
+    "clustered_by_order": "fast",
+    "sorted.o_orderdate": "fast",
+    "rows.domain_limits": "fast",
+    "minmax.arith_bound": "fast",
+    "minmax.rowid_range": "fast",
+    "zone.o_orderdate": "fast",
+    "col_widths": "fast",
+    "ps_offsets": "fast",
+    "uniform_fanout.partsupp": "fast",
+    "plan.supplier_via_partsupp": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 4739
+  },
+  {
+   "set": "param_m2",
+   "query": "q09",
+   "store": "sf1",
+   "threads": 1,
+   "params": [
+    "blue"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "enc.p_name": "fast",
+    "fk_valid.l_partkey,l_suppkey": "fast",
+    "fk_valid.l_partkey": "fast",
+    "fk_valid.l_suppkey": "fast",
+    "fk_valid.l_orderkey": "fast",
+    "fk_valid.ps_partkey": "fast",
+    "fk_valid.ps_suppkey": "fast",
+    "fk_valid.s_nationkey": "fast",
+    "li_offsets": "fast",
+    "clustered_by_order": "fast",
+    "sorted.o_orderdate": "fast",
+    "rows.domain_limits": "fast",
+    "minmax.arith_bound": "fast",
+    "minmax.rowid_range": "fast",
+    "zone.o_orderdate": "fast",
+    "col_widths": "fast",
+    "ps_offsets": "fast",
+    "uniform_fanout.partsupp": "fast",
+    "plan.supplier_via_partsupp": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 4739
+  },
+  {
+   "set": "param_m2",
+   "query": "q09",
+   "store": "sf1",
+   "threads": 32,
+   "params": [
+    "blue"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "enc.p_name": "fast",
+    "fk_valid.l_partkey,l_suppkey": "fast",
+    "fk_valid.l_partkey": "fast",
+    "fk_valid.l_suppkey": "fast",
+    "fk_valid.l_orderkey": "fast",
+    "fk_valid.ps_partkey": "fast",
+    "fk_valid.ps_suppkey": "fast",
+    "fk_valid.s_nationkey": "fast",
+    "li_offsets": "fast",
+    "clustered_by_order": "fast",
+    "sorted.o_orderdate": "fast",
+    "rows.domain_limits": "fast",
+    "minmax.arith_bound": "fast",
+    "minmax.rowid_range": "fast",
+    "zone.o_orderdate": "fast",
+    "col_widths": "fast",
+    "ps_offsets": "fast",
+    "uniform_fanout.partsupp": "fast",
+    "plan.supplier_via_partsupp": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 4739
+  },
+  {
+   "set": "param_m2",
+   "query": "q09",
+   "store": "sf1",
+   "threads": 1,
+   "params": [
+    "GREEN"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "enc.p_name": "fast",
+    "fk_valid.l_partkey,l_suppkey": "fast",
+    "fk_valid.l_partkey": "fast",
+    "fk_valid.l_suppkey": "fast",
+    "fk_valid.l_orderkey": "fast",
+    "fk_valid.ps_partkey": "fast",
+    "fk_valid.ps_suppkey": "fast",
+    "fk_valid.s_nationkey": "fast",
+    "li_offsets": "fast",
+    "clustered_by_order": "fast",
+    "sorted.o_orderdate": "fast",
+    "rows.domain_limits": "fast",
+    "minmax.arith_bound": "fast",
+    "minmax.rowid_range": "fast",
+    "zone.o_orderdate": "fast",
+    "col_widths": "fast",
+    "ps_offsets": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 0
+  },
+  {
+   "set": "param_m2",
+   "query": "q09",
+   "store": "sf1",
+   "threads": 32,
+   "params": [
+    "GREEN"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "enc.p_name": "fast",
+    "fk_valid.l_partkey,l_suppkey": "fast",
+    "fk_valid.l_partkey": "fast",
+    "fk_valid.l_suppkey": "fast",
+    "fk_valid.l_orderkey": "fast",
+    "fk_valid.ps_partkey": "fast",
+    "fk_valid.ps_suppkey": "fast",
+    "fk_valid.s_nationkey": "fast",
+    "li_offsets": "fast",
+    "clustered_by_order": "fast",
+    "sorted.o_orderdate": "fast",
+    "rows.domain_limits": "fast",
+    "minmax.arith_bound": "fast",
+    "minmax.rowid_range": "fast",
+    "zone.o_orderdate": "fast",
+    "col_widths": "fast",
+    "ps_offsets": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 0
+  },
+  {
+   "set": "param_m2",
+   "query": "q09",
+   "store": "sf1",
+   "threads": 1,
+   "params": [
+    "zzzz"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "enc.p_name": "fast",
+    "fk_valid.l_partkey,l_suppkey": "fast",
+    "fk_valid.l_partkey": "fast",
+    "fk_valid.l_suppkey": "fast",
+    "fk_valid.l_orderkey": "fast",
+    "fk_valid.ps_partkey": "fast",
+    "fk_valid.ps_suppkey": "fast",
+    "fk_valid.s_nationkey": "fast",
+    "li_offsets": "fast",
+    "clustered_by_order": "fast",
+    "sorted.o_orderdate": "fast",
+    "rows.domain_limits": "fast",
+    "minmax.arith_bound": "fast",
+    "minmax.rowid_range": "fast",
+    "zone.o_orderdate": "fast",
+    "col_widths": "fast",
+    "ps_offsets": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 0
+  },
+  {
+   "set": "param_m2",
+   "query": "q09",
+   "store": "sf1",
+   "threads": 32,
+   "params": [
+    "zzzz"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "enc.p_name": "fast",
+    "fk_valid.l_partkey,l_suppkey": "fast",
+    "fk_valid.l_partkey": "fast",
+    "fk_valid.l_suppkey": "fast",
+    "fk_valid.l_orderkey": "fast",
+    "fk_valid.ps_partkey": "fast",
+    "fk_valid.ps_suppkey": "fast",
+    "fk_valid.s_nationkey": "fast",
+    "li_offsets": "fast",
+    "clustered_by_order": "fast",
+    "sorted.o_orderdate": "fast",
+    "rows.domain_limits": "fast",
+    "minmax.arith_bound": "fast",
+    "minmax.rowid_range": "fast",
+    "zone.o_orderdate": "fast",
+    "col_widths": "fast",
+    "ps_offsets": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 0
+  },
+  {
+   "set": "param_m2",
+   "query": "q09",
+   "store": "sf1",
+   "threads": 1,
+   "params": [
+    "red"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "enc.p_name": "fast",
+    "fk_valid.l_partkey,l_suppkey": "fast",
+    "fk_valid.l_partkey": "fast",
+    "fk_valid.l_suppkey": "fast",
+    "fk_valid.l_orderkey": "fast",
+    "fk_valid.ps_partkey": "fast",
+    "fk_valid.ps_suppkey": "fast",
+    "fk_valid.s_nationkey": "fast",
+    "li_offsets": "fast",
+    "clustered_by_order": "fast",
+    "sorted.o_orderdate": "fast",
+    "rows.domain_limits": "fast",
+    "minmax.arith_bound": "fast",
+    "minmax.rowid_range": "fast",
+    "zone.o_orderdate": "fast",
+    "col_widths": "fast",
+    "ps_offsets": "fast",
+    "uniform_fanout.partsupp": "fast",
+    "plan.supplier_via_partsupp": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 4739
+  },
+  {
+   "set": "param_m2",
+   "query": "q09",
+   "store": "sf1",
+   "threads": 32,
+   "params": [
+    "red"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "enc.p_name": "fast",
+    "fk_valid.l_partkey,l_suppkey": "fast",
+    "fk_valid.l_partkey": "fast",
+    "fk_valid.l_suppkey": "fast",
+    "fk_valid.l_orderkey": "fast",
+    "fk_valid.ps_partkey": "fast",
+    "fk_valid.ps_suppkey": "fast",
+    "fk_valid.s_nationkey": "fast",
+    "li_offsets": "fast",
+    "clustered_by_order": "fast",
+    "sorted.o_orderdate": "fast",
+    "rows.domain_limits": "fast",
+    "minmax.arith_bound": "fast",
+    "minmax.rowid_range": "fast",
+    "zone.o_orderdate": "fast",
+    "col_widths": "fast",
+    "ps_offsets": "fast",
+    "uniform_fanout.partsupp": "fast",
+    "plan.supplier_via_partsupp": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 4739
+  },
+  {
+   "set": "param_m2",
+   "query": "q09",
+   "store": "sf1",
+   "threads": 1,
+   "params": [
+    "a"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "enc.p_name": "fast",
+    "fk_valid.l_partkey,l_suppkey": "fast",
+    "fk_valid.l_partkey": "fast",
+    "fk_valid.l_suppkey": "fast",
+    "fk_valid.l_orderkey": "fast",
+    "fk_valid.ps_partkey": "fast",
+    "fk_valid.ps_suppkey": "fast",
+    "fk_valid.s_nationkey": "fast",
+    "li_offsets": "fast",
+    "clustered_by_order": "fast",
+    "sorted.o_orderdate": "fast",
+    "rows.domain_limits": "fast",
+    "minmax.arith_bound": "fast",
+    "minmax.rowid_range": "fast",
+    "zone.o_orderdate": "fast",
+    "col_widths": "fast",
+    "ps_offsets": "fast",
+    "uniform_fanout.partsupp": "fast",
+    "plan.supplier_via_partsupp": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 4914
+  },
+  {
+   "set": "param_m2",
+   "query": "q09",
+   "store": "sf1",
+   "threads": 32,
+   "params": [
+    "a"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "enc.p_name": "fast",
+    "fk_valid.l_partkey,l_suppkey": "fast",
+    "fk_valid.l_partkey": "fast",
+    "fk_valid.l_suppkey": "fast",
+    "fk_valid.l_orderkey": "fast",
+    "fk_valid.ps_partkey": "fast",
+    "fk_valid.ps_suppkey": "fast",
+    "fk_valid.s_nationkey": "fast",
+    "li_offsets": "fast",
+    "clustered_by_order": "fast",
+    "sorted.o_orderdate": "fast",
+    "rows.domain_limits": "fast",
+    "minmax.arith_bound": "fast",
+    "minmax.rowid_range": "fast",
+    "zone.o_orderdate": "fast",
+    "col_widths": "fast",
+    "ps_offsets": "fast",
+    "uniform_fanout.partsupp": "fast",
+    "plan.supplier_via_partsupp": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 4914
+  },
+  {
+   "set": "param_m2",
+   "query": "q18",
+   "store": "sf1",
+   "threads": 1,
+   "params": [
+    "300"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "pk_unique.orders": "fast",
+    "pk_unique.customer": "fast",
+    "fk_valid.o_custkey": "fast",
+    "fk_rowid.o_custkey": "fast",
+    "li_offsets": "fast",
+    "clustered_by_order": "fast",
+    "minmax.arith_bound": "fast",
+    "minmax.l_quantity": "fast",
+    "order.orders": "fast",
+    "col_widths": "fast",
+    "plan.route_G": "fast",
+    "pk_dense.customer": "fast",
+    "enc.c_name": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 3487
+  },
+  {
+   "set": "param_m2",
+   "query": "q18",
+   "store": "sf1",
+   "threads": 32,
+   "params": [
+    "300"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "pk_unique.orders": "fast",
+    "pk_unique.customer": "fast",
+    "fk_valid.o_custkey": "fast",
+    "fk_rowid.o_custkey": "fast",
+    "li_offsets": "fast",
+    "clustered_by_order": "fast",
+    "minmax.arith_bound": "fast",
+    "minmax.l_quantity": "fast",
+    "order.orders": "fast",
+    "col_widths": "fast",
+    "plan.route_G": "fast",
+    "pk_dense.customer": "fast",
+    "enc.c_name": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 3487
+  },
+  {
+   "set": "param_m2",
+   "query": "q18",
+   "store": "sf1",
+   "threads": 1,
+   "params": [
+    "50"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "pk_unique.orders": "fast",
+    "pk_unique.customer": "fast",
+    "fk_valid.o_custkey": "fast",
+    "fk_rowid.o_custkey": "fast",
+    "li_offsets": "fast",
+    "clustered_by_order": "fast",
+    "minmax.arith_bound": "fast",
+    "minmax.l_quantity": "fast",
+    "order.orders": "fast",
+    "col_widths": "fast",
+    "plan.route_P": "fast",
+    "pk_dense.customer": "fast",
+    "enc.c_name": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 6108
+  },
+  {
+   "set": "param_m2",
+   "query": "q18",
+   "store": "sf1",
+   "threads": 32,
+   "params": [
+    "50"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "pk_unique.orders": "fast",
+    "pk_unique.customer": "fast",
+    "fk_valid.o_custkey": "fast",
+    "fk_rowid.o_custkey": "fast",
+    "li_offsets": "fast",
+    "clustered_by_order": "fast",
+    "minmax.arith_bound": "fast",
+    "minmax.l_quantity": "fast",
+    "order.orders": "fast",
+    "col_widths": "fast",
+    "plan.route_P": "fast",
+    "pk_dense.customer": "fast",
+    "enc.c_name": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 6108
+  },
+  {
+   "set": "param_m2",
+   "query": "q18",
+   "store": "sf1",
+   "threads": 1,
+   "params": [
+    "250.5"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "pk_unique.orders": "fast",
+    "pk_unique.customer": "fast",
+    "fk_valid.o_custkey": "fast",
+    "fk_rowid.o_custkey": "fast",
+    "li_offsets": "fast",
+    "clustered_by_order": "fast",
+    "minmax.arith_bound": "fast",
+    "minmax.l_quantity": "fast",
+    "order.orders": "fast",
+    "col_widths": "fast",
+    "plan.route_P": "fast",
+    "pk_dense.customer": "fast",
+    "enc.c_name": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 6108
+  },
+  {
+   "set": "param_m2",
+   "query": "q18",
+   "store": "sf1",
+   "threads": 32,
+   "params": [
+    "250.5"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "pk_unique.orders": "fast",
+    "pk_unique.customer": "fast",
+    "fk_valid.o_custkey": "fast",
+    "fk_rowid.o_custkey": "fast",
+    "li_offsets": "fast",
+    "clustered_by_order": "fast",
+    "minmax.arith_bound": "fast",
+    "minmax.l_quantity": "fast",
+    "order.orders": "fast",
+    "col_widths": "fast",
+    "plan.route_P": "fast",
+    "pk_dense.customer": "fast",
+    "enc.c_name": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 6108
+  },
+  {
+   "set": "param_m2",
+   "query": "q18",
+   "store": "sf1",
+   "threads": 1,
+   "params": [
+    "99999999.99"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "pk_unique.orders": "fast",
+    "pk_unique.customer": "fast",
+    "fk_valid.o_custkey": "fast",
+    "fk_rowid.o_custkey": "fast",
+    "li_offsets": "fast",
+    "clustered_by_order": "fast",
+    "minmax.arith_bound": "fast",
+    "minmax.l_quantity": "fast",
+    "order.orders": "fast",
+    "col_widths": "fast",
+    "plan.route_G": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 0
+  },
+  {
+   "set": "param_m2",
+   "query": "q18",
+   "store": "sf1",
+   "threads": 32,
+   "params": [
+    "99999999.99"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "pk_unique.orders": "fast",
+    "pk_unique.customer": "fast",
+    "fk_valid.o_custkey": "fast",
+    "fk_rowid.o_custkey": "fast",
+    "li_offsets": "fast",
+    "clustered_by_order": "fast",
+    "minmax.arith_bound": "fast",
+    "minmax.l_quantity": "fast",
+    "order.orders": "fast",
+    "col_widths": "fast",
+    "plan.route_G": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 0
+  },
+  {
+   "set": "param_m2",
+   "query": "q18",
+   "store": "sf1",
+   "threads": 1,
+   "params": [
+    "-5"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "pk_unique.orders": "fast",
+    "pk_unique.customer": "fast",
+    "fk_valid.o_custkey": "fast",
+    "fk_rowid.o_custkey": "fast",
+    "li_offsets": "fast",
+    "clustered_by_order": "fast",
+    "minmax.arith_bound": "fast",
+    "minmax.l_quantity": "fast",
+    "order.orders": "fast",
+    "col_widths": "fast",
+    "plan.route_P": "fast",
+    "pk_dense.customer": "fast",
+    "enc.c_name": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 6108
+  },
+  {
+   "set": "param_m2",
+   "query": "q18",
+   "store": "sf1",
+   "threads": 32,
+   "params": [
+    "-5"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "pk_unique.orders": "fast",
+    "pk_unique.customer": "fast",
+    "fk_valid.o_custkey": "fast",
+    "fk_rowid.o_custkey": "fast",
+    "li_offsets": "fast",
+    "clustered_by_order": "fast",
+    "minmax.arith_bound": "fast",
+    "minmax.l_quantity": "fast",
+    "order.orders": "fast",
+    "col_widths": "fast",
+    "plan.route_P": "fast",
+    "pk_dense.customer": "fast",
+    "enc.c_name": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 6108
+  },
+  {
+   "set": "param_m2",
+   "query": "q18",
+   "store": "sf1",
+   "threads": 1,
+   "params": [
+    "312"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "pk_unique.orders": "fast",
+    "pk_unique.customer": "fast",
+    "fk_valid.o_custkey": "fast",
+    "fk_rowid.o_custkey": "fast",
+    "li_offsets": "fast",
+    "clustered_by_order": "fast",
+    "minmax.arith_bound": "fast",
+    "minmax.l_quantity": "fast",
+    "order.orders": "fast",
+    "col_widths": "fast",
+    "plan.route_G": "fast",
+    "pk_dense.customer": "fast",
+    "enc.c_name": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 617
+  },
+  {
+   "set": "param_m2",
+   "query": "q18",
+   "store": "sf1",
+   "threads": 32,
+   "params": [
+    "312"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "pk_unique.orders": "fast",
+    "pk_unique.customer": "fast",
+    "fk_valid.o_custkey": "fast",
+    "fk_rowid.o_custkey": "fast",
+    "li_offsets": "fast",
+    "clustered_by_order": "fast",
+    "minmax.arith_bound": "fast",
+    "minmax.l_quantity": "fast",
+    "order.orders": "fast",
+    "col_widths": "fast",
+    "plan.route_G": "fast",
+    "pk_dense.customer": "fast",
+    "enc.c_name": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 617
+  },
+  {
+   "set": "param_m2",
+   "query": "q18",
+   "store": "sf1",
+   "threads": 1,
+   "params": [
+    "100"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "pk_unique.orders": "fast",
+    "pk_unique.customer": "fast",
+    "fk_valid.o_custkey": "fast",
+    "fk_rowid.o_custkey": "fast",
+    "li_offsets": "fast",
+    "clustered_by_order": "fast",
+    "minmax.arith_bound": "fast",
+    "minmax.l_quantity": "fast",
+    "order.orders": "fast",
+    "col_widths": "fast",
+    "plan.route_P": "fast",
+    "pk_dense.customer": "fast",
+    "enc.c_name": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 6108
+  },
+  {
+   "set": "param_m2",
+   "query": "q18",
+   "store": "sf1",
+   "threads": 32,
+   "params": [
+    "100"
+   ],
+   "exit_code": 0,
+   "paths": {
+    "pk_unique.orders": "fast",
+    "pk_unique.customer": "fast",
+    "fk_valid.o_custkey": "fast",
+    "fk_rowid.o_custkey": "fast",
+    "li_offsets": "fast",
+    "clustered_by_order": "fast",
+    "minmax.arith_bound": "fast",
+    "minmax.l_quantity": "fast",
+    "order.orders": "fast",
+    "col_widths": "fast",
+    "plan.route_P": "fast",
+    "pk_dense.customer": "fast",
+    "enc.c_name": "fast"
+   },
+   "identical": true,
+   "class": "fast",
+   "orig_exit_code": 0,
+   "stdout_bytes": 6108
+  }
+ ]
+}

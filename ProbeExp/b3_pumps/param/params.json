@@ -1,0 +1,254 @@
+{
+ "u1": {
+  "doc": "monthly energy and flow per region for one pump state in a day range",
+  "params": [
+   {
+    "default": "R",
+    "doc": "pump state, one byte (R, I, F, M; anything else matches nothing)",
+    "values": [
+     "R",
+     "I",
+     "F",
+     "M"
+    ],
+    "edges": [
+     "X",
+     "R"
+    ]
+   },
+   {
+    "default": "2025-03-01",
+    "doc": "first day (inclusive)",
+    "range": [
+     "2024-01-01",
+     "2025-12-31"
+    ],
+    "edges": [
+     "1900-01-01",
+     "2100-12-31"
+    ]
+   },
+   {
+    "default": "2025-09-01",
+    "doc": "end day (exclusive)",
+    "range": [
+     "2024-01-01",
+     "2025-12-31"
+    ],
+    "edges": [
+     "1900-01-01",
+     "2100-12-31"
+    ]
+   }
+  ]
+ },
+ "u2": {
+  "doc": "top 20 pumps of a model line by readings above a pressure threshold, restricted by install day and by an expensive service",
+  "params": [
+   {
+    "default": "HX-",
+    "doc": "model prefix: the model starts with these bytes (may be empty = every model)",
+    "values": [
+     "HX-",
+     "AQ-",
+     "TR-",
+     "VK-",
+     "MZ-",
+     "PL-",
+     "BX-",
+     "SN-",
+     "CR-",
+     "DH-",
+     "GL-",
+     "QP-",
+     "ZE-",
+     "HX-3",
+     "H",
+     "AQ-7"
+    ],
+    "edges": [
+     "NO-",
+     ""
+    ]
+   },
+   {
+    "default": "2016-01-01",
+    "doc": "installed before this day",
+    "range": [
+     "2012-01-01",
+     "2023-06-30"
+    ],
+    "edges": [
+     "1900-01-01",
+     "2100-12-31"
+    ]
+   },
+   {
+    "default": "420.00",
+    "doc": "pressure threshold, DECIMAL(9,2)",
+    "range": [
+     150,
+     500
+    ],
+    "edges": [
+     "-1.00",
+     "1000000.00"
+    ]
+   },
+   {
+    "default": "REPAIR",
+    "doc": "service kind",
+    "values": [
+     "INSPECT",
+     "REPAIR",
+     "REPLACE",
+     "CALIBRATE",
+     "FLUSH"
+    ],
+    "edges": [
+     "NOSUCHKIND",
+     "REPAIR"
+    ]
+   },
+   {
+    "default": "2000.00",
+    "doc": "service cost threshold, DECIMAL(10,2)",
+    "range": [
+     0,
+     4005
+    ],
+    "edges": [
+     "-1.00",
+     "1000000.00"
+    ]
+   }
+  ]
+ },
+ "u3": {
+  "doc": "top 25 sites on two soil types by anomalies, with their service spend since a day",
+  "params": [
+   {
+    "default": "2025-01-01",
+    "doc": "services since this day (inclusive)",
+    "range": [
+     "2023-01-01",
+     "2025-12-31"
+    ],
+    "edges": [
+     "1900-01-01",
+     "2100-12-31"
+    ]
+   },
+   {
+    "default": "C",
+    "doc": "soil code, one byte (C, L, S, P)",
+    "values": [
+     "C",
+     "L",
+     "S",
+     "P"
+    ],
+    "edges": [
+     "X",
+     "C"
+    ]
+   },
+   {
+    "default": "P",
+    "doc": "second soil code, one byte (may equal the first)",
+    "values": [
+     "C",
+     "L",
+     "S",
+     "P"
+    ],
+    "edges": [
+     "X",
+     "P"
+    ]
+   }
+  ]
+ },
+ "u4": {
+  "doc": "dashboard of one site: per pump and day, readings, mean flow, peak pressure, energy",
+  "params": [
+   {
+    "default": "1234",
+    "doc": "site id, BIGINT (a site that does not exist gives an empty result)",
+    "range": [
+     1,
+     2000
+    ],
+    "edges": [
+     "0",
+     "999999999999"
+    ]
+   },
+   {
+    "default": "2025-06-01",
+    "doc": "first day (inclusive)",
+    "range": [
+     "2024-01-01",
+     "2025-12-31"
+    ],
+    "edges": [
+     "1900-01-01",
+     "2100-12-31"
+    ]
+   },
+   {
+    "default": "2025-07-01",
+    "doc": "end day (exclusive)",
+    "range": [
+     "2024-01-01",
+     "2025-12-31"
+    ],
+    "edges": [
+     "1900-01-01",
+     "2100-12-31"
+    ]
+   }
+  ]
+ },
+ "u5": {
+  "doc": "readings whose note contains a text, since a day, by firmware major version",
+  "params": [
+   {
+    "default": "sensor",
+    "doc": "text searched in r_note: byte-wise substring, case-sensitive, any UTF-8 text; empty matches every note",
+    "values": [
+     "sensor",
+     "spike",
+     "manual",
+     "valve 3",
+     "low",
+     "outage",
+     "clog",
+     "tariff",
+     "über",
+     "manuel",
+     "vibration",
+     "ok",
+     "o",
+     " "
+    ],
+    "edges": [
+     "zzz",
+     ""
+    ]
+   },
+   {
+    "default": "2025-01-01",
+    "doc": "since this day (inclusive)",
+    "range": [
+     "2024-01-01",
+     "2025-12-31"
+    ],
+    "edges": [
+     "1900-01-01",
+     "2100-12-31"
+    ]
+   }
+  ]
+ }
+}

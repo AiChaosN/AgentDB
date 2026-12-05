@@ -1,0 +1,13 @@
+# generated or downloaded data
+pilot/data/
+ProbeExp/stores/
+ProbeExp/**/data/
+ProbeExp/**/stores/
+*.duckdb
+*.parquet
+# runtime state and build products
+demo/var/
+__pycache__/
+*.o
+*.so
+.venv/

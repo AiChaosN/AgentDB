@@ -1,0 +1,11 @@
+{
+ "sf10 0.1% tmpfs": {
+  "verdict": "IDENTICAL",
+  "apply_s": [
+   1.55,
+   1.26,
+   1.234
+  ],
+  "median_s": 1.26
+ }
+}

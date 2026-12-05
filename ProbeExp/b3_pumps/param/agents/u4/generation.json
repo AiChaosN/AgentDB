@@ -1,0 +1,18 @@
+{
+ "source_run": "r1_u4",
+ "quick": {
+  "seconds": 321.161,
+  "cost_usd": 1.0905057999999999,
+  "tokens": 1046035,
+  "turns": 17
+ },
+ "optimize": {
+  "seconds": 1095.222,
+  "cost_usd": 4.216484,
+  "tokens": 3790723,
+  "turns": 31
+ },
+ "model": "opus",
+ "generated": "2026-11-23",
+ "note": "installed from the first repetition of ProbeExp/b3_pumps/p3_runs (results/p3_gen.json)"
+}

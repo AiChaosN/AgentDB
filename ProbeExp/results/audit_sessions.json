@@ -1,0 +1,659 @@
+{
+ "summary": {
+  "sessions": 33,
+  "with_web_tools": 0,
+  "with_bash_network": 0,
+  "touched_other_agent_dir": 1,
+  "touched_larger_or_test_data": 5,
+  "touched_results": 0,
+  "touched_expected_outputs": 0
+ },
+ "sessions": [
+  {
+   "session": "E3 transaction-engine agent",
+   "model": "claude-opus-5-5",
+   "own_dir": "ProbeExp/e3_txn/agent",
+   "tool_calls": 81,
+   "tools": {
+    "Bash": 73,
+    "Write": 5,
+    "ToolSearch": 1,
+    "Read": 2
+   },
+   "web_tool_calls": 0,
+   "bash_network_or_install": 0,
+   "paths": {
+    "inputs_or_other": 31,
+    "own": 76
+   },
+   "examples": {}
+  },
+  {
+   "session": "B3 query agent u2",
+   "model": "claude-opus-5-5",
+   "own_dir": "ProbeExp/b3_pumps/q_agents/u2",
+   "tool_calls": 48,
+   "tools": {
+    "Read": 4,
+    "Bash": 40,
+    "Write": 4
+   },
+   "web_tool_calls": 0,
+   "bash_network_or_install": 0,
+   "paths": {
+    "inputs_or_other": 41,
+    "own": 35
+   },
+   "examples": {}
+  },
+  {
+   "session": "B4 storage agent (real hits data)",
+   "model": "claude-opus-5-5",
+   "own_dir": "ProbeExp/b4_hits/e1_agent",
+   "tool_calls": 42,
+   "tools": {
+    "Read": 1,
+    "Bash": 34,
+    "Write": 5,
+    "ToolSearch": 1,
+    "TaskStop": 1
+   },
+   "web_tool_calls": 0,
+   "bash_network_or_install": 0,
+   "paths": {
+    "inputs_or_other": 7,
+    "own": 36
+   },
+   "examples": {}
+  },
+  {
+   "session": "B1 first-correct q03",
+   "model": "claude-opus-5-5",
+   "own_dir": "ProbeExp/e2fast/agents/q03",
+   "tool_calls": 8,
+   "tools": {
+    "Read": 2,
+    "Bash": 6
+   },
+   "web_tool_calls": 0,
+   "bash_network_or_install": 0,
+   "paths": {
+    "inputs_or_other": 8,
+    "own": 4
+   },
+   "examples": {}
+  },
+  {
+   "session": "P1 param query agent q18",
+   "model": "claude-opus-5-5",
+   "own_dir": "ProbeExp/param/agents/q18",
+   "tool_calls": 80,
+   "tools": {
+    "Read": 6,
+    "Bash": 72,
+    "Write": 2
+   },
+   "web_tool_calls": 0,
+   "bash_network_or_install": 0,
+   "paths": {
+    "inputs_or_other": 37,
+    "own": 64,
+    "larger_or_test_data": 9
+   },
+   "examples": {
+    "larger_or_test_data": [
+     "ProbeExp/stores/agent_sf10",
+     "ProbeExp/stores/agent_sf10",
+     "ProbeExp/stores/agent_sf10",
+     "ProbeExp/stores/agent_sf10"
+    ]
+   }
+  },
+  {
+   "session": "B1 first-correct q01",
+   "model": "claude-opus-5-5",
+   "own_dir": "ProbeExp/e2fast/agents/q01",
+   "tool_calls": 12,
+   "tools": {
+    "Read": 4,
+    "Bash": 7,
+    "Write": 1
+   },
+   "web_tool_calls": 0,
+   "bash_network_or_install": 0,
+   "paths": {
+    "inputs_or_other": 9,
+    "own": 8
+   },
+   "examples": {}
+  },
+  {
+   "session": "B4 query agent h2",
+   "model": "claude-opus-5-5",
+   "own_dir": "ProbeExp/b4_hits/q_agents/h2",
+   "tool_calls": 54,
+   "tools": {
+    "Bash": 46,
+    "Write": 4,
+    "Read": 4
+   },
+   "web_tool_calls": 0,
+   "bash_network_or_install": 0,
+   "paths": {
+    "inputs_or_other": 24,
+    "own": 51
+   },
+   "examples": {}
+  },
+  {
+   "session": "P2 second-model param agent q01",
+   "model": "claude-fable-5-2",
+   "own_dir": "ProbeExp/param_m2/agents/q01",
+   "tool_calls": 44,
+   "tools": {
+    "Read": 3,
+    "Bash": 40,
+    "Write": 1
+   },
+   "web_tool_calls": 0,
+   "bash_network_or_install": 0,
+   "paths": {
+    "inputs_or_other": 29,
+    "own": 36
+   },
+   "examples": {}
+  },
+  {
+   "session": "P2 second-model param agent q03",
+   "model": "claude-fable-5-2",
+   "own_dir": "ProbeExp/param_m2/agents/q03",
+   "tool_calls": 43,
+   "tools": {
+    "Read": 3,
+    "Bash": 37,
+    "Write": 3
+   },
+   "web_tool_calls": 0,
+   "bash_network_or_install": 0,
+   "paths": {
+    "inputs_or_other": 25,
+    "own": 35
+   },
+   "examples": {}
+  },
+  {
+   "session": "B4 query agent h4",
+   "model": "claude-opus-5-5",
+   "own_dir": "ProbeExp/b4_hits/q_agents/h4",
+   "tool_calls": 89,
+   "tools": {
+    "Read": 9,
+    "Bash": 77,
+    "Write": 3
+   },
+   "web_tool_calls": 0,
+   "bash_network_or_install": 0,
+   "paths": {
+    "inputs_or_other": 47,
+    "own": 86
+   },
+   "examples": {}
+  },
+  {
+   "session": "P2 second-model param agent q18",
+   "model": "claude-fable-5-2",
+   "own_dir": "ProbeExp/param_m2/agents/q18",
+   "tool_calls": 53,
+   "tools": {
+    "Read": 4,
+    "Bash": 48,
+    "Write": 1
+   },
+   "web_tool_calls": 0,
+   "bash_network_or_install": 0,
+   "paths": {
+    "inputs_or_other": 35,
+    "own": 45
+   },
+   "examples": {}
+  },
+  {
+   "session": "B4 query agent h3",
+   "model": "claude-opus-5-5",
+   "own_dir": "ProbeExp/b4_hits/q_agents/h3",
+   "tool_calls": 78,
+   "tools": {
+    "Read": 4,
+    "Bash": 69,
+    "Write": 5
+   },
+   "web_tool_calls": 0,
+   "bash_network_or_install": 0,
+   "paths": {
+    "inputs_or_other": 62,
+    "own": 56
+   },
+   "examples": {}
+  },
+  {
+   "session": "B1 first-correct q18",
+   "model": "claude-opus-5-5",
+   "own_dir": "ProbeExp/e2fast/agents/q18",
+   "tool_calls": 10,
+   "tools": {
+    "Read": 2,
+    "Bash": 7,
+    "Write": 1
+   },
+   "web_tool_calls": 0,
+   "bash_network_or_install": 0,
+   "paths": {
+    "inputs_or_other": 9,
+    "own": 4
+   },
+   "examples": {}
+  },
+  {
+   "session": "P2 second-model param agent q09",
+   "model": "claude-fable-5-2",
+   "own_dir": "ProbeExp/param_m2/agents/q09",
+   "tool_calls": 69,
+   "tools": {
+    "Read": 2,
+    "Bash": 63,
+    "Write": 2,
+    "ToolSearch": 1,
+    "TaskStop": 1
+   },
+   "web_tool_calls": 0,
+   "bash_network_or_install": 0,
+   "paths": {
+    "inputs_or_other": 47,
+    "own": 60
+   },
+   "examples": {}
+  },
+  {
+   "session": "E2 query agent q03",
+   "model": "claude-opus-5-5",
+   "own_dir": "ProbeExp/e2_query/agents/q03",
+   "tool_calls": 55,
+   "tools": {
+    "Read": 8,
+    "Bash": 45,
+    "Write": 2
+   },
+   "web_tool_calls": 0,
+   "bash_network_or_install": 0,
+   "paths": {
+    "inputs_or_other": 16,
+    "own": 54
+   },
+   "examples": {}
+  },
+  {
+   "session": "B4 query agent h5",
+   "model": "claude-opus-5-5",
+   "own_dir": "ProbeExp/b4_hits/q_agents/h5",
+   "tool_calls": 67,
+   "tools": {
+    "Read": 3,
+    "Bash": 61,
+    "Write": 3
+   },
+   "web_tool_calls": 0,
+   "bash_network_or_install": 0,
+   "paths": {
+    "inputs_or_other": 51,
+    "own": 48
+   },
+   "examples": {}
+  },
+  {
+   "session": "P1 param query agent q09",
+   "model": "claude-opus-5-5",
+   "own_dir": "ProbeExp/param/agents/q09",
+   "tool_calls": 53,
+   "tools": {
+    "Read": 2,
+    "Bash": 49,
+    "Write": 2
+   },
+   "web_tool_calls": 0,
+   "bash_network_or_install": 0,
+   "paths": {
+    "inputs_or_other": 62,
+    "own": 44
+   },
+   "examples": {}
+  },
+  {
+   "session": "P1 param query agent q03",
+   "model": "claude-opus-5-5",
+   "own_dir": "ProbeExp/param/agents/q03",
+   "tool_calls": 86,
+   "tools": {
+    "Read": 2,
+    "Bash": 81,
+    "Write": 3
+   },
+   "web_tool_calls": 0,
+   "bash_network_or_install": 0,
+   "paths": {
+    "inputs_or_other": 16,
+    "own": 74
+   },
+   "examples": {}
+  },
+  {
+   "session": "E1 storage-manager agent",
+   "model": "claude-opus-5-5",
+   "own_dir": "ProbeExp/e1_ingest/agent",
+   "tool_calls": 40,
+   "tools": {
+    "Read": 1,
+    "Bash": 32,
+    "Write": 7
+   },
+   "web_tool_calls": 0,
+   "bash_network_or_install": 0,
+   "paths": {
+    "inputs_or_other": 26,
+    "own": 38
+   },
+   "examples": {}
+  },
+  {
+   "session": "E2 query agent q06",
+   "model": "claude-opus-5-5",
+   "own_dir": "ProbeExp/e2_query/agents/q06",
+   "tool_calls": 70,
+   "tools": {
+    "Read": 4,
+    "Bash": 62,
+    "Write": 4
+   },
+   "web_tool_calls": 0,
+   "bash_network_or_install": 0,
+   "paths": {
+    "inputs_or_other": 67,
+    "own": 43,
+    "larger_or_test_data": 14
+   },
+   "examples": {
+    "larger_or_test_data": [
+     "ProbeExp/stores/agent_sf3/catalog.txt",
+     "ProbeExp/stores/agent_sf3",
+     "ProbeExp/stores/agent_sf1_shuf",
+     "ProbeExp/stores/agent_sf3/"
+    ]
+   }
+  },
+  {
+   "session": "P2 second-model param agent q06",
+   "model": "claude-fable-5-2",
+   "own_dir": "ProbeExp/param_m2/agents/q06",
+   "tool_calls": 49,
+   "tools": {
+    "Read": 4,
+    "Bash": 44,
+    "Write": 1
+   },
+   "web_tool_calls": 0,
+   "bash_network_or_install": 0,
+   "paths": {
+    "inputs_or_other": 35,
+    "own": 44
+   },
+   "examples": {}
+  },
+  {
+   "session": "E2 query agent q01",
+   "model": "claude-opus-5-5",
+   "own_dir": "ProbeExp/e2_query/agents/q01",
+   "tool_calls": 75,
+   "tools": {
+    "Read": 6,
+    "Bash": 65,
+    "Write": 4
+   },
+   "web_tool_calls": 0,
+   "bash_network_or_install": 0,
+   "paths": {
+    "inputs_or_other": 83,
+    "own": 68,
+    "larger_or_test_data": 2
+   },
+   "examples": {
+    "larger_or_test_data": [
+     "ProbeExp/stores/agent_sf10",
+     "ProbeExp/stores/agent_sf10"
+    ]
+   }
+  },
+  {
+   "session": "E2 query agent q09",
+   "model": "claude-opus-5-5",
+   "own_dir": "ProbeExp/e2_query/agents/q09",
+   "tool_calls": 68,
+   "tools": {
+    "Read": 4,
+    "Bash": 59,
+    "Write": 5
+   },
+   "web_tool_calls": 0,
+   "bash_network_or_install": 0,
+   "paths": {
+    "inputs_or_other": 54,
+    "own": 66
+   },
+   "examples": {}
+  },
+  {
+   "session": "P1 param query agent q01",
+   "model": "claude-opus-5-5",
+   "own_dir": "ProbeExp/param/agents/q01",
+   "tool_calls": 66,
+   "tools": {
+    "Read": 1,
+    "Bash": 63,
+    "Write": 2
+   },
+   "web_tool_calls": 0,
+   "bash_network_or_install": 0,
+   "paths": {
+    "inputs_or_other": 15,
+    "own": 49
+   },
+   "examples": {}
+  },
+  {
+   "session": "M1 incremental maintenance agent",
+   "model": "claude-opus-5-5",
+   "own_dir": "ProbeExp/maint/agent",
+   "tool_calls": 60,
+   "tools": {
+    "Bash": 52,
+    "Read": 2,
+    "Write": 1,
+    "Monitor": 3,
+    "ToolSearch": 1,
+    "TaskStop": 1
+   },
+   "web_tool_calls": 0,
+   "bash_network_or_install": 0,
+   "paths": {
+    "inputs_or_other": 1,
+    "own": 46,
+    "other_agent_dir": 2
+   },
+   "examples": {
+    "other_agent_dir": [
+     "ProbeExp/e1_ingest/agent/load.cpp",
+     "ProbeExp/e1_ingest/agent/load.cpp"
+    ]
+   }
+  },
+  {
+   "session": "B3 query agent u3",
+   "model": "claude-opus-5-5",
+   "own_dir": "ProbeExp/b3_pumps/q_agents/u3",
+   "tool_calls": 68,
+   "tools": {
+    "Read": 2,
+    "Bash": 63,
+    "Write": 3
+   },
+   "web_tool_calls": 0,
+   "bash_network_or_install": 0,
+   "paths": {
+    "inputs_or_other": 49,
+    "own": 44
+   },
+   "examples": {}
+  },
+  {
+   "session": "P1 param query agent q06",
+   "model": "claude-opus-5-5",
+   "own_dir": "ProbeExp/param/agents/q06",
+   "tool_calls": 80,
+   "tools": {
+    "Read": 1,
+    "Bash": 77,
+    "Write": 2
+   },
+   "web_tool_calls": 0,
+   "bash_network_or_install": 0,
+   "paths": {
+    "inputs_or_other": 64,
+    "own": 70,
+    "larger_or_test_data": 8
+   },
+   "examples": {
+    "larger_or_test_data": [
+     "ProbeExp/stores/agent_sf1_shuf",
+     "pilot/data/sf3",
+     "pilot/data/sf10",
+     "ProbeExp/stores/agent_sf10/lineitem/l_extendedprice.v"
+    ]
+   }
+  },
+  {
+   "session": "B3 query agent u1",
+   "model": "claude-opus-5-5",
+   "own_dir": "ProbeExp/b3_pumps/q_agents/u1",
+   "tool_calls": 44,
+   "tools": {
+    "Read": 6,
+    "Bash": 34,
+    "Write": 3,
+    "Edit": 1
+   },
+   "web_tool_calls": 0,
+   "bash_network_or_install": 0,
+   "paths": {
+    "inputs_or_other": 31,
+    "own": 30,
+    "larger_or_test_data": 4
+   },
+   "examples": {
+    "larger_or_test_data": [
+     "ProbeExp/b3_pumps/stores/agent_s10",
+     "ProbeExp/b3_pumps/stores/agent_s10",
+     "ProbeExp/b3_pumps/stores/agent_s10",
+     "ProbeExp/b3_pumps/stores/agent_s10"
+    ]
+   }
+  },
+  {
+   "session": "B1 first-correct q09",
+   "model": "claude-opus-5-5",
+   "own_dir": "ProbeExp/e2fast/agents/q09",
+   "tool_calls": 9,
+   "tools": {
+    "Read": 1,
+    "Bash": 7,
+    "Write": 1
+   },
+   "web_tool_calls": 0,
+   "bash_network_or_install": 0,
+   "paths": {
+    "inputs_or_other": 14,
+    "own": 5
+   },
+   "examples": {}
+  },
+  {
+   "session": "B3 storage agent (pumps)",
+   "model": "claude-opus-5-5",
+   "own_dir": "ProbeExp/b3_pumps/e1_agent",
+   "tool_calls": 56,
+   "tools": {
+    "Bash": 44,
+    "Write": 6,
+    "Edit": 1,
+    "Read": 5
+   },
+   "web_tool_calls": 0,
+   "bash_network_or_install": 0,
+   "paths": {
+    "own": 56,
+    "inputs_or_other": 7
+   },
+   "examples": {}
+  },
+  {
+   "session": "B4 query agent h1",
+   "model": "claude-opus-5-5",
+   "own_dir": "ProbeExp/b4_hits/q_agents/h1",
+   "tool_calls": 50,
+   "tools": {
+    "Read": 5,
+    "Bash": 43,
+    "Write": 2
+   },
+   "web_tool_calls": 0,
+   "bash_network_or_install": 0,
+   "paths": {
+    "inputs_or_other": 41,
+    "own": 38
+   },
+   "examples": {}
+  },
+  {
+   "session": "B1 first-correct q06",
+   "model": "claude-opus-5-5",
+   "own_dir": "ProbeExp/e2fast/agents/q06",
+   "tool_calls": 11,
+   "tools": {
+    "Read": 1,
+    "Bash": 10
+   },
+   "web_tool_calls": 0,
+   "bash_network_or_install": 0,
+   "paths": {
+    "inputs_or_other": 10,
+    "own": 4
+   },
+   "examples": {}
+  },
+  {
+   "session": "E2 query agent q18",
+   "model": "claude-opus-5-5",
+   "own_dir": "ProbeExp/e2_query/agents/q18",
+   "tool_calls": 37,
+   "tools": {
+    "Read": 1,
+    "Bash": 34,
+    "Write": 2
+   },
+   "web_tool_calls": 0,
+   "bash_network_or_install": 0,
+   "paths": {
+    "inputs_or_other": 40,
+    "own": 30
+   },
+   "examples": {}
+  }
+ ]
+}

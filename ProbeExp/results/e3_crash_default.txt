@@ -1,0 +1,4 @@
+OK kill_after=2ms killed=True printed=0 last_acked_write=0 L=17 continued=20000
+OK kill_after=40ms killed=True printed=0 last_acked_write=0 L=34299 continued=20000
+OK kill_after=150ms killed=True printed=245201 last_acked_write=245200 L=269192 continued=20000
+OK kill_after=350ms killed=True printed=728716 last_acked_write=728715 L=740748 continued=20000

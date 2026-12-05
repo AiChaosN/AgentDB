@@ -1,0 +1,1 @@
+E1 tmpfs check (SF10, 32 thr): agent load 7.34/6.20/6.02 s (user ~90 s); DuckDB file load on tmpfs 19.29/18.75 s

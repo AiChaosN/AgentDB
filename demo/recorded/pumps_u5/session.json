@@ -1,0 +1,534 @@
+{
+ "name": "pumps_u5",
+ "family": "pumps",
+ "sql": "-- U5: readings whose note contains a text, since a day, by firmware major version:\n--     readings, distinct pumps, mean pressure.\n-- $1 text (byte-wise substring of r_note, case-sensitive; the empty text matches every note)   $2 since (DATE)\nSELECT split_part(p.p_fw, '.', 1) AS fw_major, count(*) AS n, count(DISTINCT r.r_pump) AS pumps,\n       avg(r.r_pressure) AS avg_pressure\nFROM reading r\nJOIN pump p ON r.r_pump = p.p_id\nWHERE contains(r.r_note, $1) AND r.r_day >= CAST($2 AS DATE)\nGROUP BY fw_major\nORDER BY n DESC, fw_major;\n",
+ "doc": "Pump telemetry template U5: live run of 2026-11-23 (first of three independent runs)",
+ "params": [
+  {
+   "default": "sensor",
+   "doc": "text searched in r_note: byte-wise substring, case-sensitive, any UTF-8 text; empty matches every note"
+  },
+  {
+   "default": "2025-01-01",
+   "doc": "since this day (inclusive)"
+  }
+ ],
+ "source": "live compilation by this runtime with --agent claude",
+ "stages": {
+  "quick": {
+   "seconds": 238.0,
+   "cost_usd": 1.1418328000000002,
+   "tokens": 659497,
+   "turns": 11,
+   "result": "success",
+   "model": "claude-opus-5-5",
+   "started": 1795404973.673,
+   "lines": [
+    [
+     1.35,
+     "[tool] Bash echo \"$(date +%s) start\" >> timeline.log && ls -la && cat params.json && cat /path/to/AgentDB/ProbeExp/b3_pumps/published/CATALOG.md"
+    ],
+    [
+     3.93,
+     "[tool] Bash cd /path/to/AgentDB/ProbeExp/b3_pumps && cat DATA_PUMPS.md && cat stores/agent_s1/meta.txt && wc -l published/store.h"
+    ],
+    [
+     5.91,
+     "[tool] Bash cat /path/to/AgentDB/ProbeExp/b3_pumps/published/store.h"
+    ],
+    [
+     28.89,
+     "[tool] Bash cat check.py oracle.py template.sql; head -50 agent.log; nproc; g++ --version | head -1"
+    ],
+    [
+     31.7,
+     "[tool] Bash time python3 oracle.py sensor 2025-01-01; python3 oracle.py \"\" 1900-01-01 2>&1 | head -30"
+    ],
+    [
+     180.3,
+     "[tool] Write /path/to/AgentDB/ProbeExp/b3_pumps/p3_runs/e42025fd9b/jobs/1123-033611-001/query.cpp"
+    ],
+    [
+     186.33,
+     "[tool] Bash python3 - <<'EOF' p='query.cpp'; s=open(p).read() s=s.replace(\"const bool shared_seen = (K * (uint64_t)TE) > ((uint64_t)512 << 20);\",\"const bool shared_seen = s"
+    ],
+    [
+     192.81,
+     "[tool] Bash echo \"$(date +%s) first_correct\" >> timeline.log && S=/path/to/AgentDB/ProbeExp/b3_pumps/stores/agent_s1 && for args in \"|1900-01-01"
+    ],
+    [
+     206.83,
+     "All EXACT for the default and seven other parameter sets (incl. empty text, `zzz`, `\u00fcber`, extreme dates), identical at 1 and 32 threads. Now a quick timing pass."
+    ],
+    [
+     209.63,
+     "[tool] Bash python3 - <<'EOF' import subprocess, time S='/path/to/AgentDB/ProbeExp/b3_pumps/stores/agent_s1' for args in [['sensor','2025-01-01'"
+    ],
+    [
+     211.88,
+     "Quick stage criterion met. Writing the report and closing the timeline."
+    ],
+    [
+     226.59,
+     "[tool] Bash rm -f o1.txt o32.txt && cat > REPORT.md <<'EOF' # U5 query compiler report (stage: quick) ## Plan 1. `$2` -> days; `reading` row range `[lower_bound_row($2), ro"
+    ],
+    [
+     236.09,
+     "The U5 program gives **EXACT** results on the development store: `check.py` passes for the default parameters (`sensor 2025-01-01`) and seven other sets, which covers the quick stage. The other sets were the empty text with 1900-01-01, `\u00fcber`, `zzz`, `' '` with 2100-12-31, `o` with 2025-12-31, `valve 3` and `manuel`. Output at 1 and 32 threads was identical for each set. The first correct version came about 3 minutes after start."
+    ],
+    [
+     236.09,
+     "**Best times** (whole process, warm cache, fastest of 15 runs):"
+    ],
+    [
+     236.09,
+     "| Parameters | 1 thread | 32 threads |"
+    ],
+    [
+     236.09,
+     "|---|---|---|"
+    ],
+    [
+     236.09,
+     "| default | 2.6 ms | 2.4 ms |"
+    ],
+    [
+     236.09,
+     "| empty text, all 6M rows | 11.5 ms | 2.9 ms |"
+    ],
+    [
+     236.09,
+     "| `o` since 2024-06-01 | 9.0 ms | 2.7 ms |"
+    ],
+    [
+     236.09,
+     "**Store facts used.** Each is read from the store's `meta.txt` at run time and reported on stderr as a `PATH` line:"
+    ],
+    [
+     236.09,
+     "| Fact | Fast path (fact holds) | General path (it doesn't) |"
+    ],
+    [
+     236.09,
+     "|---|---|---|"
+    ],
+    [
+     236.09,
+     "| `r_day_sorted` | Binary search finds the first row on or after the date | Scan every row, skip blocks whose zone-map maximum is before the date |"
+    ],
+    [
+     236.09,
+     "| `r_note_dict` | Test the text once per dictionary entry; if nothing matches, return empty without scanning | Substring search on each stored note |"
+    ],
+    [
+     236.09,
+     "| `p_id_dense` | A pump's row is its id minus the base | Pump id \u2192 row through a direct array, or a sorted list with binary search if the ids are too spread out |"
+    ],
+    [
+     236.09,
+     "| `p_fw_dict` | Compute the firmware major once per dictionary entry | One hash-map lookup per pump |"
+    ],
+    [
+     236.09,
+     "There is one extra guard: if `r_pump` values fall outside the `p_id` range, the program prints `ASSUMPTION VIOLATED` and exits 3. All column widths and encodings are handled through the store.h accessors."
+    ],
+    [
+     236.09,
+     "The dev store takes every fast path, so none of the general paths has been run. I only reviewed them by reading the code."
+    ],
+    [
+     236.09,
+     "**Gaps in the store's documentation:**"
+    ],
+    [
+     236.09,
+     "- **AVG of a DECIMAL:** it doesn't say how the average must be computed to match exactly. I used DuckDB's method (sum in cents \u00f7 (count \u00d7 100) as a double), and it matched."
+    ],
+    [
+     236.09,
+     "- **String order:** it doesn't say how `fw_major` sorts under DuckDB's default collation. I assumed byte order, and it matched."
+    ],
+    [
+     236.09,
+     "- **No test stores:** there is no shuffled, non-dense or Plain-string variant of the store to test the general paths on."
+    ],
+    [
+     236.09,
+     "- **Mapping cost:** `Store::open` maps every file of every table, including columns this query never reads. That is a fixed cost on each run."
+    ],
+    [
+     236.09,
+     "Files are in the job directory:"
+    ],
+    [
+     236.09,
+     "- query.cpp"
+    ],
+    [
+     236.09,
+     "- build.sh"
+    ],
+    [
+     236.09,
+     "- REPORT.md"
+    ],
+    [
+     236.09,
+     "- timeline.log"
+    ],
+    [
+     236.09,
+     "[result] success: 11 turns, 659,497 tokens, $1.14"
+    ]
+   ]
+  },
+  "optimize": {
+   "seconds": 1110.2,
+   "cost_usd": 3.8304085999999997,
+   "tokens": 4507888,
+   "turns": 44,
+   "result": "success",
+   "model": "claude-opus-5-5",
+   "started": 1795405214.116,
+   "lines": [
+    [
+     1.01,
+     "[tool] Bash ls -la && cat timeline.log 2>/dev/null; cat build.sh; wc -l query.cpp; cat REPORT.md 2>/dev/null | head -80"
+    ],
+    [
+     4.0,
+     "[tool] Bash echo \"$(date +%s) start\" >> timeline.log && cat ../../../../published/CATALOG.md"
+    ],
+    [
+     6.04,
+     "[tool] Bash cat query.cpp"
+    ],
+    [
+     14.53,
+     "[tool] Bash cd /path/to/AgentDB/ProbeExp/b3_pumps && cat stores/agent_s1/meta.txt | grep -E \"^table|r_pump|r_day|r_pressure|r_note|p_id|p_fw\" ; "
+    ],
+    [
+     16.56,
+     "[tool] Bash cd /path/to/AgentDB/ProbeExp/b3_pumps && sed -n 150,420p published/store.h"
+    ],
+    [
+     19.17,
+     "I'm measuring where the existing program's ~2.5 ms goes before changing anything."
+    ],
+    [
+     22.78,
+     "[tool] Bash cp query query_old 2>/dev/null; ./build.sh && cp query query_old && cat > bench.py <<'EOF' import subprocess, time, sys S=\"/path/to/02_research/"
+    ],
+    [
+     48.4,
+     "[tool] Bash cd /path/to/AgentDB/ProbeExp/b3_pumps/stores/agent_s1/reading && python3 -c \" import struct off=open('r_note.dictoff','rb').read(); "
+    ],
+    [
+     68.52,
+     "[tool] Bash cd /path/to/AgentDB/ProbeExp/b3_pumps && sed -n 420,470p published/store.h; sed -n 1,30p published/store.h; sed -n 100,150p publishe"
+    ],
+    [
+     73.46,
+     "[tool] Bash g++ -O3 -march=native -std=c++17 -pthread -static -o query_old_static query.cpp && cat > bench2.py <<'EOF' import subprocess, time, sys S=\"/home/user/data/proj"
+    ],
+    [
+     148.04,
+     "[tool] Bash grep -n \"enum class\\|struct SeqAcc\" -A3 ../../../../published/store.h | head -20; python3 - <<'EOF' import struct d=\"/path/to/02_research/AgentD"
+    ],
+    [
+     255.1,
+     "[tool] Write /path/to/AgentDB/ProbeExp/b3_pumps/p3_runs/e42025fd9b/jobs/1123-034012-002/query.cpp"
+    ],
+    [
+     257.71,
+     "[tool] Bash cat > build.sh <<'EOF' #!/bin/sh set -e cd \"$(dirname \"$0\")\" g++ -O3 -march=native -std=c++17 -pthread -static -o query query.cpp EOF ./build.sh 2>&1 | grep -v "
+    ],
+    [
+     268.2,
+     "[tool] Bash uptime; ps -eo pcpu,comm --sort=-pcpu | head -8"
+    ],
+    [
+     318.85,
+     "The machine is loaded (load avg ~21), so thread start-up times are noisy. Two serial costs I control stand out: group building takes 200 \u00b5s and per-row stores are high. Reworking both now."
+    ],
+    [
+     331.75,
+     "[tool] Bash python3 - <<'EOF' import re src=open('query.cpp').read() # 1) groups: replace the dict branch with a byte-level single pass, build gk directly in the dense case"
+    ],
+    [
+     351.14,
+     "Now the scan kernel: packed count+sum accumulators (flushed per chunk), per-pump seen bytes, and one anonymous mapping for all per-thread state."
+    ],
+    [
+     380.55,
+     "[tool] Bash python3 - <<'EOF' src=open('query.cpp').read() a=src.index(' const uint64_t W = (K + 63) / 64; // words of a pump bitset') b=src.index(' std::vector<uint32_t> o"
+    ],
+    [
+     397.5,
+     "[tool] Bash python3 - <<'EOF' src=open('query.cpp').read() src=src.replace(''' const uint32_t G = (uint32_t)gname.size();''',''' const uint32_t G = (uint32_t)gname.size(); "
+    ],
+    [
+     409.59,
+     "The single-thread scan got 2\u00d7 slower. I suspect the `uint8_t` seen stores alias every by-reference capture, which forces reloads. Copying the captures into locals:"
+    ],
+    [
+     419.16,
+     "[tool] Bash python3 - <<'EOF' src=open('query.cpp').read() old=''' auto agg = [&](auto pp, auto pr, const uint32_t* selp, uint32_t n, uint64_t b, auto ALL, auto PACK) { for"
+    ],
+    [
+     430.84,
+     "[tool] Bash python3 - <<'EOF' src=open('query.cpp').read() old=''' TMARK(t_spawn);''' new='''#ifdef TIMING if (getenv(\"POP\")) { double tp0 = now_us(); auto pop = [&](const "
+    ],
+    [
+     438.65,
+     "[tool] Bash sed -i 's|23 /\\*MADV_POPULATE_READ\\*/|22 /*MADV_POPULATE_READ*/|' query.cpp && g++ -O3 -march=native -std=c++17 -pthread -static -DTIMING -o query_t query.cpp 2"
+    ],
+    [
+     449.41,
+     "[tool] Bash grep -n \"const int ls = \" query.cpp && for L in 2 3 4; do sed -i \"s|const int ls = G1 <= 4096 ? [0-9] : 0;|const int ls = G1 <= 4096 ? $L : 0;|\" query.cpp; g++ "
+    ],
+    [
+     468.04,
+     "[tool] Bash sed -i \"s|const int ls = G1 <= 4096 ? [0-9] : 0;|const int ls = G1 <= 64 ? 4 : G1 <= 4096 ? 2 : 0;|\" query.cpp && grep -n \"auto group_of_prow = \\|TMARK(t_groups"
+    ],
+    [
+     472.32,
+     "[tool] Bash sed -i '321s|^| TMARK(t_dict);\\n|' query.cpp && sed -i 's|fprintf(stderr, \"T open=%.0f range=%.0f groups=%.0f |fprintf(stderr, \"T open=%.0f range=%.0f dict=%.0f"
+    ],
+    [
+     488.1,
+     "Fixed costs are now ~60 \u00b5s open + ~85 \u00b5s groups. Next I'm checking why the barrier/merge/join tail takes ~400 \u00b5s at 32 threads."
+    ],
+    [
+     491.4,
+     "[tool] Bash python3 - <<'EOF' src=open('query.cpp').read() src=src.replace(''' double ts_max = 0, ts_min = 1e18, sc_max = 0, sc_min = 1e18;''',''' double ts_max = 0, ts_min"
+    ],
+    [
+     520.33,
+     "[tool] Bash python3 - <<'EOF' src=open('query.cpp').read() a=src.index(' // tree spawn: thread t starts threads 2t+1 and 2t+2, then works, then joins them') b=src.index(' T"
+    ],
+    [
+     554.79,
+     "[tool] Bash grep -n \"static thread_local uint32_t sel\\|auto worker = \\[&\\](int tid) {\\|uint64_t\\* cnt = cnt_of(tid);\\|uint8_t\\* seen = seen_of(tid);\\|while ((c = next.fetch"
+    ],
+    [
+     582.86,
+     "[tool] Bash python3 - <<'EOF' src=open('query.cpp').read() def rep(old,new,cnt=1): global src assert src.count(old)==cnt, (old, src.count(old)) src=src.replace(old,new) rep"
+    ],
+    [
+     587.53,
+     "Best total is now ~0.6 ms (from 2.5 ms). Checking correctness against the oracle before tuning further:"
+    ],
+    [
+     591.59,
+     "[tool] Bash ./build.sh 2>&1 | grep -E \"error\" ; S=../../../../stores/agent_s1; fails=0; while IFS='|' read -r a b; do for T in 1 32 7; do ./query $S $T \"$a\" \"$b\" > /tmp/u5_"
+    ],
+    [
+     621.17,
+     "All 48 runs are EXACT (16 parameter sets \u00d7 threads 1, 7, 32). The dev store takes every fast path, so next I'm adding a compile-time `FORCE` switch to exercise the general paths against the oracle."
+    ],
+    [
+     630.73,
+     "[tool] Bash echo \"$(date +%s) first_correct\" >> timeline.log && python3 - <<'EOF' src=open('query.cpp').read() def rep(old,new,cnt=1): global src assert src.count(old)==cnt"
+    ],
+    [
+     692.57,
+     "The forced general paths are all EXACT too (8 combinations \u00d7 6 parameter sets \u00d7 threads 1 and 32). Comparing old vs new end-to-end:"
+    ],
+    [
+     696.58,
+     "[tool] Bash ./build.sh 2>&1 | grep error; cat > bench3.py <<'EOF' import subprocess, time, sys S=\"/path/to/AgentDB/ProbeExp/b3_pumps/stores/agen"
+    ],
+    [
+     704.9,
+     "[tool] Bash g++ -O3 -march=native -std=c++17 -pthread -static -DTIMING -o query_t query.cpp; S=../../../../stores/agent_s1; for r in 1 2 3 4 5 6; do ./query_t $S 32 o 2024-"
+    ],
+    [
+     724.1,
+     "Under this load (~25), a preempted thread holding a chunk delays the whole result, so timings swing 4\u201335 ms at 32 threads. I'll compare chunk size and rows-per-thread settings by min-of-N:"
+    ],
+    [
+     731.34,
+     "[tool] Bash sed -i 's|^static constexpr uint64_t CHUNK = 16384; .*|#ifndef CHUNK_ROWS\\n#define CHUNK_ROWS 16384\\n#endif\\n#ifndef RPT\\n#define RPT (1 << 17)\\n#endif\\nstatic "
+    ],
+    [
+     766.16,
+     "[tool] Bash sed -n '/---------------- pump key -> slot k/,/---------------- parallel scan/p' query.cpp"
+    ],
+    [
+     783.82,
+     "[tool] Bash python3 - <<'EOF' src=open('query.cpp').read() def rep(old,new,cnt=1): global src assert src.count(old)==cnt, (old, src.count(old)) src=src.replace(old,new) a=s"
+    ],
+    [
+     833.13,
+     "[tool] Bash grep -c avx512vbmi /proc/cpuinfo | head -1; python3 - <<'EOF' src=open('query.cpp').read() def rep(old,new,cnt=1): global src assert src.count(old)==cnt, (old, "
+    ],
+    [
+     844.0,
+     "[tool] Bash g++ -O3 -march=native -mno-avx512vbmi -std=c++17 -pthread -static -DTIMING -o query_t_novbmi query.cpp; S=../../../../stores/agent_s1; for r in 1 2 3 4 5 6; do "
+    ],
+    [
+     874.83,
+     "[tool] Bash S=../../../../stores/agent_s1; for F in 0 1 2 4 8 16 32 63; do if [ $F = 0 ]; then cp query /tmp/u5_f_0; else g++ -O3 -march=native -std=c++17 -pthread -static "
+    ],
+    [
+     1002.1,
+     "[tool] Bash python3 - <<'EOF' src=open('query.cpp').read() old=''' if (need_day) { // zone-map skip for the unsorted day path''' new=''' if (need_day && r_day.zmap) { // zo"
+    ],
+    [
+     1028.78,
+     "Everything passes now. Final timing comparison against the stage-1 program:"
+    ],
+    [
+     1030.08,
+     "[tool] Bash python3 bench3.py 15 ./query_old ./query; uptime"
+    ],
+    [
+     1034.81,
+     "3\u20135\u00d7 faster at 32 threads and 2\u20132.5\u00d7 at 1 thread, measured under load average ~30. Cleaning up and writing the report:"
+    ],
+    [
+     1042.71,
+     "[tool] Bash python3 - <<'EOF' src=open('query.cpp').read() a=src.index('#ifdef TIMING\\n if (getenv(\"POP\")) {') b=src.index('#endif\\n',a)+len('#endif\\n') src=src[:a]+src[b:]"
+    ],
+    [
+     1049.46,
+     "[tool] Bash grep -n 'POP' query.cpp | head"
+    ],
+    [
+     1058.06,
+     "[tool] Bash python3 - <<'EOF' src=open('query.cpp').read() old_hdr=src[:src.index('#include \"/home')] new_hdr='''// U5: SELECT split_part(p_fw,'.',1) fw_major, count(*), co"
+    ],
+    [
+     1087.51,
+     "[tool] Write /path/to/AgentDB/ProbeExp/b3_pumps/p3_runs/e42025fd9b/jobs/1123-034012-002/REPORT.md"
+    ],
+    [
+     1088.91,
+     "[tool] Bash echo \"$(date +%s) final\" >> timeline.log && cat timeline.log && cat build.sh && ./build.sh 2>&1 | grep -v getaddrinfo | head -3; ./query ../../../../stores/agen"
+    ],
+    [
+     1108.51,
+     "I made the U5 program 3\u20135\u00d7 faster at 32 threads and 2\u20132.5\u00d7 faster at 1 thread. It still gives `EXACT` on the development store for every parameter set I tried."
+    ],
+    [
+     1108.51,
+     "**Correctness:** I tried 15 parameter sets, including the default, the empty text, a date that selects everything, a date past the data, and non-ASCII text. Each ran at 1, 5 and 32 threads, and again on a build without the AVX-512 code. The development store takes every fast path, so I tested the general paths with test-only builds that force them on (`-DFORCE=<bits>`); all of those gave `EXACT` at 1 and 32 threads too. One crash turned up while testing: the forced \"day not sorted\" build crashed"
+    ],
+    [
+     1108.51,
+     "**Best measured times** (whole process, warm cache, best of 15 runs, in ms). The machine was heavily loaded the whole time (load average 25\u201334 on 32 threads), so these are pessimistic. Just starting a process costs about 0.2 ms in the same harness."
+    ],
+    [
+     1108.51,
+     "| parameters | 32 threads (before \u2192 now) | 1 thread (before \u2192 now) |"
+    ],
+    [
+     1108.51,
+     "|---|---|---|"
+    ],
+    [
+     1108.51,
+     "| `sensor 2025-01-01` (default) | 2.60 \u2192 **0.51** | 2.57 \u2192 **1.41** |"
+    ],
+    [
+     1108.51,
+     "| `'' 1900-01-01` (all 6M rows) | 2.72 \u2192 **0.89** | 11.46 \u2192 **4.54** |"
+    ],
+    [
+     1108.51,
+     "| `o 2024-06-01` | 2.68 \u2192 **0.90** | 9.20 \u2192 **4.51** |"
+    ],
+    [
+     1108.51,
+     "| `zzz` (matches no note) | 1.30 \u2192 **0.17** | 1.18 \u2192 **0.15** |"
+    ],
+    [
+     1108.51,
+     "What made the difference:"
+    ],
+    [
+     1108.51,
+     "- **Static linking:** about 0.5 ms less start-up per run."
+    ],
+    [
+     1108.51,
+     "- **Opening only what's needed:** a small `meta.txt` parser maps only the files of the 6 columns used, instead of every file in the store."
+    ],
+    [
+     1108.51,
+     "- **Group table:** built in one pass instead of a sort, and filled while the worker threads start."
+    ],
+    [
+     1108.51,
+     "- **Scan loop:** split and packed accumulators, plus local copies of shared values. The full 6M-row scan on 1 thread went from 11 ms to about 4 ms."
+    ],
+    [
+     1108.51,
+     "- **Threads:** the thread count scales with the rows to scan, and threads start in a tree. Only threads that arrive while work remains take part. Threads are never joined; the program prints and exits. Joining alone cost about 0.37 ms."
+    ],
+    [
+     1108.51,
+     "- **Note filter:** an AVX-512 version for 1-byte dictionary codes. It made no measurable difference here, because at 1 thread the time goes to first-touching about 15 MB of data rather than to the filter."
+    ],
+    [
+     1108.51,
+     "**Store facts used** are each read from `meta.txt` on every run, with one `PATH` line on stderr:"
+    ],
+    [
+     1108.51,
+     "- `r_day_sorted` (binary search for the date range)"
+    ],
+    [
+     1108.51,
+     "- `r_note_dict` (match once per dictionary entry)"
+    ],
+    [
+     1108.51,
+     "- `p_id_dense` (pump row = key \u2212 base)"
+    ],
+    [
+     1108.51,
+     "- `p_fw_dict` (firmware major once per dictionary entry)"
+    ],
+    [
+     1108.51,
+     "If a fact doesn't hold, a general path runs instead. If any pump id in `reading` has no pump row, the program prints `ASSUMPTION VIOLATED` and exits with code 3 rather than giving a wrong answer."
+    ],
+    [
+     1108.51,
+     "**Gaps in the store documentation:**"
+    ],
+    [
+     1108.51,
+     "- It doesn't say how AVG of a DECIMAL must be computed or printed to match exactly."
+    ],
+    [
+     1108.51,
+     "- It doesn't say that `fw_major` should be ordered bytewise (I assumed it, and it matched)."
+    ],
+    [
+     1108.51,
+     "- There is no shuffled, non-dictionary or non-dense store to test the general paths on."
+    ],
+    [
+     1108.51,
+     "- `store.h` maps every file of every table on open (about 70 files). An option to map only some columns would help every query program."
+    ],
+    [
+     1108.51,
+     "- The catalog calls page-fault cost minor. For sub-millisecond queries, first-touch faults and thread start/stop dominate."
+    ],
+    [
+     1108.51,
+     "Everything is in the job directory; `REPORT.md` has the full details, and `bench.py` is the timing script I used."
+    ],
+    [
+     1108.51,
+     "[result] success: 44 turns, 4,507,888 tokens, $3.83"
+    ]
+   ]
+  }
+ },
+ "recorded": 1795404973.673
+}

@@ -1,0 +1,85 @@
+{
+ "hdd": [
+  {
+   "orders_changed_each_way": 15000,
+   "commit_s": 13.1489,
+   "checkpoint_s": 0.8622,
+   "query_s_after": {
+    "q01": 0.05331,
+    "q06": 0.01486,
+    "q03": 0.0521,
+    "q09": 0.23266,
+    "q18": 0.21745
+   }
+  },
+  {
+   "orders_changed_each_way": 15000,
+   "commit_s": 0.4538,
+   "checkpoint_s": 0.2428,
+   "query_s_after": {
+    "q01": 0.05184,
+    "q06": 0.01834,
+    "q03": 0.05539,
+    "q09": 0.22432,
+    "q18": 0.17729
+   }
+  },
+  {
+   "orders_changed_each_way": 15000,
+   "commit_s": 0.4434,
+   "checkpoint_s": 0.2476,
+   "query_s_after": {
+    "q01": 0.05079,
+    "q06": 0.01521,
+    "q03": 0.05844,
+    "q09": 0.23184,
+    "q18": 0.19298
+   }
+  }
+ ],
+ "tmpfs": [
+  {
+   "orders_changed_each_way": 15000,
+   "commit_s": 0.4412,
+   "checkpoint_s": 0.2287,
+   "query_s_after": {
+    "q01": 0.05436,
+    "q06": 0.01723,
+    "q03": 0.0528,
+    "q09": 0.22261,
+    "q18": 0.18675
+   }
+  },
+  {
+   "orders_changed_each_way": 15000,
+   "commit_s": 0.3778,
+   "checkpoint_s": 0.2035,
+   "query_s_after": {
+    "q01": 0.05179,
+    "q06": 0.01653,
+    "q03": 0.05603,
+    "q09": 0.23122,
+    "q18": 0.19785
+   }
+  },
+  {
+   "orders_changed_each_way": 15000,
+   "commit_s": 0.4311,
+   "checkpoint_s": 0.2134,
+   "query_s_after": {
+    "q01": 0.04913,
+    "q06": 0.01327,
+    "q03": 0.04403,
+    "q09": 0.21701,
+    "q18": 0.17803
+   }
+  }
+ ],
+ "agent_rebuild_hdd_s": 9.756,
+ "agent_rebuild_hdd_durable_s": 29.556,
+ "agent_rebuild_tmpfs_s": 6.2,
+ "duck_update_hdd_s": 0.6966,
+ "duck_update_tmpfs_s": 0.6445,
+ "duck_update_s": 0.6445,
+ "agent_rebuild_s": 6.2
+}
