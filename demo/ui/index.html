@@ -196,7 +196,7 @@ td.was{color:var(--muted);text-decoration:line-through;text-decoration-color:var
     <h1>AgentDB</h1>
   </div>
   <div class="lede">
-    <p class="lede">A database in which coding agents replace the engine. Every query is answered at once by a reference engine; an agent compiles each SQL template in the background, the program is validated against the reference, and from then on the program answers.</p>
+    <p class="lede">A database that decides when to write its own code. Every query is answered at once by a reference engine. When a template has earned it, an agent compiles the template into a program, the program is validated against the reference, and from then on the faster of the two answers.</p>
   </div>
   <div class="meta" id="meta" aria-live="polite"></div>
 </header>
@@ -617,7 +617,7 @@ const TOUR = [
       const est = pol.estimate[a.stage], pct = a.need_usd ? Math.min(1, a.spent_usd / a.need_usd) : 0;
       return [h('p', {text: `Generating a program costs dollars before it saves any. The runtime adds up what DuckDB's answers to this template cost at $${+pol.usd_per_hour} per machine-hour, and requests a program when the time a program would have saved so far is worth its generation.`}),
         h('div', {class: 'admit'}, h('div', {class: 'row'}, h('b', {text: a.admitted ? 'Admission: requested' : 'Admission: not yet worth a program'}), pv('now')),
-          h('span', {text: `DuckDB has spent ${fU(a.spent_usd)} on ${fN(a.executions)} run${a.executions === 1 ? '' : 's'}. A program is requested at ${fU(a.need_usd)} of engine time: $${est.usd.toFixed(2)} ÷ (1 − 1/${est.speedup.toFixed(2)}), the median cost and speed-up of earlier generations.` + (a.executions_to_go ? ` At ${fT(a.median_run_s)} per run that is about ${big(a.executions_to_go)} runs away.` : '')}),
+          h('span', {text: `DuckDB has spent ${fU(a.spent_usd)} on ${fN(a.executions)} run${a.executions === 1 ? '' : 's'}. A program is requested at ${fU(a.need_usd)} of engine time: $${est.usd.toFixed(3)} ÷ (1 − 1/${est.speedup.toFixed(3)}), the median cost and speed-up of earlier generations.` + (a.executions_to_go ? ` At ${fT(a.median_run_s)} per run that is about ${big(a.executions_to_go)} runs away.` : '')}),
           h('div', {class: 'meter'}, h('i', {style: `width:${(pct * 100).toFixed(3)}%`}))),
         h('p', {class: 'fine', text: 'No template earns its program within a visit. The next step requests it against the rule.'})]; },
     act: ['Run it 10 more times', async () => { await api('/api/query', {template_id: S.tour.tid, dataset: TOUR_DS, count: 10}); S.tour.r.more = true; }],
@@ -664,7 +664,7 @@ const TOUR = [
     act: ['Run it 5 times and compare', async () => { await api('/api/query', {template_id: S.tour.tid, dataset: TOUR_DS, race: true, count: 5}); S.tour.r.after = await api('/api/executions?template_id=' + S.tour.tid); }],
     ready: () => !!S.tour.r.after},
   {title: 'The data change', body: () => { const u = S.tour.r.upd;
-      if (!u) return [h('p', {text: 'The loader recorded that every line item ships 1 to 121 days after its order, and this program uses that bound to skip orders too old to have unshipped items. The batch adds one order whose items ship 200 days late.'})];
+      if (!u) return [h('p', {text: 'The loader recorded that every line item ships 1 to 121 days after its order, and this program uses that bound to skip orders too old to have unshipped items. The batch adds one order whose items ship 200 days after the order date.'})];
       const V = u.data.datasets[TOUR_DS].versions.slice(-1)[0], fact = V && V.changes.find(c => c.kind === 'fact' && c.name.startsWith('spread.l_shipdate')), sec = p => V ? (V.steps.find(x => x.name.startsWith(p)) || {}).seconds || 0 : 0;
       const ref = sec('reference: apply'), store = sec('store: the agent-written program applies'), a = tourStats(u.ex, 0), b = V && tourStats(u.ex, V.version), g = tourGen(u.ex, b ? b.tier : 'quick'), pm = S.price.m / 3600;
       if (!V || !a || !b) return [h('p', {text: 'The batch was not applied: ' + ((u.data.job && u.data.job.error) || 'see the store panel')})];
@@ -680,8 +680,8 @@ const TOUR = [
         h('div', {class: 'tw'}, h('table', {id: 'u-be'}, h('thead', {}, h('tr', {}, h('th', {text: 'if such a batch arrives'}), h('th', {}, 'repaid in dollars, after this batch ', pv('proj')))),
           h('tbody', {}, [['never again', be(null)], ['every 10,000 runs', be(10000)], ['every 1,000 runs', be(1000)], [`every ${big(Math.max(1, Math.floor(k)))} runs or more often`, null]].map(([w, v]) =>
             h('tr', {}, h('td', {text: w}), h('td', {}, v ? bt(v) : h('b', {text: 'never'}))))))),
-        h('p', {class: 'fine', text: 'The program was not recompiled. It reads the bound from the store it opens, so on the new version it scans a wider range of orders and its answer contains the late order. Had it kept the old bound, it would have skipped that order.'})]; },
-    act: ['Apply the batch: one order that ships 200 days late', async () => { let d = await api('/api/data');
+        h('p', {class: 'fine', text: 'The program was not recompiled. It reads the bound from the store it opens, so on the new version it scans a wider range of orders and its answer contains the new order. Had it kept the old bound, it would have skipped that order.'})]; },
+    act: ['Apply the batch: one order that ships after 200 days', async () => { let d = await api('/api/data');
       if (d.datasets[TOUR_DS].current !== 0) { await api('/api/data/reset', {dataset: TOUR_DS}); await tourWait(async () => (await api('/api/data')).datasets[TOUR_DS].current === 0, 120000); }
       await api('/api/query', {template_id: S.tour.tid, dataset: TOUR_DS, race: true, count: 5});
       await api('/api/data/apply', {dataset: TOUR_DS, batch: 'late_shipment'});
@@ -759,9 +759,9 @@ function admitBox(t) {
     h('div', {class: 'btns'}, h('button', {class: 'b', id: 'r-admit-now', text: first ? 'Compile now, against the rule' : 'Optimize now, against the rule', onclick: guard(async () => {
       const r = await api(`/api/templates/${t.id}/admit`, {}); if (!r.queued && r.replayable === false) fail('Replay mode has no recorded session for this SQL.'); S.sbKey = ''; await poll(); })}),
       h('details', {class: 'fine', id: 'r-admit-why'}, h('summary', {text: 'Where the threshold comes from'}),
-        h('span', {text: `${what[0].toUpperCase() + what.slice(1)} is expected to cost $${est.usd.toFixed(2)} and to run ${est.speedup.toFixed(2)}× faster than ${first ? 'DuckDB' : 'the first program'} (${pol.estimate.source}). `
+        h('span', {text: `${what[0].toUpperCase() + what.slice(1)} is expected to cost $${est.usd.toFixed(3)} and to run ${est.speedup.toFixed(3)}× faster than ${first ? 'DuckDB' : 'the first program'} (${pol.estimate.source}). `
           + `It is requested when the time it would have saved on the runs so far is worth that much, with machine time at $${+pol.usd_per_hour}/h${pol.theta !== 1 ? ' and the threshold scaled by ' + pol.theta : ''}: `
-          + `$${est.usd.toFixed(2)} ÷ (1 − 1/${est.speedup.toFixed(2)}) = ${fU(a.need_usd)} of engine time. Whatever the template does next, the total is at most ${(2 - 1 / est.speedup).toFixed(1)} times the best choice made with hindsight.`}))));
+          + `$${est.usd.toFixed(3)} ÷ (1 − 1/${est.speedup.toFixed(3)}) = ${fU(a.need_usd)} of engine time. Whatever the template does next, the total is at most ${(2 - 1 / est.speedup).toFixed(1)} times the best choice made with hindsight.`}))));
 }
 // who answers on a data set where the program and DuckDB have been compared often enough
 function standingBox(t) {
@@ -777,7 +777,7 @@ function policySeg() {                           // admission policy of the runt
     h('div', {class: 'seg', role: 'group', 'aria-label': 'Admission policy'},
       h('button', {'aria-pressed': String(pol.mode === 'ski'), id: 'r-pol-ski', text: 'when they have earned it', onclick: set('ski')}),
       h('button', {'aria-pressed': String(pol.mode === 'always'), id: 'r-pol-always', text: 'at first sight', onclick: set('always')})),
-    h('span', {class: 'fine', text: pol.mode === 'ski' ? `(ski-rental rule, machine time at $${+pol.usd_per_hour}/h)` : '(every template costs a generation)'}));
+    h('span', {class: 'fine', text: pol.mode === 'ski' ? `(rent-or-buy rule, machine time at $${+pol.usd_per_hour}/h)` : '(every template costs a generation)'}));
 }
 function syncRace() {
   const st = S.state, ts = st.templates.filter(t => t.family === S.family);
